@@ -84,6 +84,13 @@ with sync_playwright() as pw:
     club=lambda:(pg.click('#tabs >> text=Club'),pg.click('text=Clube de Livros'))
     club();pg.click('.seg >> text=Indicações');pg.wait_for_selector('h3 >> text=Livro A');pg.click('text=Quero ler >> nth=-1');W();assert db['shelves'][0]['status']=='want'
     pg.click('text=Conversar');pg.wait_for_selector('#rm-t');W();pg.fill('#rm-t','Adorei');pg.press('#rm-t','Enter');pg.wait_for_selector('.m >> text=Adorei')
+    # indicar, corrigir e apagar um livro (conta sem ser da equipa e conta da equipa: a de testes é administradora)
+    club();pg.click('.seg >> text=Indicações');pg.click('text=Indicar um livro');pg.fill('#sg-t','Errado');pg.click('#sheet button[type=submit]');pg.wait_for_selector('h3 >> text=Errado')
+    mine=pg.locator('.book',has_text='Errado');assert db['books'][-1]['suggested_by']==ME
+    mine.locator('text=Editar').click();assert pg.input_value('#sg-t')=='Errado' and pg.input_value('#sg-a')=='';pg.fill('#sg-t','Certo');pg.fill('#sg-a','Autora');pg.click('#sheet button[type=submit]');pg.wait_for_selector('h3 >> text=Certo');assert db['books'][-1]['title']=='Certo' and db['books'][-1]['author']=='Autora';pg.screenshot(path='/tmp/t/livro.png')
+    pg.evaluate("S.role='user';render(true)");assert pg.locator('.book',has_text='Livro A').locator('text=Editar').count()==0
+    pg.locator('.book',has_text='Certo').locator('text=Editar').click();pg.fill('#sg-d','Muito bom');pg.click('#sheet button[type=submit]');W();assert db['books'][-1]['approved'] is False and db['books'][-1]['blurb']=='Muito bom'
+    pg.locator('.book',has_text='Certo').locator('text=Apagar').click();pg.click('#sheet >> text=Apagar >> nth=-1');W();assert [x['title'] for x in db['books']]==['Livro A'];pg.evaluate("S.role='admin';render(true)")
     club();pg.click('.seg >> text=À venda');pg.click('text=Vender um livro');pg.fill('#bs-t','Usado');pg.fill('#bs-p','5');pg.fill('#bs-ct','eu@x.pt');pg.click('#sheet button[type=submit]');pg.wait_for_selector('.menu >> text=Usado')
     pg.click('.seg >> text=Conversas');pg.click('text=Começar uma conversa');pg.fill('#nr-n','Poesia');pg.fill('#nr-t','Olá a todas');pg.click('#sheet button[type=submit]');pg.wait_for_selector('.m >> text=Olá a todas')
     pg.click('#tabs >> text=Comunidade');pg.click('text=Painel de administração');pg.wait_for_selector('[data-act=admhide]');pg.click('[data-act=admhide]');W();assert db['listings'][0]['status']=='hidden'
