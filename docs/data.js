@@ -146,21 +146,15 @@ const OUTFITS=[
  {id:'o12',t:'Cidade e praia',tags:['Verão','Viagem','Fim de semana'],pieces:['Camisa de linho aberta','Top','Calções de algodão','Chapéu','Sandálias rasas'],pal:['#F5F0E9','#D8C5AD','#D9BFC0']},
  {id:'o13',t:'Entrevista de emprego',tags:['Trabalho'],pieces:['Camisa lisa','Calças de alfaiataria','Blazer','Sapatos fechados'],pal:['#F5F0E9','#A99A8B','#40372F']}
 ];
-const FASHION_BRANDS=[
- {n:'Zara',d:'Tendências e básicos, de roupa a acessórios.',tags:'moda roupa tendencias basicos'},
- {n:'Mango',d:'Looks urbanos e casual chique.',tags:'moda roupa casual chique trabalho'},
- {n:'COS',d:'Minimalismo e linhas limpas.',tags:'moda roupa minimalista neutro'},
- {n:'Massimo Dutti',d:'Alfaiataria e peças de aspeto cuidado.',tags:'moda roupa alfaiataria trabalho festa'},
- {n:'Uniqlo',d:'Básicos e malhas para o dia a dia.',tags:'moda roupa basicos malhas inverno'},
- {n:'Arket',d:'Essenciais modernos em tons calmos.',tags:'moda roupa neutro essenciais'},
- {n:'& Other Stories',w:1,d:'Moda feminina com um toque de estilo próprio.',tags:'moda roupa festa acessorios'},
- {n:'Sézane',w:1,d:'Peças femininas de inspiração francesa.',tags:'moda roupa vestidos'},
- {n:'Lanidor',w:1,d:'Marca portuguesa de moda feminina.',tags:'moda roupa portuguesa'},
- {n:'Sacoor',d:'Marca portuguesa de roupa e acessórios.',tags:'moda roupa portuguesa trabalho'},
- {n:'Salsa Jeans',d:'Marca portuguesa conhecida pelas calças de ganga.',tags:'moda jeans ganga portuguesa'},
- {n:'Parfois',d:'Malas e acessórios.',tags:'acessorios malas bijuteria viagem'},
- {n:'Bimba y Lola',d:'Malas, sapatos e acessórios.',tags:'acessorios malas sapatos'},
- {n:'Vinted',d:'Mercado de roupa em segunda mão.',tags:'segunda mao usada vintage sustentavel'}
+/* ideias no Pinterest: [nome, pesquisa em inglês (dá mais resultados), foto para ela, foto para ele] */
+const PIN_STYLES=[
+ ['Casual','casual outfit','rua','hganga'],['Moderno','modern outfit','urbano','hcores'],['Elegante','elegant outfit','vestido','hfato'],['Minimalista','minimalist outfit','olhar','hcafe'],
+ ['Streetwear','streetwear outfit','macacao','hcapuz'],['Clássico','classic old money outfit','moda','hfato'],['Desportivo','sporty athleisure outfit','compras','hbone'],['Vintage','vintage outfit','cafe','hcasaco'],
+ ['Boho','boho chic outfit','inverno','',1],['Romântico','romantic feminine outfit','vestido','',1],['Básicos','capsule wardrobe basics','mala','hmochila'],['Alternativo','grunge alternative outfit','urbano','hcapuz']
+];
+const PIN_OCCASIONS=[
+ ['Trabalho','work office outfit'],['Faculdade','college outfit'],['Encontro','date night outfit'],['Festa','party night outfit'],['Casamento','wedding guest outfit'],['Praia','beach outfit'],
+ ['Viagem','travel airport outfit'],['Ginásio','gym outfit'],['Primavera','spring outfit'],['Verão','summer outfit'],['Outono','autumn outfit'],['Inverno','winter outfit']
 ];
 const REPORT_REASONS=['Assédio ou ofensas','Spam ou publicidade enganosa','Conteúdo impróprio','Pessoa que parece ter menos de 18 anos','Venda de algo proibido ou fraude','Outro motivo'];
 

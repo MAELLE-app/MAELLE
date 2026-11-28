@@ -41,7 +41,7 @@ const LOAD={
  },
  groups:()=>rest('groups?select=id,name,description,topic,rules,status,owner_id,group_members(user_id)&order=created_at.desc&limit=200'),
  qa:()=>rest('questions?select=id,body,created_at,author_id,'+AUTHOR('questions')+',answers(id,body,created_at,author_id,'+AUTHOR('answers')+')&order=created_at.desc&limit=60'),
- member:id=>rest('profiles?select=id,username,bio,avatar_url,interests&id=eq.'+encodeURIComponent(id)),
+ member:id=>rest('profiles?select=id,username,bio,avatar_url,interests,color&id=eq.'+encodeURIComponent(id)),
  social:id=>{const u=encodeURIComponent(id),p=k=>k+':profiles!follows_'+k+'_id_fkey(username,avatar_url)';return rest('follows?select=follower_id,followed_id,'+p('follower')+','+p('followed')+'&or=(follower_id.eq.'+u+',followed_id.eq.'+u+')&order=created_at.desc&limit=1000')},
  people:k=>{const q=k.slice(1);return rest('profiles?select=id,username,avatar_url,bio&id=neq.'+S.auth.uid+(q?'&username=ilike.'+encodeURIComponent('*'+q+'*'):'')+'&order=created_at.desc&limit=40')},
  blocks:()=>rest('blocks?select=blocked_id,who:profiles!blocks_blocked_id_fkey(username)&blocker_id=eq.'+S.auth.uid),
@@ -147,7 +147,7 @@ shared('community',()=>`<div class="page">${head('COMMUNITY','Partilha, descobre
  ${adminLink()}
  <div class="card cream" style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:var(--muted)">${ic(P.shield,24)}</span><p class="p14" style="margin:0">Espaço só para maiores de 18 anos. Podes denunciar ou bloquear qualquer utilizadora.</p></div></div>`);
 let FEED='main';
-const feedSeg=()=>`<div class="seg">${[['main','Todas'],['following','Seguidos']].map(x=>`<button class="${FEED===x[0]?'on':''}" data-act="feedtab" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+const feedSeg=()=>`<div class="seg">${[['main','Todas'],['following','Seguindo']].map(x=>`<button class="${FEED===x[0]?'on':''}" data-act="feedtab" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>`;
 shared('posts',()=>`<div class="page">${head('Publicações','')}${feedSeg()}${FEED==='main'?composer('main','po-t','Partilha uma ideia, uma dica ou uma pergunta')+feed('main',false,'Ainda não há publicações. Escreve a primeira.'):feed('following',false,'Segue perfis para veres aqui as publicações.<br><button class="link" data-act="go" data-v="people">Encontrar pessoas</button>')}</div>`,()=>load('posts:'+FEED));
 
 /* ---------- seguir e encontrar pessoas ---------- */
@@ -155,7 +155,7 @@ const followers=id=>(C.social[id]||[]).filter(f=>f.followed_id===id);
 const following=id=>(C.social[id]||[]).filter(f=>f.follower_id===id);
 const iFollow=id=>following(S.auth.uid).some(f=>f.followed_id===id);
 const followBtn=id=>C.social[S.auth.uid]?`<button class="btn small ${iFollow(id)?'ghost':''}" data-act="follow" data-id="${esc(id)}" aria-pressed="${iFollow(id)}">${iFollow(id)?'A seguir':'Seguir'}</button>`:'';
-const stats=id=>{const n=(ok,l)=>ok?l.length:'…',s=C.social[id],p=C.posts['u-'+id],b=t=>`data-act="go" data-v="follows" data-id="${esc(id)}" data-t="${t}"`;return `<div class="stats"><div><b>${n(p,p||[])}</b><span>Publicações</span></div><button ${b('followers')}><b>${n(s,followers(id))}</b><span>Seguidoras</span></button><button ${b('following')}><b>${n(s,following(id))}</b><span>Seguidos</span></button></div>`};
+const stats=id=>{const n=(ok,l)=>ok?l.length:'…',s=C.social[id],p=C.posts['u-'+id],b=t=>`data-act="go" data-v="follows" data-id="${esc(id)}" data-t="${t}"`;return `<div class="stats"><div><b>${n(p,p||[])}</b><span>Publicações</span></div><button ${b('followers')}><b>${n(s,followers(id))}</b><span>Seguidores</span></button><button ${b('following')}><b>${n(s,following(id))}</b><span>Seguindo</span></button></div>`};
 const blockedId=id=>C.blocks.some(b=>b.id===id);
 const personRow=(id,a,bio,extra)=>`<div class="prsn">${person(id,face(a,44)+`<span class="tx" data-nt><b>${esc((a&&a.username)||'Utilizadora')}</b>${bio?`<small>${esc(bio)}</small>`:''}</span>`)}${id===S.auth.uid?'':extra||followBtn(id)}</div>`;
 const needsLogin=t=>`<div class="page">${head(t,'')}<div class="empty">Entra na tua conta para veres perfis.</div></div>`;
@@ -166,7 +166,7 @@ const paintPeople=()=>{const r=$('#plist');if(r&&online())r.innerHTML=peopleList
 V.people={tab:'community',html:()=>{checkOwner();if(!online())return needsLogin('Encontrar pessoas');return `<div class="page">${head('Encontrar pessoas','Descobre perfis e segue quem gostas.')}<div class="addrow" style="margin-bottom:12px"><input class="field" id="pq" type="search" value="${esc(PQ)}" placeholder="Procurar por nome" aria-label="Procurar por nome" maxlength="40" data-input="people" autocomplete="off"></div><div id="plist">${peopleList()}</div></div>`},
  after:()=>{if(online()){load('social:'+S.auth.uid);load('blocks');load(peopleKey()).then(paintPeople)}}};
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.input==='people'){PQ=t.value.replace(/[*%_,():"\\]/g,'').trim();clearTimeout(pqTimer);pqTimer=setTimeout(()=>{paintPeople();load(peopleKey()).then(paintPeople)},300)}});
-V.follows={tab:'community',html:p=>{checkOwner();const own=online()&&p.id===S.auth.uid,fw=p.t==='followers',title=fw?'Seguidoras':'Seguidos';if(!online())return needsLogin(title);
+V.follows={tab:'community',html:p=>{checkOwner();const own=online()&&p.id===S.auth.uid,fw=p.t==='followers',title=fw?'Seguidores':'Seguindo';if(!online())return needsLogin(title);
  const l=C.social[p.id]&&(fw?followers(p.id):following(p.id)).filter(f=>!blockedId(fw?f.follower_id:f.followed_id));
  return `<div class="page">${head(title,'')}${l?(l.map(f=>{const id=fw?f.follower_id:f.followed_id;return personRow(id,fw?f.follower:f.followed,'',own&&fw?followBtn(id)+`<button class="mini" data-act="unfollower" data-id="${esc(id)}">Remover</button>`:'')}).join('')||`<div class="empty">${fw?'Ainda sem seguidoras.':'Ainda não segue ninguém.'}</div>`):waiting('social:'+p.id)}</div>`},
  after:p=>{if(online()){load('social:'+p.id);load('social:'+S.auth.uid);load('blocks')}}};
@@ -194,7 +194,7 @@ V.user={tab:'community',html:p=>{checkOwner();if(!online())return `<div class="p
  const l=C.member[p.id],u=l&&l[0];
  if(!u)return `<div class="page">${head('Perfil','')}${l?'<div class="empty">Este perfil não está disponível.</div>':waiting('member:'+p.id)}</div>`;
  if(C.blocks.some(b=>b.id===p.id))return `<div class="page">${head('Perfil','')}<div class="empty">Bloqueaste esta conta.</div></div>`;
- return `<div class="page">${head('Perfil','')}${profileHead(u.username,face(u,96),u.bio,u.interests)}${stats(u.id)}<div class="prow">${u.id===S.auth.uid?'':followBtn(u.id)+`<button class="btn small ghost" data-act="go" data-v="chat" data-id="${esc(u.id)}">${ic(P.chat,16)} Mensagem</button>`}</div><div class="c" style="margin:0 0 18px">${u.id===S.auth.uid?'':mod('profile',u.id,u.id,u.username)}</div>${profilePosts('u-'+p.id,C.posts['u-'+p.id],x=>srvPost(x,'u-'+p.id),'Ainda sem publicações.')}</div>`},
+ return `<div class="page themed" style="${themeStyle(u.color)}">${head('Perfil','')}${profileHead(u.username,face(u,96),u.bio,u.interests,u.color)}${stats(u.id)}<div class="prow">${u.id===S.auth.uid?'':followBtn(u.id)+`<button class="btn small ghost" data-act="go" data-v="chat" data-id="${esc(u.id)}">${ic(P.chat,16)} Mensagem</button>`}</div><div class="c" style="margin:0 0 18px">${u.id===S.auth.uid?'':mod('profile',u.id,u.id,u.username)}</div>${profilePosts('u-'+p.id,C.posts['u-'+p.id],x=>srvPost(x,'u-'+p.id),'Ainda sem publicações.')}</div>`},
  after:p=>{if(online()){load('member:'+p.id);load('posts:u-'+p.id);load('social:'+p.id);load('social:'+S.auth.uid);load('blocks')}}};
 
 
@@ -259,7 +259,7 @@ ACT.srvdel=d=>act(async()=>{const p=d.t==='posts'&&(C.posts[d.sc]||[]).find(x=>x
 ACT.feedtab=d=>{FEED=d.t;render();load('posts:'+FEED)};
 const socialKeys=id=>['social:'+S.auth.uid,'social:'+id].concat(cur().v==='posts'?['posts:following']:[]);
 ACT.follow=d=>{const me=S.auth.uid,on=iFollow(d.id);act(()=>on?remove('follows?follower_id=eq.'+me+'&followed_id=eq.'+d.id):add('follows',{follower_id:me,followed_id:d.id}),on?'Deixaste de seguir':'Começaste a seguir',socialKeys(d.id)).then(paintPeople)};
-ACT.unfollower=d=>act(()=>remove('follows?follower_id=eq.'+d.id+'&followed_id=eq.'+S.auth.uid),'Seguidora removida',socialKeys(d.id));
+ACT.unfollower=d=>act(()=>remove('follows?follower_id=eq.'+d.id+'&followed_id=eq.'+S.auth.uid),'Seguidor removido',socialKeys(d.id));
 FORM.invite=(fd,f)=>{const l=fd.get('l').trim();if(!l)return toast('Escreve o nome da amiga.');send(f,()=>add('invites',{label:l}),'Convite criado',['admin'])};
 ACT.invrevoke=d=>act(()=>patch('invites?code=eq.'+encodeURIComponent(d.code),{revoked:true}),'Convite anulado',['admin']);
 ACT.invdel=d=>act(()=>remove('invites?code=eq.'+encodeURIComponent(d.code)),'Convite apagado',['admin']);

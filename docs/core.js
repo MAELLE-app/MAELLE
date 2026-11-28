@@ -51,7 +51,7 @@ const P={
 
 /* ---------- estado ---------- */
 const KEY='maelle-v3';
-const D=()=>({auth:null,owner:null,snap:null,role:'user',user:null,session:false,onboarded:false,age18:false,blocked18:false,profile:{username:'',bio:'',photo:''},interests:[],saved:[],events:[],tasks:[],goals:[],habits:[],wishes:[],boards:[],favs:[],brands:[],ch:{},journal:[],words:{},likes:{},looks:[],hair:'',skin:{d:'',am:[],pm:[]},bnotes:{},groups:{},mygroups:[],gposts:null,posts:null,qa:null,myprods:[],mysvc:[],covers:{},blocked:[],reports:[],shelf:{},mybooks:[],sales:null,rooms:null,myrooms:[]});
+const D=()=>({color:'',auth:null,owner:null,snap:null,role:'user',user:null,session:false,onboarded:false,age18:false,blocked18:false,profile:{username:'',bio:'',photo:''},interests:[],saved:[],events:[],tasks:[],goals:[],habits:[],wishes:[],boards:[],favs:[],brands:[],ch:{},journal:[],words:{},likes:{},looks:[],hair:'',skin:{d:'',am:[],pm:[]},bnotes:{},groups:{},mygroups:[],gposts:null,posts:null,qa:null,myprods:[],mysvc:[],covers:{},blocked:[],reports:[],shelf:{},mybooks:[],sales:null,rooms:null,myrooms:[]});
 let S=D();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(D(),JSON.parse(raw))}catch(e){}
 function seed(){
@@ -174,7 +174,7 @@ const EVIMG={e1:'cabelo',e2:'criatividade',e3:'caneta'};
 const BTIMG={skincare:'beleza',hair:'cabelo',makeup:'cafe',outfits:'moda',trends:'macacao'};
 const MENUIMG={homem:'hfato',hanger:'vestido',book:'livros',spark:'beleza',plan:'caneta',list:'mesa',target:'roteiro',repeat:'brunch',gift:'compras',flower:'criatividade',
  cal:'panquecas',pen:'lapis',chat:'cafe',user:'olhar',send:'caderno',users:'convivio',help:'leitora',heart:'luz',bag:'loja',tag:'mala',store:'moda'};
-const BANNERS={signup:'convivio',login:'casa',interests:'convivio',saved:'luz',boards:'criatividade',board:'aparas',agenda:'caneta',tasks:'mesa',goals:'roteiro',habits:'brunch',wishes:'compras',
+const BANNERS={interests:'convivio',saved:'luz',boards:'criatividade',board:'aparas',agenda:'caneta',tasks:'mesa',goals:'roteiro',habits:'brunch',wishes:'compras',
  recs:'mala',shop:'loja',brands:'moda',sell:'secretaria',favs:'luz',challenges:'caminhada',creative:'lapis',digital:'plantas',cevents:'panquecas',
  posts:'convivio',people:'olhar',follows:'olhar',inbox:'caderno',groups:'brunch',qa:'leitora',room:'estante'};
 const photoOf=(k,cls,w)=>PHOTOS[k]?photoImg(k,cls,w):'';
@@ -198,6 +198,7 @@ function render(keep){
  let def=V[c.v];
  if(S.blocked18&&!S.session&&['welcome','signup','login'].indexOf(c.v)>=0)def=V.underage;
  breathStop();
+ if(typeof applyTheme==='function')applyTheme();
  el.innerHTML=def.html(c.p||{});
  $('#app').classList.toggle('has-tabs',!!def.tab);
  $('#tabs').innerHTML=TABS.map(t=>`<button data-act="tab" data-v="${t[0]}" class="${def.tab===t[0]?'on':''}" ${def.tab===t[0]?'aria-current="page"':''}>${ic(P[t[2]],22)}<span>${t[1]}</span></button>`).join('');

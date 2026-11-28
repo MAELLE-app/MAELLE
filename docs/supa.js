@@ -60,16 +60,17 @@ const TABLES=[
  {k:'journal',t:'journal',order:'created_at.asc',
   to:x=>({id:x.id,day:x.date,prompt:x.p||null,body:x.t}),from:r=>({id:r.id,date:r.day,p:r.prompt||'',t:r.body})}
 ];
-const emptySnap=()=>({tasks:{},events:{},goals:{},habits:{},wishes:{},journal:{},logs:{},interests:'[]'});
+const emptySnap=()=>({tasks:{},events:{},goals:{},habits:{},wishes:{},journal:{},logs:{},interests:'[]',color:''});
 function snapshot(){
  const s=emptySnap();
  TABLES.forEach(c=>S[c.k].forEach(x=>{if(isUUID(x.id))s[c.k][x.id]=JSON.stringify(c.to(x))}));
  S.habits.forEach(h=>{if(isUUID(h.id))h.days.forEach(d=>{s.logs[h.id+'|'+d]=1})});
- s.interests=JSON.stringify(S.interests);return s;
+ s.interests=JSON.stringify(S.interests);s.color=S.color||'';return s;
 }
 /* comparação independente da ordem das chaves */
 const canon=s=>JSON.stringify(s,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,i)=>(o[i]=v[i],o),{}):v);
-const pending=()=>online()&&canon(snapshot())!==canon(S.snap);
+/* cópias guardadas antes de haver cores contam como cor original */
+const pending=()=>{if(S.snap&&S.snap.color===undefined)S.snap.color='';return online()&&canon(snapshot())!==canon(S.snap)};
 
 /* ---------- enviar alterações ---------- */
 let flushing=null,timer=null,syncWarned=false;
@@ -95,6 +96,7 @@ function flush(){
    done(()=>add.forEach(l=>{old.logs[l]=1}))}
   for(const l of Object.keys(old.logs).filter(l=>!now.logs[l])){const a=l.split('|');await api('/rest/v1/habit_logs?habit_id=eq.'+a[0]+'&day=eq.'+a[1],{method:'DELETE'});done(()=>{delete old.logs[l]})}
   if(now.interests!==old.interests){await api('/rest/v1/profiles?id=eq.'+owner,{method:'PATCH',headers:{Prefer:'return=minimal'},body:{interests:JSON.parse(now.interests)}});done(()=>{old.interests=now.interests})}
+  if(now.color!==(old.color||'')){await api('/rest/v1/profiles?id=eq.'+owner,{method:'PATCH',headers:{Prefer:'return=minimal'},body:{color:now.color||null}});done(()=>{old.color=now.color})}
   syncWarned=false;
  })().finally(()=>{flushing=null});
  return flushing.then(()=>{if(pending())return flush()});
@@ -105,7 +107,7 @@ async function pull(){
  await flush();
  const owner=S.auth.uid,before=canon(snapshot());
  const rows=await Promise.all(TABLES.map(c=>api('/rest/v1/'+c.t+'?select=*&owner_id=eq.'+owner+'&order='+c.order)));
- const prof=await api('/rest/v1/profiles?id=eq.'+owner+'&select=username,bio,avatar_url,interests,role');
+ const prof=await api('/rest/v1/profiles?id=eq.'+owner+'&select=username,bio,avatar_url,interests,role,color');
  const habitIds=rows[3].map(r=>r.id);
  const logs=habitIds.length?await api('/rest/v1/habit_logs?select=habit_id,day&habit_id=in.('+habitIds.join(',')+')&order=day.desc&limit=1000'):[];
  if(!online()||S.auth.uid!==owner)return false;
@@ -116,7 +118,7 @@ async function pull(){
  logs.forEach(l=>{const h=S.habits.find(x=>x.id===l.habit_id);if(h)h.days.push(l.day)});
  const p=prof[0],photo=String(p.avatar_url||'');
  S.profile={username:p.username,bio:p.bio||'',photo:photo.startsWith(SB_URL+'/storage/v1/object/public/media/')&&!/["'<>\s]/.test(photo)?photo:''};
- S.interests=p.interests||[];S.role=p.role;if(S.interests.length)S.onboarded=true;
+ S.interests=p.interests||[];S.role=p.role;S.color=p.color||'';if(S.interests.length)S.onboarded=true;
  S.snap=snapshot();store();return view()!==was;
 }
 

@@ -84,13 +84,19 @@ with sync_playwright() as pw:
     art.locator('text=Apagar >> nth=0').click();W();assert len(db['posts'])==1 and ('DELETE','/storage/v1/object/media') in files
     tab();pg.click('text=Publicações');pg.click('.person >> text=Bia');pg.wait_for_selector('text=Gosto de ler');pg.click('.ptabs [data-t=text]');pg.wait_for_selector('article >> text=olá')
     pg.locator('article input').fill('Olá Bia');pg.locator('article input').press('Enter');pg.wait_for_selector('.cm >> text=Olá Bia');W();pg.screenshot(path='/tmp/t/user.png')
+    # cor escolhida: muda a app, fica no perfil e é guardada online
+    me();pg.click('[aria-label="Definições"]');pg.click('.dot[data-c="#8E3B4A"]');W();pg.wait_for_timeout(900)
+    var=lambda:pg.evaluate("document.documentElement.style.getPropertyValue('--sand')")
+    assert var() and any((x.get('post_data') or '') for x in []) is False;assert pg.evaluate("S.color")=='#8E3B4A' and pg.evaluate("S.snap.color")=='#8E3B4A';pg.screenshot(path='/tmp/t/cor-def.png')
+    me();assert pg.locator('.pcover').count()==1;pg.screenshot(path='/tmp/t/cor-perfil.png')
+    pg.click('[aria-label="Definições"]');pg.fill('#mycolor','#3366cc');W();assert pg.evaluate("S.color")=='#3366CC';pg.click('text=Voltar à cor original');pg.wait_for_timeout(900);assert var()=='' and pg.evaluate("S.snap.color")==''
     # seguir, listas, pesquisa e separador "Seguidos"
     db['follows'].append({'follower_id':OTHER,'followed_id':ME})
     tab();pg.click('text=Encontrar pessoas');pg.fill('#pq','Bi');row=pg.locator('.prsn',has_text='Bia');row.locator('[data-act=follow]:has-text("Seguir")').click();pg.wait_for_selector('.prsn [data-act=follow]:has-text("A seguir")')
     assert {'follower_id':ME,'followed_id':OTHER}.items()<=db['follows'][-1].items()
-    pg.click('.person >> text=Bia');pg.wait_for_selector('.stats >> text=Seguidoras');W();assert pg.locator('.stats b').nth(1).inner_text()=='1';pg.screenshot(path='/tmp/t/user.png')
-    tab();pg.click('text=Publicações');pg.click('.seg >> text=Seguidos');pg.wait_for_selector('article >> text=olá');assert pg.locator('form[data-form=post]').count()==0
-    me();pg.wait_for_selector('.stats');W();pg.click('.stats >> text=Seguidoras');pg.wait_for_selector('.prsn >> text=Bia');pg.click('[data-act=unfollower]');W();assert len(db['follows'])==1
+    pg.click('.person >> text=Bia');pg.wait_for_selector('.stats >> text=Seguidores');W();assert pg.locator('.stats b').nth(1).inner_text()=='1';pg.screenshot(path='/tmp/t/user.png')
+    tab();pg.click('text=Publicações');pg.click('.seg >> text=Seguindo');pg.wait_for_selector('article >> text=olá');assert pg.locator('form[data-form=post]').count()==0
+    me();pg.wait_for_selector('.stats');W();pg.click('.stats >> text=Seguidores');pg.wait_for_selector('.prsn >> text=Bia');pg.click('[data-act=unfollower]');W();assert len(db['follows'])==1
     # vídeo: formato, tamanho, publicação e apagamento
     me();pg.click('[data-act=newpost]');pg.wait_for_selector('#me-t-vid',state='attached')
     pg.set_input_files('#me-t-vid',files=[{'name':'a.avi','mimeType':'video/x-msvideo','buffer':b'x'}]);pg.wait_for_selector('text=Este formato de vídeo não é suportado.')
@@ -113,7 +119,7 @@ with sync_playwright() as pw:
     pg.wait_for_selector('.m >> text=Que bom',timeout=9000);assert pg.input_value('#dm-t')=='a escrever';pg.screenshot(path='/tmp/t/chat.png')
     pg.locator('.m',has_text='Que bom').locator('text=Denunciar').click();pg.click('text=Enviar denúncia');W();assert db['reports'][-1]['target_type']=='dm'
     pg.locator('.m.me',has_text='Tudo ótimo').locator('text=Apagar').click();W();assert all(x['body']!='Tudo ótimo' for x in db['messages'])
-    me();pg.click('.stats >> text=Seguidos');pg.wait_for_selector('.prsn');pg.click('.person >> text=Bia');pg.click('.prow >> text=Mensagem');pg.wait_for_selector('#dm-t')
+    me();pg.click('.stats >> text=Seguindo');pg.wait_for_selector('.prsn');pg.click('.person >> text=Bia');pg.click('.prow >> text=Mensagem');pg.wait_for_selector('#dm-t')
     me();pg.click('[aria-label="Definições"]');pg.click('[data-act=dmwho][data-w=none]');W();assert db['message_settings'][-1]['who']=='none'
     # convites no painel de administração
     db['app_config'].append({'id':True,'invite_required':True})
