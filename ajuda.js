@@ -1,6 +1,6 @@
 'use strict';
 /* Ajuda da loja: respostas escritas por nós. Nada é enviado nem guardado. */
-const TEAM='latoyamateus8@gmail.com';
+const TEAM='maelle.appoficial@gmail.com';
 /* p: palavras que identificam a pergunta (início de palavra, sem acentos), nas cinco línguas */
 const FAQ=[
  {id:'burla',q:'Suspeito de uma burla',p:'burla fraude golpe enganad roubad scam fraud arnaque estafa truffa denunci report signal',
