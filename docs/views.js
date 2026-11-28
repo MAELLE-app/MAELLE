@@ -20,11 +20,13 @@ ${edit?'':'<p class="tag c mt2">A world made for her</p>'}</div>`}};
 
 /* ---------- o meu perfil e definições ---------- */
 /* fotografia ou vídeo escolhido e ainda não publicado */
-let draft={sc:'',img:'',vid:null,url:''};
-const clearDraft=()=>{if(draft.url)URL.revokeObjectURL(draft.url);draft={sc:'',img:'',vid:null,url:''}};
+let draft={sc:'',img:'',vid:null,url:'',t:''};
+const clearDraft=()=>{if(draft.url)URL.revokeObjectURL(draft.url);draft={sc:'',img:'',vid:null,url:'',t:''}};
 const draftHTML=()=>draft.img||draft.url?`${draft.img?`<img class="postimg" src="${draft.img}" alt="">`:`<video class="postimg postvid" src="${draft.url}" controls playsinline preload="metadata"></video>`}<button type="button" class="mini" data-act="draftclear">Retirar</button>`:'';
 const profileHead=(name,pic,bio,interests)=>`<div class="phead">${pic}<h1 class="h1 c" data-nt>${esc(name)}</h1>${bio?`<p class="sub c" data-nt>${esc(bio)}</p>`:''}<div class="c">${(interests||[]).filter(k=>TOPICS[k]).map(k=>`<span class="tg">${TOPICS[k].label}</span>`).join('')}</div></div>`;
-const composer=(sc,id,ph)=>{if(draft.sc!==sc)clearDraft();const pick=(kind,type,label,icon)=>`<label class="btn small ghost" for="${id}-${kind}" style="cursor:pointer">${ic(P[icon],16)} ${label}</label><input type="file" id="${id}-${kind}" accept="${type}" hidden data-change="post${kind}">`;return `<form data-form="post" data-sc="${sc}" class="stack" style="margin-bottom:18px"><textarea class="field" id="${id}" name="t" placeholder="${ph}" maxlength="400" aria-label="Nova publicação" style="min-height:92px"></textarea><div class="postprev">${draftHTML()}</div><div class="row-between"><span class="picks">${pick('img','image/*','Foto','cam')}${online()?pick('vid','video/mp4,video/quicktime,video/webm','Vídeo','video'):''}</span><button class="btn small" type="submit">Publicar</button></div></form>`};
+const composer=(sc,id,ph)=>{if(draft.sc!==sc){clearDraft();draft.sc=sc}const pick=(kind,type,label,icon)=>`<label class="btn small ghost" for="${id}-${kind}" style="cursor:pointer">${ic(P[icon],16)} ${label}</label><input type="file" id="${id}-${kind}" accept="${type}" hidden data-change="post${kind}">`;return `<form data-form="post" data-sc="${sc}" class="stack composer" style="margin-bottom:18px"><span class="picks">${pick('img','image/*','Foto','cam')}${online()?pick('vid','video/mp4,video/quicktime,video/webm','Vídeo','video'):''}</span><div class="postprev">${draftHTML()}</div><label class="meta" for="${id}">A tua frase</label><textarea class="field" id="${id}" name="t" data-input="frase" placeholder="${ph}" maxlength="400" style="min-height:92px">${esc(draft.t)}</textarea><button class="btn" type="submit">Publicar</button></form>`};
+/* a frase escrita mantém-se se o ecrã se atualizar antes de publicar */
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.input==='frase')draft.t=t.value});
 /* publicações do perfil em grelha: fotografias e vídeos lado a lado; o texto tem separador próprio */
 const PTABS={};let newPost=false;
 const PTAB_LIST=[['grid','grid','Fotos e vídeos'],['video','reel','Vídeos'],['text','lines','Texto']];
