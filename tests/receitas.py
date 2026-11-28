@@ -6,7 +6,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8772),functools.partial(Q,directory=str(D)));threading.Thread(target=srv.serve_forever,daemon=True).start()
 ME=str(uuid.uuid4());OTHER=str(uuid.uuid4());NOW='2026-11-26T07:00:00+00:00'
-db={k:[] for k in 'tasks events goals habits wishlist journal habit_logs posts comments post_likes groups group_members questions answers reports blocks books shelves listings favorites brands brand_follows book_rooms room_messages invites app_config follows messages message_settings'.split()}
+db={k:[] for k in 'tasks events goals habits wishlist journal habit_logs posts comments post_likes groups group_members questions answers reports blocks books shelves listings favorites brands brand_follows book_rooms room_messages invites app_config follows messages message_settings post_owners'.split()}
 db['posts'].append({'id':str(uuid.uuid4()),'author_id':OTHER,'group_id':None,'body':'<img src=x onerror=alert(1)> olá','status':'visible','created_at':NOW})
 names={ME:'Admin',OTHER:'Bia'};calls=[];uploads=[]
 def A(i):return {'username':names[i]}
@@ -20,7 +20,7 @@ def match(x,qs):
     return True
 def shape(t,x):
     x=dict(x)
-    if 'author_id' in x:x['author']=A(x['author_id'])
+    if 'author_id' in x:x['author']=A(x['author_id']) if x['author_id'] else None
     if t=='posts':
         x['comments']=[shape('comments',c) for c in db['comments'] if c['post_id']==x['id']];x['post_likes']=[l for l in db['post_likes'] if l['post_id']==x['id']]
     if t=='questions':x['answers']=[shape('answers',c) for c in db['answers'] if c['question_id']==x['id']]
@@ -51,6 +51,8 @@ def route(r):
             x.setdefault('id',str(uuid.uuid4()));x.setdefault('created_at',NOW)
             if t in('posts','groups'):x.setdefault('status','visible' if t=='posts' else 'active')
             if t=='reports':x['status']='open'
+            if t=='posts' and x.get('anonymous'):
+                db['post_owners'].append({'post_id':x['id'],'user_id':x['author_id']});x['author_id']=None
             d.append(x)
             if t=='groups':db['group_members'].append({'group_id':x['id'],'user_id':x['owner_id'],'role':'admin'})
         return ok(None,201)
@@ -126,6 +128,15 @@ with sync_playwright() as pw:
     pg.click('.plooks [data-s=share]');pg.set_input_files('#pimgin',files=[{'name':'a.png','mimeType':'image/png','buffer':jpg}]);pg.wait_for_selector('#pimgprev img')
     pg.fill('#sh-t','Look do perfil');pg.fill('#sh-s','Jeans e blazer');send();pg.wait_for_selector('.plooks .scard >> text=Look do perfil');noscroll();pg.screenshot(path='/tmp/t/perfil-moda.png',full_page=True)
     author=db['posts'][-1]['author_id'];pg.evaluate("id=>{stack=[{v:'home',p:{}},{v:'user',p:{id:id}}];render()}",author)
+    # partilhar sem aparecer
+    go('receitas');pg.click('[data-s=share]');ok(pg.is_checked('input[name=v][value=""]'))
+    pg.set_input_files('#pimgin',files=[{'name':'a.png','mimeType':'image/png','buffer':jpg}]);pg.wait_for_selector('#pimgprev img')
+    pg.fill('#sh-t','Receita secreta');pg.fill('#sh-i','Farinha');pg.fill('#sh-s','Misturar');pg.check('input[value=anon]');noscroll();pg.screenshot(path='/tmp/t/anon-form.png');send();pg.wait_for_selector('.scard >> text=Receita secreta')
+    x=db['posts'][-1];ok(x['anonymous'] is True and x['author_id'] is None and '/media/anon/' in x['image_url'] and ME not in x['image_url'],x)
+    card=pg.locator('.scard',has_text='Receita secreta');ok('Anónima' in card.inner_text() and 'Admin' not in card.inner_text());card.click();pg.wait_for_selector('article >> text=Partilha tua')
+    art=pg.locator('article');ok(art.locator('.who .person').count()==0 and art.locator('text=Apagar').count()>=1 and art.locator('text=Bloquear').count()==0);pg.screenshot(path='/tmp/t/anon-post.png')
+    db['post_owners'][-1]['user_id']=OTHER;pg.evaluate("()=>{S.role='user';C.posts={};C.at={};stack=[{v:'home',p:{}},{v:'topic',p:{k:'receitas'}}];render()}");pg.wait_for_selector('.scard >> text=Receita secreta');pg.locator('.scard',has_text='Receita secreta').click();pg.wait_for_selector('article >> text=Anónima')
+    ok(pg.locator('article >> text=Partilha tua').count()==0 and pg.locator('article >> text=Apagar').count()==0 and pg.locator('article >> text=Denunciar').count()==1 and pg.locator('article >> text=Bloquear').count()==0);pg.evaluate("S.role='admin'")
     # no feed aparece com o nome e os passos recolhidos
     pg.click('#tabs >> text=Comunidade');pg.click('text=Publicações');pg.wait_for_selector('article >> text=Parede de quadros');ok(not pg.locator('article .steps').first.is_visible())
     pg.locator('article summary').first.click();ok(pg.locator('article .steps li').first.is_visible());noscroll()
