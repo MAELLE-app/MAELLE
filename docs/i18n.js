@@ -689,6 +689,10 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+PROCURAR OUTFITS E MARCAS=FIND OUTFITS AND BRANDS
+Ver todos os looks=See all looks
+Ainda sem looks.=No looks yet.
+Entra na tua conta para partilhares looks.=Sign in to share looks.
 Editar=Edit
 Editar indicação=Edit recommendation
 Apagar esta indicação?=Delete this recommendation?
@@ -1676,6 +1680,10 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+PROCURAR OUTFITS E MARCAS¦CHERCHER TENUES ET MARQUES¦BUSCAR OUTFITS Y MARCAS¦CERCA OUTFIT E MARCHE
+Ver todos os looks¦Voir tous les looks¦Ver todos los looks¦Vedi tutti i look
+Ainda sem looks.¦Pas encore de looks.¦Todavía no hay looks.¦Ancora nessun look.
+Entra na tua conta para partilhares looks.¦Connecte-toi pour partager des looks.¦Entra en tu cuenta para compartir looks.¦Accedi per condividere i look.
 Editar¦Modifier¦Editar¦Modifica
 Editar indicação¦Modifier la recommandation¦Editar recomendación¦Modifica consiglio
 Apagar esta indicação?¦Supprimer cette recommandation ?¦¿Borrar esta recomendación?¦Eliminare questo consiglio?
