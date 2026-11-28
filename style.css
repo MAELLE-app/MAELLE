@@ -349,3 +349,4 @@ textarea.field#sh-i,textarea.field#sh-s{min-height:110px}
 .botlist .b p{margin:0 0 8px}.botlist .b p:last-child{margin:0}
 .botlist .bot{align-self:flex-start;background:var(--white)}
 .botlist .me{align-self:flex-end;background:var(--cream);scroll-margin-top:12px}
+.composer .meta{margin:4px 0 -4px 6px}.composer .postprev:empty{display:none}
