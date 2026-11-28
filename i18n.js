@@ -535,7 +535,7 @@ Continuar=Continue
 Escolhe pelo menos um tema.=Choose at least one topic.
 Bem-vinda ao teu universo=Welcome to your world
 Descobre, inspira-te e faz parte da nossa comunidade.=Discover, get inspired and join our community.
-Procura outfits e marcas, de todos os estilos=Find outfits and brands in every style
+Ideias de outfits em todos os estilos=Outfit ideas in every style
 Clube de Livros=Book Club
 Indicações, livros à venda e conversas=Recommendations, books for sale and chats
 Para ti=For you
@@ -689,6 +689,50 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+A TUA COR=YOUR COLOUR
+Escolhe a cor da tua app e do teu perfil.=Choose the colour of your app and profile.
+Outra cor à tua escolha=Another colour of your choice
+Voltar à cor original=Back to the original colour
+Nas cores muito fortes, os botões ficam mais suaves para o texto se ler bem. O teu perfil mostra a cor tal como a escolheste.=With very strong colours, buttons are softened so text stays readable. Your profile shows the colour exactly as chosen.
+Cor guardada=Colour saved
+Original=Original
+Rosa=Pink
+Lilás=Lilac
+Azul=Blue
+Verde=Green
+Terracota=Terracotta
+Dourado=Gold
+Bordô=Burgundy
+Azul-marinho=Navy
+Preto=Black
+Ideias de outfits para ela e para ele.=Outfit ideas for her and for him.
+PROCURAR OUTFITS=FIND OUTFITS
+Procurar outfits=Find outfits
+ESTILOS NO PINTEREST=STYLES ON PINTEREST
+PARA CADA OCASIÃO=FOR EVERY OCCASION
+Ver a minha pesquisa no Pinterest=See my search on Pinterest
+Ver mais no Pinterest=See more on Pinterest
+Sem resultados nas nossas ideias. Experimenta a pesquisa no Pinterest.=No results in our ideas. Try searching on Pinterest.
+As imagens são ilustrativas. As ligações abrem o Pinterest, fora da MAELLE.=Images are illustrative. Links open Pinterest, outside MAELLE.
+Casual=Casual
+Moderno=Modern
+Elegante=Elegant
+Minimalista=Minimalist
+Streetwear=Streetwear
+Clássico=Classic
+Desportivo=Sporty
+Vintage=Vintage
+Boho=Boho
+Romântico=Romantic
+Básicos=Basics
+Alternativo=Alternative
+Faculdade=College
+Encontro=Date
+Casamento=Wedding
+Praia=Beach
+Ginásio=Gym
+Primavera=Spring
+Outono=Autumn
 Convite apagado=Invite deleted
 Anónima=Anonymous
 Partilha tua=Your post
@@ -965,8 +1009,8 @@ Retirar=Remove
 A enviar o vídeo…=Uploading the video…
 O vídeo é grande demais. O limite é 30 MB.=The video is too big. The limit is 30 MB.
 Este formato de vídeo não é suportado.=This video format is not supported.
-Seguidos=Following
-Seguidoras=Followers
+Seguindo=Following
+Seguidores=Followers
 Remover=Remove
 Encontrar pessoas=Find people
 Descobre perfis e segue quem gostas.=Discover profiles and follow the ones you like.
@@ -978,7 +1022,7 @@ Todas=All
 Segue perfis para veres aqui as publicações.=Follow profiles to see their posts here.
 Começaste a seguir=You are now following
 Deixaste de seguir=You unfollowed
-Seguidora removida=Follower removed
+Seguidor removido=Follower removed
 Mensagens=Messages
 Quem sigo=People I follow
 Ninguém=No one
@@ -1533,7 +1577,7 @@ Continuar¦Continuer¦Continuar¦Continua
 Escolhe pelo menos um tema.¦Choisis au moins un thème.¦Elige al menos un tema.¦Scegli almeno un tema.
 Bem-vinda ao teu universo¦Bienvenue dans ton univers¦Bienvenida a tu universo¦Benvenuta nel tuo universo
 Descobre, inspira-te e faz parte da nossa comunidade.¦Découvre, inspire-toi et rejoins notre communauté.¦Descubre, inspírate y forma parte de nuestra comunidad.¦Scopri, lasciati ispirare ed entra nella nostra community.
-Procura outfits e marcas, de todos os estilos¦Trouve des tenues et des marques de tous les styles¦Busca looks y marcas de todos los estilos¦Cerca outfit e marchi di ogni stile
+Ideias de outfits em todos os estilos¦Des idées de tenues dans tous les styles¦Ideas de outfits en todos los estilos¦Idee outfit in tutti gli stili
 Clube de Livros¦Club de lecture¦Club de lectura¦Club del libro
 Indicações, livros à venda e conversas¦Recommandations, livres à vendre et discussions¦Recomendaciones, libros en venta y charlas¦Consigli, libri in vendita e chiacchiere
 Para ti¦Pour toi¦Para ti¦Per te
@@ -1687,6 +1731,50 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+A TUA COR¦TA COULEUR¦TU COLOR¦IL TUO COLORE
+Escolhe a cor da tua app e do teu perfil.¦Choisis la couleur de ton appli et de ton profil.¦Elige el color de tu app y de tu perfil.¦Scegli il colore della tua app e del tuo profilo.
+Outra cor à tua escolha¦Une autre couleur au choix¦Otro color a tu elección¦Un altro colore a tua scelta
+Voltar à cor original¦Revenir à la couleur d’origine¦Volver al color original¦Torna al colore originale
+Nas cores muito fortes, os botões ficam mais suaves para o texto se ler bem. O teu perfil mostra a cor tal como a escolheste.¦Avec des couleurs très vives, les boutons sont adoucis pour que le texte reste lisible. Ton profil montre la couleur telle quelle.¦Con colores muy fuertes, los botones se suavizan para leer bien el texto. Tu perfil muestra el color tal como lo elegiste.¦Con colori molto forti i pulsanti sono attenuati per leggere bene il testo. Il profilo mostra il colore come lo hai scelto.
+Cor guardada¦Couleur enregistrée¦Color guardado¦Colore salvato
+Original¦Original¦Original¦Originale
+Rosa¦Rose¦Rosa¦Rosa
+Lilás¦Lilas¦Lila¦Lilla
+Azul¦Bleu¦Azul¦Blu
+Verde¦Vert¦Verde¦Verde
+Terracota¦Terre cuite¦Terracota¦Terracotta
+Dourado¦Doré¦Dorado¦Oro
+Bordô¦Bordeaux¦Burdeos¦Bordeaux
+Azul-marinho¦Bleu marine¦Azul marino¦Blu navy
+Preto¦Noir¦Negro¦Nero
+Ideias de outfits para ela e para ele.¦Des idées de tenues pour elle et pour lui.¦Ideas de outfits para ella y para él.¦Idee outfit per lei e per lui.
+PROCURAR OUTFITS¦CHERCHER DES TENUES¦BUSCAR OUTFITS¦CERCA OUTFIT
+Procurar outfits¦Chercher des tenues¦Buscar outfits¦Cerca outfit
+ESTILOS NO PINTEREST¦STYLES SUR PINTEREST¦ESTILOS EN PINTEREST¦STILI SU PINTEREST
+PARA CADA OCASIÃO¦POUR CHAQUE OCCASION¦PARA CADA OCASIÓN¦PER OGNI OCCASIONE
+Ver a minha pesquisa no Pinterest¦Voir ma recherche sur Pinterest¦Ver mi búsqueda en Pinterest¦Vedi la mia ricerca su Pinterest
+Ver mais no Pinterest¦Voir plus sur Pinterest¦Ver más en Pinterest¦Vedi altro su Pinterest
+Sem resultados nas nossas ideias. Experimenta a pesquisa no Pinterest.¦Aucun résultat dans nos idées. Essaie sur Pinterest.¦Sin resultados en nuestras ideas. Prueba en Pinterest.¦Nessun risultato tra le nostre idee. Prova su Pinterest.
+As imagens são ilustrativas. As ligações abrem o Pinterest, fora da MAELLE.¦Images à titre illustratif. Les liens ouvrent Pinterest, hors de MAELLE.¦Imágenes ilustrativas. Los enlaces abren Pinterest, fuera de MAELLE.¦Immagini illustrative. I link aprono Pinterest, fuori da MAELLE.
+Casual¦Décontracté¦Casual¦Casual
+Moderno¦Moderne¦Moderno¦Moderno
+Elegante¦Élégant¦Elegante¦Elegante
+Minimalista¦Minimaliste¦Minimalista¦Minimalista
+Streetwear¦Streetwear¦Streetwear¦Streetwear
+Clássico¦Classique¦Clásico¦Classico
+Desportivo¦Sportif¦Deportivo¦Sportivo
+Vintage¦Vintage¦Vintage¦Vintage
+Boho¦Bohème¦Boho¦Boho
+Romântico¦Romantique¦Romántico¦Romantico
+Básicos¦Basiques¦Básicos¦Basici
+Alternativo¦Alternatif¦Alternativo¦Alternativo
+Faculdade¦Fac¦Universidad¦Università
+Encontro¦Rendez-vous¦Cita¦Appuntamento
+Casamento¦Mariage¦Boda¦Matrimonio
+Praia¦Plage¦Playa¦Spiaggia
+Ginásio¦Salle de sport¦Gimnasio¦Palestra
+Primavera¦Printemps¦Primavera¦Primavera
+Outono¦Automne¦Otoño¦Autunno
 Convite apagado¦Invitation supprimée¦Invitación borrada¦Invito eliminato
 Anónima¦Anonyme¦Anónima¦Anonima
 Partilha tua¦Ton partage¦Tu publicación¦La tua condivisione
@@ -1963,8 +2051,8 @@ Retirar¦Retirer¦Quitar¦Rimuovi
 A enviar o vídeo…¦Envoi de la vidéo…¦Subiendo el vídeo…¦Caricamento del video…
 O vídeo é grande demais. O limite é 30 MB.¦La vidéo est trop lourde. La limite est de 30 Mo.¦El vídeo es demasiado grande. El límite es de 30 MB.¦Il video è troppo grande. Il limite è di 30 MB.
 Este formato de vídeo não é suportado.¦Ce format vidéo n'est pas pris en charge.¦Este formato de vídeo no es compatible.¦Questo formato video non è supportato.
-Seguidos¦Abonnements¦Seguidos¦Seguiti
-Seguidoras¦Abonnées¦Seguidoras¦Follower
+Seguindo¦Abonnements¦Seguidos¦Seguiti
+Seguidores¦Abonnées¦Seguidoras¦Follower
 Remover¦Retirer¦Quitar¦Rimuovi
 Encontrar pessoas¦Trouver des personnes¦Buscar personas¦Trova persone
 Descobre perfis e segue quem gostas.¦Découvre des profils et suis ceux que tu aimes.¦Descubre perfiles y sigue los que te gusten.¦Scopri profili e segui quelli che ti piacciono.
@@ -1976,7 +2064,7 @@ Todas¦Toutes¦Todas¦Tutti
 Segue perfis para veres aqui as publicações.¦Suis des profils pour voir leurs publications ici.¦Sigue perfiles para ver aquí sus publicaciones.¦Segui dei profili per vedere qui i loro post.
 Começaste a seguir¦Tu suis ce profil¦Ahora sigues este perfil¦Ora segui questo profilo
 Deixaste de seguir¦Tu ne suis plus ce profil¦Has dejado de seguir¦Non segui più questo profilo
-Seguidora removida¦Abonnée retirée¦Seguidora eliminada¦Follower rimosso
+Seguidor removido¦Abonnée retirée¦Seguidora eliminada¦Follower rimosso
 Mensagens¦Messages¦Mensajes¦Messaggi
 Quem sigo¦Les personnes suivies¦A quienes sigo¦Chi seguo
 Ninguém¦Personne¦Nadie¦Nessuno
