@@ -120,6 +120,12 @@ with sync_playwright() as pw:
         for i in (prefix+n for n in '1234'):
             go(k);pg.click(f'article button.link[data-id="{i}"]');pg.wait_for_selector('.hero img');ok(pg.locator('.steps li').count()>=3 and pg.locator('.ings li').count()>=1,i);noscroll()
     ok(pg.evaluate('Object.keys(IDEAS).every(i=>DETAIL[i])'))
+    # looks no Style Finder e no separador Moda do perfil
+    pg.evaluate("()=>{stack=[{v:'home',p:{}},{v:'finder',p:{}}];render()}");pg.wait_for_selector('.scard >> text=Teste moda');ok(pg.locator('#fq').count()==1);noscroll();pg.screenshot(path='/tmp/t/finder.png')
+    pg.click('#tabs >> text=Perfil');pg.click('.ptabs [data-t=fashion]');pg.wait_for_selector('.plooks .scard >> text=Teste moda');ok(pg.locator('.plooks .scard').count()==1)
+    pg.click('.plooks [data-s=share]');pg.set_input_files('#pimgin',files=[{'name':'a.png','mimeType':'image/png','buffer':jpg}]);pg.wait_for_selector('#pimgprev img')
+    pg.fill('#sh-t','Look do perfil');pg.fill('#sh-s','Jeans e blazer');send();pg.wait_for_selector('.plooks .scard >> text=Look do perfil');noscroll();pg.screenshot(path='/tmp/t/perfil-moda.png',full_page=True)
+    author=db['posts'][-1]['author_id'];pg.evaluate("id=>{stack=[{v:'home',p:{}},{v:'user',p:{id:id}}];render()}",author)
     # no feed aparece com o nome e os passos recolhidos
     pg.click('#tabs >> text=Comunidade');pg.click('text=Publicações');pg.wait_for_selector('article >> text=Parede de quadros');ok(not pg.locator('article .steps').first.is_visible())
     pg.locator('article summary').first.click();ok(pg.locator('article .steps li').first.is_visible());noscroll()
