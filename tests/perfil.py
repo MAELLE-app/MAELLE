@@ -96,8 +96,9 @@ with sync_playwright() as pw:
     pg.set_input_files('#me-t-vid',files=[{'name':'a.avi','mimeType':'video/x-msvideo','buffer':b'x'}]);pg.wait_for_selector('text=Este formato de vídeo não é suportado.')
     pg.evaluate("CHANGE.postvid({files:[{type:'video/mp4',size:VIDEO_MAX+1}],value:'',form:document.querySelector('form[data-form=post]')})");pg.wait_for_selector('text=O vídeo é grande demais')
     pg.set_input_files('#me-t-vid',files=[{'name':'a.mp4','mimeType':'video/mp4','buffer':b'0000ftypmp42'}]);pg.wait_for_selector('.postprev video')
+    pg.fill('#me-t','O meu dia');pg.evaluate('render(true)');assert pg.input_value('#me-t')=='O meu dia' and pg.locator('.postprev video').count()==1;pg.screenshot(path='/tmp/t/frase.png')
     pg.click('button:has-text("Publicar")');pg.wait_for_selector('.gcell video');pg.click('.gcell:has(video)');pg.wait_for_selector('article video')
-    v=db['posts'][-1];assert '/media/'+ME+'/video-' in v['video_url'] and v['video_url'].endswith('.mp4') and v['body']=='' and 'image_url' not in v
+    v=db['posts'][-1];assert '/media/'+ME+'/video-' in v['video_url'] and v['video_url'].endswith('.mp4') and v['body']=='O meu dia' and 'image_url' not in v
     pg.screenshot(path='/tmp/t/video.png',full_page=True)
     n=files.count(('DELETE','/storage/v1/object/media'));pg.locator('article',has=pg.locator('video')).locator('text=Apagar >> nth=0').click();W();assert files.count(('DELETE','/storage/v1/object/media'))==n+1 and not any(x.get('video_url') for x in db['posts'])
     # mensagens privadas

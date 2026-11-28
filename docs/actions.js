@@ -31,7 +31,7 @@ let ACT_BUSY=false;
 const ACT={
  ptab:d=>{PTABS[d.sc]=d.t;render(true)},
  newpost:()=>{newPost=!newPost;if(!newPost)clearDraft();render(true)},
- draftclear:(d,el)=>{const box=el.closest('.postprev');clearDraft();box.innerHTML=''},
+ draftclear:(d,el)=>{const box=el.closest('.postprev'),sc=draft.sc,t=draft.t;clearDraft();draft.sc=sc;draft.t=t;box.innerHTML=''},
  go:d=>go(d.v,Object.assign({},d)),
  back:()=>back(), tab:d=>tab(d.v), close:()=>closeSheet(),
  bg:(d,t,e)=>{if(e.target===t)closeSheet()},
@@ -148,7 +148,7 @@ const FORM={
  answer(fd,f){const t=fd.get('t').trim();if(!t)return;S.qa.find(q=>q.id===f.dataset.id).a.push({by:uname(),t:t});commit()},
  msg(fd,f){const t=fd.get('t').trim();if(!t)return;const r=f.dataset.r;(S.rooms[r]||(S.rooms[r]=[])).push({id:uid(),me:true,a:uname(),t:t});commit()}
 };
-const setDraft=(form,d)=>{clearDraft();draft=Object.assign({sc:form.dataset.sc,img:'',vid:null,url:''},d);form.querySelector('.postprev').innerHTML=draftHTML()};
+const setDraft=(form,d)=>{const t=form.elements.t.value;clearDraft();draft=Object.assign({sc:form.dataset.sc,img:'',vid:null,url:'',t:t},d);form.querySelector('.postprev').innerHTML=draftHTML()};
 const CHANGE={
  photo:el=>{const f=el.files[0];if(!f)return;readImg(f,360,.82).then(d=>{photoTmp=d;$('#avatar').innerHTML=`<img src="${d}" alt="A tua foto"><em>${ic(P.cam,18)}</em>`}).catch(()=>toast('Não foi possível abrir essa imagem.'))},
  boardimg:el=>{const f=el.files[0];if(!f)return;readImg(f,640,.76).then(d=>{S.boards.find(b=>b.id===el.dataset.id).items.unshift({id:uid(),type:'img',src:d});commit()}).catch(()=>toast('Não foi possível abrir essa imagem.'))},

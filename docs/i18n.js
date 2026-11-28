@@ -689,6 +689,8 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+A tua frase=Your caption
+A tua frase (opcional)=Your caption (optional)
 Geral=General
 Faz uma pergunta=Ask a question
 Nova pergunta=New question
@@ -1666,6 +1668,8 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+A tua frase¦Ta phrase¦Tu frase¦La tua frase
+A tua frase (opcional)¦Ta phrase (facultatif)¦Tu frase (opcional)¦La tua frase (facoltativa)
 Geral¦Général¦General¦Generale
 Faz uma pergunta¦Pose une question¦Haz una pregunta¦Fai una domanda
 Nova pergunta¦Nouvelle question¦Nueva pregunta¦Nuova domanda
