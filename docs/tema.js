@@ -1,4 +1,4 @@
-/* A cor de cada pessoa: muda os botões e os fundos da sua app e aparece no seu perfil.
+/* A cor de cada pessoa: muda os botões e os fundos da app só para quem a escolheu.
    O texto continua escuro, por isso as cores fortes são suavizadas nos botões e nos fundos. */
 const COLOR_LIST=[['#D9BFC0','Rosa'],['#C8B6D9','Lilás'],['#AFC3D6','Azul'],['#B5C4AD','Verde'],['#D9A38F','Terracota'],['#E3C77D','Dourado'],['#8E3B4A','Bordô'],['#2F3A4A','Azul-marinho'],['#222222','Preto']];
 const BASE_VARS={'--bg':'#F5F0E9','--sand':'#D8C5AD','--sand-deep':'#A99A8B','--cream':'#EBE1D3','--line':'#E6DCCF','--rose':'#D9BFC0','--rose-soft':'#EFE2E2'};
@@ -16,15 +16,12 @@ function applyTheme(){
  Object.keys(BASE_VARS).forEach(k=>own?root.setProperty(k,v[k]):root.removeProperty(k));
  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=v['--bg'];
 }
-/* o perfil de outra pessoa aparece com a cor dela */
-const themeStyle=c=>Object.entries(colorVars(c)).map(e=>e[0]+':'+e[1]).join(';');
-const coverHTML=c=>validColor(c)?`<div class="pcover" style="background:linear-gradient(160deg,${c},${mixColor(c,'#FFFFFF',.35)})" aria-hidden="true"></div>`:'';
 function colorPicker(){
  const cur=validColor(S.color)?S.color.toUpperCase():'';
  const dot=(c,n)=>`<button class="dot ${cur===c?'on':''}" data-act="color" data-c="${c}" aria-pressed="${cur===c}" aria-label="${n}" title="${n}" style="background:${c||'#D8C5AD'}"></button>`;
- return `<div class="card"><p class="p14">Escolhe a cor da tua app e do teu perfil.</p><div class="dots">${dot('','Original')}${COLOR_LIST.map(x=>dot(x[0],x[1])).join('')}</div>
+ return `<div class="card"><p class="p14">Escolhe a cor da tua app. Só tu a vês.</p><div class="dots">${dot('','Original')}${COLOR_LIST.map(x=>dot(x[0],x[1])).join('')}</div>
  <label class="mycolor"><input type="color" id="mycolor" value="${cur||'#D8C5AD'}"><span>Outra cor à tua escolha</span></label>
- ${cur?'<button class="link" data-act="color" data-c="">Voltar à cor original</button>':''}<p class="note">Nas cores muito fortes, os botões ficam mais suaves para o texto se ler bem. O teu perfil mostra a cor tal como a escolheste.</p></div>`;
+ ${cur?'<button class="link" data-act="color" data-c="">Voltar à cor original</button>':''}<p class="note">Nas cores muito fortes, os botões ficam mais suaves para o texto se ler bem. No teu perfil, as outras pessoas veem a capa, não a cor.</p></div>`;
 }
 function setColor(c){S.color=validColor(c)?c.toUpperCase():'';applyTheme();commit('Cor guardada')}
 ACT.color=d=>setColor(d.c);
