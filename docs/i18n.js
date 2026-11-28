@@ -689,6 +689,7 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+Convite apagado=Invite deleted
 Anónima=Anonymous
 Partilha tua=Your post
 Quem partilha=Who is sharing
@@ -1686,6 +1687,7 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+Convite apagado¦Invitation supprimée¦Invitación borrada¦Invito eliminato
 Anónima¦Anonyme¦Anónima¦Anonima
 Partilha tua¦Ton partage¦Tu publicación¦La tua condivisione
 Quem partilha¦Qui partage¦Quién comparte¦Chi condivide

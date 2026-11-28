@@ -121,6 +121,7 @@ with sync_playwright() as pw:
     db['invites'][-1].update(code='ABC123DEF456',used_at=None,revoked=False);pg.click('button:has-text("Atualizar")');pg.wait_for_selector('text=Por usar')
     assert pg.evaluate("inviteLink('ABC123DEF456')").endswith('/?convite=ABC123DEF456')
     pg.click('text=Anular');pg.wait_for_selector('text=Anulado');assert db['invites'][-1]['revoked']
+    n=len(db['invites']);pg.click('[data-act=invdel]');pg.wait_for_selector('text=Convite apagado');W();assert len(db['invites'])==n-1
     pg.click('text=Abrir a todas');pg.wait_for_selector('text=Voltar a exigir convite');assert db['app_config'][0]['invite_required'] is False
     me();pg.click('[aria-label="Definições"]');pg.wait_for_selector('text=Painel de administração');pg.screenshot(path='/tmp/t/set.png',full_page=True)
     assert pg.locator('a[href="termos.html"]').count()==1 and pg.locator('a[href="privacidade.html"]').count()==1
