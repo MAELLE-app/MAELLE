@@ -689,6 +689,14 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+Editar=Edit
+Editar indicação=Edit recommendation
+Apagar esta indicação?=Delete this recommendation?
+O livro sai das indicações do clube.=The book is removed from the club recommendations.
+Indicação atualizada=Recommendation updated
+Alteração guardada. O livro volta a aguardar aprovação.=Change saved. The book is awaiting approval again.
+Indicação apagada=Recommendation deleted
+Indicação tua=Your recommendation
 A tua frase=Your caption
 A tua frase (opcional)=Your caption (optional)
 Geral=General
@@ -1668,6 +1676,14 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+Editar¦Modifier¦Editar¦Modifica
+Editar indicação¦Modifier la recommandation¦Editar recomendación¦Modifica consiglio
+Apagar esta indicação?¦Supprimer cette recommandation ?¦¿Borrar esta recomendación?¦Eliminare questo consiglio?
+O livro sai das indicações do clube.¦Le livre est retiré des recommandations du club.¦El libro sale de las recomendaciones del club.¦Il libro viene tolto dai consigli del club.
+Indicação atualizada¦Recommandation mise à jour¦Recomendación actualizada¦Consiglio aggiornato
+Alteração guardada. O livro volta a aguardar aprovação.¦Modification enregistrée. Le livre attend de nouveau l’approbation.¦Cambio guardado. El libro vuelve a esperar aprobación.¦Modifica salvata. Il libro attende di nuovo l’approvazione.
+Indicação apagada¦Recommandation supprimée¦Recomendación borrada¦Consiglio eliminato
+Indicação tua¦Ta recommandation¦Tu recomendación¦Il tuo consiglio
 A tua frase¦Ta phrase¦Tu frase¦La tua frase
 A tua frase (opcional)¦Ta phrase (facultatif)¦Tu frase (opcional)¦La tua frase (facoltativa)
 Geral¦Général¦General¦Generale
