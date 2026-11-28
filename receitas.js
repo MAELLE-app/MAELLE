@@ -17,12 +17,12 @@ function sharedBody(p){
  return `<details class="shared" ${cur().v==='post'?'open':''}><summary>${p.kind==='recipe'?'Ver receita':'Ver ideia'}</summary>${lists(c,lines(p.items),lines(p.details),true)}</details>`;
 }
 const sharedCard=(p,sc)=>{const img=safeImg(p.image_url),likes=(p.post_likes||[]).length;return `<button class="scard" data-act="go" data-v="post" data-id="${esc(p.id)}" data-sc="${sc}">${img?`<img src="${img}" alt="" loading="lazy">`:''}<span class="t" data-nt>${esc(p.title||'')}</span><small><span data-nt>${esc(who(p))}</span> · ${ic(P.heart,12)} ${likes} · ${ic(P.chat,12)} ${(p.comments||[]).length}</small></button>`};
-function sharedSection(k){
+function sharedSection(k,max){
  const c=KINDS[k];if(!c)return '';
  const head2=`<h2 class="sec s">${c.title.toUpperCase()}</h2>`;
  if(!online())return head2+`<div class="empty">Entra na tua conta para veres e partilhares com a comunidade.<br><button class="link" data-act="go" data-v="login">Entrar</button></div>`;
  const sc='kind-'+c.kind,l=C.posts[sc];
- return head2+`<button class="btn" data-act="sheet" data-s="share" data-k="${k}" style="margin-bottom:14px">${ic(P.plus,18)} ${c.btn}</button>`+(l?(l.length?`<div class="sgrid">${l.map(p=>sharedCard(p,sc)).join('')}</div>`:`<div class="empty">${c.none}</div>`):waiting('posts:'+sc));
+ return head2+`<button class="btn" data-act="sheet" data-s="share" data-k="${k}" style="margin-bottom:14px">${ic(P.plus,18)} ${c.btn}</button>`+(l?(l.length?`<div class="sgrid">${l.slice(0,max||l.length).map(p=>sharedCard(p,sc)).join('')}</div>${max&&l.length>max?`<button class="btn small ghost" data-act="go" data-v="topic" data-k="${k}" style="margin-bottom:16px">Ver todos os looks</button>`:''}`:`<div class="empty">${c.none}</div>`):waiting('posts:'+sc));
 }
 function loadShared(k){if(KINDS[k]&&online()){load('posts:kind-'+KINDS[k].kind);load('blocks')}}
 
@@ -44,5 +44,5 @@ FORM.share=(fd,f)=>{
  if(c.kind==='recipe'&&i.length<3)return ferr(f,'Escreve os ingredientes.');
  if(s.length<3)return ferr(f,'Explica os passos.');
  act(async()=>{const body={author_id:S.auth.uid,kind:c.kind,title:t,items:i||null,details:s,body:frase,image_url:await uploadImage(img,'post')};
-  try{await add('posts',body)}catch(e){await dropMedia([body.image_url]);throw e}tmpImg=null},'Publicado',['posts:'+sc]);
+  try{await add('posts',body)}catch(e){await dropMedia([body.image_url]);throw e}tmpImg=null},'Publicado',['posts:'+sc,'posts:'+myKey()]);
 };

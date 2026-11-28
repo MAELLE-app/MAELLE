@@ -29,14 +29,20 @@ const composer=(sc,id,ph)=>{if(draft.sc!==sc){clearDraft();draft.sc=sc}const pic
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.input==='frase')draft.t=t.value});
 /* publicações do perfil em grelha: fotografias e vídeos lado a lado; o texto tem separador próprio */
 const PTABS={};let newPost=false;
-const PTAB_LIST=[['grid','grid','Fotos e vídeos'],['video','reel','Vídeos'],['text','lines','Texto']];
+const PTAB_LIST=[['grid','grid','Fotos e vídeos'],['video','reel','Vídeos'],['text','lines','Texto'],['fashion','hanger','Moda']];
 /* sem sessão a fotografia está no próprio dispositivo (data:); com sessão só se aceita o armazenamento da app */
 const pimg=p=>/^data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+$/.test(p.img||'')?p.img:safeImg(p.image_url);
 const gridItem=(p,sc)=>{const img=pimg(p),vid=safeImg(p.video_url);return `<button class="gcell ${p.status==='hidden'?'dim':''}" data-act="go" data-v="post" data-id="${esc(p.id)}" data-sc="${esc(sc)}" aria-label="Abrir publicação">${img?`<img src="${img}" alt="" loading="lazy">`:`<video src="${vid}#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video>`}${vid?`<span class="play">${ic(P.reel,18)}</span>`:''}</button>`};
+/* os looks de cada perfil; no meu perfil também se partilha */
+function profileLooks(sc,list){
+ const mine=sc==='main'||(online()&&sc===myKey()),l=list.filter(p=>p.kind==='fashion');
+ return `<div class="plooks">${mine?`<button class="btn" ${online()?'data-act="sheet" data-s="share" data-k="moda"':'data-act="go" data-v="login"'}>${ic(P.plus,18)} Partilhar look</button>`:''}${l.length?`<div class="sgrid">${l.map(p=>sharedCard(p,sc)).join('')}</div>`:`<div class="empty">${mine&&!online()?'Entra na tua conta para partilhares looks.':'Ainda sem looks.'}</div>`}</div>`;
+}
 function profilePosts(sc,list,card,none){
  const t=PTABS[sc]||'grid',has=p=>pimg(p)||safeImg(p.video_url);
  const bar=`<div class="ptabs">${PTAB_LIST.map(x=>`<button class="${t===x[0]?'on':''}" data-act="ptab" data-sc="${esc(sc)}" data-t="${x[0]}" aria-pressed="${t===x[0]}" aria-label="${x[2]}">${ic(P[x[1]],26)}</button>`).join('')}</div>`;
  if(!list)return bar+waiting('posts:'+sc);
+ if(t==='fashion')return bar+profileLooks(sc,list);
  const l=list.filter(p=>t==='text'?!has(p):t==='video'?safeImg(p.video_url):has(p));
  if(!l.length)return bar+`<div class="empty">${list.length?(t==='text'?'Ainda sem textos.':t==='video'?'Ainda sem vídeos.':'Ainda sem fotos ou vídeos.'):none}</div>`;
  return bar+(t==='text'?`<div class="plist">${l.map(card).join('')}</div>`:`<div class="pgrid">${l.map(p=>gridItem(p,sc)).join('')}</div>`);
@@ -142,5 +148,5 @@ function finderBody(){
  <h2 class="sec s">PROCURAR NA WEB</h2><p class="p14">Abre a pesquisa «${esc(base)}» noutro site.</p>${links}
  <p class="note">As imagens são ilustrativas. As ligações abrem sites externos. A MAELLE não é afiliada a estas marcas.</p>`;
 }
-V.finder={tab:'home',html:()=>`<div class="page">${head('Style Finder','Procura todo o tipo de outfits e marcas.')}${banner(isM()?'hfato':'vestido')}<div class="seg">${[['w','Mulher'],['m','Homem']].map(g=>`<button class="${FG===g[0]?'on':''}" data-act="fg" data-g="${g[0]}" aria-pressed="${FG===g[0]}">${g[1]}</button>`).join('')}</div><div class="addrow" style="margin-bottom:12px"><input class="field" id="fq" type="search" value="${esc(FQ)}" placeholder="${isM()?'Ex.: camisa, jeans, blazer':'Ex.: vestido festa, jeans, blazer'}" aria-label="Procurar outfits e marcas" data-input="finder" autocomplete="off"></div>
+V.finder={tab:'home',after:()=>loadShared('moda'),html:()=>`<div class="page">${head('Style Finder','Procura todo o tipo de outfits e marcas.')}${banner(isM()?'hfato':'vestido')}${sharedSection('moda',2)}<h2 class="sec s">PROCURAR OUTFITS E MARCAS</h2><div class="seg">${[['w','Mulher'],['m','Homem']].map(g=>`<button class="${FG===g[0]?'on':''}" data-act="fg" data-g="${g[0]}" aria-pressed="${FG===g[0]}">${g[1]}</button>`).join('')}</div><div class="addrow" style="margin-bottom:12px"><input class="field" id="fq" type="search" value="${esc(FQ)}" placeholder="${isM()?'Ex.: camisa, jeans, blazer':'Ex.: vestido festa, jeans, blazer'}" aria-label="Procurar outfits e marcas" data-input="finder" autocomplete="off"></div>
  <div class="chips"><button class="chip ${FT?'':'on'}" data-act="ft" data-t="">Todos</button>${OUTFIT_TAGS.map(t=>`<button class="chip ${FT===t?'on':''}" data-act="ft" data-t="${t}">${t}</button>`).join('')}</div><div id="fres">${finderBody()}</div></div>`};
