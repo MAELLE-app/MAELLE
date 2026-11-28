@@ -689,11 +689,15 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+Escolhe a cor da tua app. Só tu a vês.=Choose the colour of your app. Only you see it.
+Nas cores muito fortes, os botões ficam mais suaves para o texto se ler bem. No teu perfil, as outras pessoas veem a capa, não a cor.=With very strong colours, buttons are softened so text stays readable. On your profile, others see your cover, not the colour.
+Capa do perfil=Profile cover
+A tua capa=Your cover
+Retirar capa=Remove cover
+Capa retirada=Cover removed
 A TUA COR=YOUR COLOUR
-Escolhe a cor da tua app e do teu perfil.=Choose the colour of your app and profile.
 Outra cor à tua escolha=Another colour of your choice
 Voltar à cor original=Back to the original colour
-Nas cores muito fortes, os botões ficam mais suaves para o texto se ler bem. O teu perfil mostra a cor tal como a escolheste.=With very strong colours, buttons are softened so text stays readable. Your profile shows the colour exactly as chosen.
 Cor guardada=Colour saved
 Original=Original
 Rosa=Pink
@@ -1731,11 +1735,15 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+Escolhe a cor da tua app. Só tu a vês.¦Choisis la couleur de ton appli. Toi seule la vois.¦Elige el color de tu app. Solo tú lo ves.¦Scegli il colore della tua app. Lo vedi solo tu.
+Nas cores muito fortes, os botões ficam mais suaves para o texto se ler bem. No teu perfil, as outras pessoas veem a capa, não a cor.¦Avec des couleurs très vives, les boutons sont adoucis pour que le texte reste lisible. Sur ton profil, les autres voient la couverture, pas la couleur.¦Con colores muy fuertes, los botones se suavizan para leer bien el texto. En tu perfil, las demás ven la portada, no el color.¦Con colori molto forti i pulsanti sono attenuati per leggere bene il testo. Nel tuo profilo le altre vedono la copertina, non il colore.
+Capa do perfil¦Couverture du profil¦Portada del perfil¦Copertina del profilo
+A tua capa¦Ta couverture¦Tu portada¦La tua copertina
+Retirar capa¦Retirer la couverture¦Quitar portada¦Rimuovi copertina
+Capa retirada¦Couverture retirée¦Portada quitada¦Copertina rimossa
 A TUA COR¦TA COULEUR¦TU COLOR¦IL TUO COLORE
-Escolhe a cor da tua app e do teu perfil.¦Choisis la couleur de ton appli et de ton profil.¦Elige el color de tu app y de tu perfil.¦Scegli il colore della tua app e del tuo profilo.
 Outra cor à tua escolha¦Une autre couleur au choix¦Otro color a tu elección¦Un altro colore a tua scelta
 Voltar à cor original¦Revenir à la couleur d’origine¦Volver al color original¦Torna al colore originale
-Nas cores muito fortes, os botões ficam mais suaves para o texto se ler bem. O teu perfil mostra a cor tal como a escolheste.¦Avec des couleurs très vives, les boutons sont adoucis pour que le texte reste lisible. Ton profil montre la couleur telle quelle.¦Con colores muy fuertes, los botones se suavizan para leer bien el texto. Tu perfil muestra el color tal como lo elegiste.¦Con colori molto forti i pulsanti sono attenuati per leggere bene il testo. Il profilo mostra il colore come lo hai scelto.
 Cor guardada¦Couleur enregistrée¦Color guardado¦Colore salvato
 Original¦Original¦Original¦Originale
 Rosa¦Rose¦Rosa¦Rosa

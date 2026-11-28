@@ -116,7 +116,7 @@ const FORM={
  async delaccount(fd,f){await busy(f,async()=>{await deleteAccount();closeSheet();stack=[{v:'welcome',p:{}}];render();toast('Conta apagada')})},
  async profile(fd,f){const u=fd.get('username').trim(),bio=fd.get('bio').trim();if(u.length<2)return ferr(f,'O nome de utilizador precisa de pelo menos 2 caracteres.');
   const done=()=>{photoTmp=null;if(!save())return ferr(f,'A foto é grande demais para guardar. Escolhe outra.');if(f.dataset.edit){back();toast('Perfil guardado')}else go('interests')};
-  if(!online()){S.profile={username:u,bio:bio,photo:photoTmp!==null?photoTmp:S.profile.photo};return done()}
+  if(!online()){S.profile=Object.assign({},S.profile,{username:u,bio:bio,photo:photoTmp!==null?photoTmp:S.profile.photo});return done()}
   await busy(f,async()=>{await saveProfile(u,bio,photoTmp);done()})},
  task(fd){const t=fd.get('t').trim();if(!t)return;S.tasks.unshift({id:uid(),t:t,done:false});TF='todo';commit()},
  wish(fd){const t=fd.get('t').trim();if(!t)return;const pr=num(fd.get('price'));S.wishes.unshift({id:uid(),t:t,price:isNaN(pr)?0:pr,bought:false});commit()},
@@ -151,8 +151,16 @@ const FORM={
  msg(fd,f){const t=fd.get('t').trim();if(!t)return;const r=f.dataset.r;(S.rooms[r]||(S.rooms[r]=[])).push({id:uid(),me:true,a:uname(),t:t});commit()}
 };
 const setDraft=(form,d)=>{const t=form.elements.t.value;clearDraft();draft=Object.assign({sc:form.dataset.sc,img:'',vid:null,url:'',t:t},d);form.querySelector('.postprev').innerHTML=draftHTML()};
+/* capa do perfil: com conta é guardada no servidor e todas a veem; sem conta fica só no dispositivo */
+function setCover(data){
+ const old=S.profile.cover||'';
+ if(!online()){S.profile.cover=data;if(!save()){S.profile.cover=old;save();return toast('A foto é grande demais para guardar. Escolhe outra.')}render(true);return toast(data?'Capa atualizada':'Capa retirada')}
+ return act(()=>saveCover(data),data?'Capa atualizada':'Capa retirada',['member:'+S.auth.uid]);
+}
+ACT.nocover=()=>setCover('');
 const CHANGE={
  photo:el=>{const f=el.files[0];if(!f)return;readImg(f,360,.82).then(d=>{photoTmp=d;$('#avatar').innerHTML=`<img src="${d}" alt="A tua foto"><em>${ic(P.cam,18)}</em>`}).catch(()=>toast('Não foi possível abrir essa imagem.'))},
+ pcover:el=>{const f=el.files[0];if(!f)return;el.value='';readImg(f,1280,.8).then(setCover).catch(()=>toast('Não foi possível abrir essa imagem.'))},
  boardimg:el=>{const f=el.files[0];if(!f)return;readImg(f,640,.76).then(d=>{S.boards.find(b=>b.id===el.dataset.id).items.unshift({id:uid(),type:'img',src:d});commit()}).catch(()=>toast('Não foi possível abrir essa imagem.'))},
  tmpimg:el=>{const f=el.files[0];if(!f)return;readImg(f,640,.76).then(d=>{tmpImg=d;$('#pimgprev').innerHTML=`<img src="${d}" alt="" style="width:100%;height:100%;object-fit:cover">`}).catch(()=>toast('Não foi possível abrir essa imagem.'))},
  postimg:el=>{const f=el.files[0];if(!f)return;el.value='';readImg(f,900,.76).then(d=>{setDraft(el.form,{img:d})}).catch(()=>toast('Não foi possível abrir essa imagem.'))},
