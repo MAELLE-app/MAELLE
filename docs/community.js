@@ -21,9 +21,18 @@ const byDate=(a,b)=>String(a.created_at).localeCompare(String(b.created_at));
 function ago(s){const m=Math.floor((Date.now()-new Date(s))/60000);if(m<1)return 'agora';if(m<60)return m+' min';if(m<1440)return Math.floor(m/60)+' h';const d=Math.floor(m/1440);return d===1?'ontem':'há '+d+' dias'}
 
 /* ---------- carregar ---------- */
-const POSTCOLS=()=>'id,kind,title,items,details,body,image_url,video_url,status,created_at,author_id,group_id,'+AUTHOR('posts')+',comments(id,body,created_at,author_id,'+AUTHOR('comments')+'),post_likes(user_id)';
+const POSTCOLS=()=>'id,anonymous,kind,title,items,details,body,image_url,video_url,status,created_at,author_id,group_id,'+AUTHOR('posts')+',comments(id,body,created_at,author_id,'+AUTHOR('comments')+'),post_likes(user_id)';
+/* as partilhas sem nome não trazem autora: cada pessoa só recebe a ligação às suas */
+async function ownAnon(l){
+ const ids=l.filter(p=>p.anonymous).map(p=>p.id);if(!ids.length)return l;
+ const mine=(await rest('post_owners?select=post_id&user_id=eq.'+S.auth.uid+'&post_id=in.('+ids.join(',')+')')).map(x=>x.post_id);
+ l.forEach(p=>{if(mine.includes(p.id))p.mine=true});return l;
+}
 const LOAD={
  async posts(sc){
+  return ownAnon(await this.postRows(sc));
+ },
+ async postRows(sc){
   let ids=null;
   if(sc.startsWith('kind-'))return rest('posts?select='+POSTCOLS()+'&kind=eq.'+encodeURIComponent(sc.slice(5))+'&order=created_at.desc&limit=60');
   if(sc==='following'){ids=(await rest('follows?select=followed_id&follower_id=eq.'+S.auth.uid+'&limit=500')).map(x=>x.followed_id);if(!ids.length)return []}
@@ -46,17 +55,19 @@ const LOAD={
  msgs:id=>rest('room_messages?select=id,body,status,created_at,author_id,'+AUTHOR('room_messages')+'&room_id=eq.'+encodeURIComponent(id)+'&order=created_at.desc&limit=100'),
  async admin(){
   const reports=await rest('reports?select=id,target_type,target_id,reason,created_at,reporter:profiles!reports_reporter_id_fkey(username)&status=eq.open&order=created_at.asc&limit=100');
-  const info={post:['posts','id,title,items,details,body,image_url,video_url,author_id,status,'+AUTHOR('posts')],comment:['comments','id,body,author_id,'+AUTHOR('comments')],group:['groups','id,name,owner_id,status'],question:['questions','id,body,author_id,'+AUTHOR('questions')],answer:['answers','id,body,author_id,'+AUTHOR('answers')],profile:['profiles','id,username'],listing:['listings','id,title,seller_id,status,'+SELLER],message:['room_messages','id,body,author_id,'+AUTHOR('room_messages')],dm:['messages','id,body,author_id:sender_id,author:profiles!messages_sender_id_fkey(username)']};
+  const info={post:['posts','id,anonymous,title,items,details,body,image_url,video_url,author_id,status,'+AUTHOR('posts')],comment:['comments','id,body,author_id,'+AUTHOR('comments')],group:['groups','id,name,owner_id,status'],question:['questions','id,body,author_id,'+AUTHOR('questions')],answer:['answers','id,body,author_id,'+AUTHOR('answers')],profile:['profiles','id,username'],listing:['listings','id,title,seller_id,status,'+SELLER],message:['room_messages','id,body,author_id,'+AUTHOR('room_messages')],dm:['messages','id,body,author_id:sender_id,author:profiles!messages_sender_id_fkey(username)']};
   const targets={};
   await Promise.all(Object.keys(info).map(async k=>{const ids=reports.filter(r=>r.target_type===k).map(r=>r.target_id);if(!ids.length)return;(await rest(info[k][0]+'?select='+info[k][1]+'&id=in.('+ids.join(',')+')')).forEach(x=>{targets[k+x.id]=x})}));
   const [books,posts,groups,banned,members,listings]=await Promise.all([
    rest('books?select=id,title,author,blurb&approved=eq.false&order=created_at.asc'),
-   rest('posts?select=id,title,items,details,body,image_url,video_url,'+AUTHOR('posts')+'&status=eq.hidden&order=created_at.desc&limit=50'),
+   rest('posts?select=id,anonymous,title,items,details,body,image_url,video_url,'+AUTHOR('posts')+'&status=eq.hidden&order=created_at.desc&limit=50'),
    rest('groups?select=id,name&status=eq.hidden'),
    S.role==='admin'?rest('rpc/admin_list_banned',{method:'POST',body:{}}):[],
    rest('profiles?select=id&limit=1000'),
    rest('listings?select=id,title,'+SELLER+'&status=eq.hidden&limit=50')]);
   const [invites,config]=S.role==='admin'?await Promise.all([rest('invites?select=code,label,used_at,revoked&order=created_at.desc&limit=200'),rest('app_config?select=invite_required')]):[[],[]];
+  const anon=posts.concat(Object.values(targets)).filter(x=>x.anonymous);
+  if(anon.length){const own=await rest('post_owners?select=post_id,user_id,owner:profiles!post_owners_user_id_fkey(username)&post_id=in.('+anon.map(x=>x.id).join(',')+')');anon.forEach(x=>{const o=own.find(y=>y.post_id===x.id);if(o){x.owner_id=o.user_id;x.author={username:((o.owner&&o.owner.username)||'Utilizadora')+' (sem nome)'}}})}
   return {invites:invites,inviteRequired:!config[0]||config[0].invite_required!==false,reports:reports,targets:targets,books:books,posts:posts,groups:groups,banned:banned,members:members.length,listings:listings};
  }
 };
@@ -113,8 +124,8 @@ const face=(a,sz)=>{const img=safeImg(a&&a.avatar_url),n=(a&&a.username)||'Utili
 const person=(id,inner)=>`<button class="person" data-act="go" ${id===S.auth.uid?'data-v="me"':`data-v="user" data-id="${esc(id)}"`}>${inner}</button>`;
 const mediaHTML=p=>{const img=safeImg(p.image_url),vid=safeImg(p.video_url);return (img?`<img class="postimg" src="${img}" alt="">`:'')+(vid?`<video class="postimg postvid" src="${vid}#t=0.1" controls playsinline preload="metadata"></video>`:'')};
 function srvPost(p,sc,manage){
- const me=S.auth.uid,mine=p.author_id===me,likes=p.post_likes||[],on=likes.some(l=>l.user_id===me),name=who(p);
- return `<article class="post"><div class="who">${person(p.author_id,(mine?avatar(36):face(p.author,36))+`<b data-nt>${esc(name)}</b>`)}<span>${ago(p.created_at)}</span></div>${p.status==='hidden'?'<span class="tg rose">Oculta pela equipa</span>':''}${p.title?`<h3 class="h3" data-nt>${esc(p.title)}</h3>`:''}${mediaHTML(p)}${p.body?`<p data-nt>${esc(p.body)}</p>`:''}${sharedBody(p)}<div class="acts"><button class="like ${on?'on':''}" data-act="srvlike" data-sc="${sc}" data-id="${p.id}" aria-pressed="${on}">${ic(P.heart,16)} ${likes.length}</button>${mine||manage||isStaff()?`<button class="mini" data-act="srvdel" data-t="posts" data-sc="${sc}" data-id="${p.id}">Apagar</button>`:''}${mine?'':mod('post',p.id,p.author_id,name)}</div>${(p.comments||[]).slice().sort(byDate).map(c=>`<div class="cm">${person(c.author_id,`<b data-nt>${esc(who(c))}</b>`)} <span data-nt>${esc(c.body)}</span> ${c.author_id===me||isStaff()?`<button class="mini" data-act="srvdel" data-t="comments" data-sc="${sc}" data-id="${c.id}">Apagar</button>`:mod('comment',c.id,c.author_id,who(c))}</div>`).join('')}<form class="cmform" data-form="comment" data-sc="${sc}" data-id="${p.id}"><input class="field" id="cm-${p.id}" name="t" placeholder="Comentar" maxlength="200" aria-label="Comentar" autocomplete="off"><button class="btn" type="submit" aria-label="Enviar comentário">${ic(P.send,18)}</button></form></article>`;
+ const me=S.auth.uid,mine=p.author_id===me||!!p.mine,likes=p.post_likes||[],on=likes.some(l=>l.user_id===me),name=who(p);
+ return `<article class="post"><div class="who">${p.anonymous?`${initial('A',36)}<b>Anónima</b>${p.mine?'<span class="tg rose">Partilha tua</span>':''}`:person(p.author_id,(mine?avatar(36):face(p.author,36))+`<b data-nt>${esc(name)}</b>`)}<span>${ago(p.created_at)}</span></div>${p.status==='hidden'?'<span class="tg rose">Oculta pela equipa</span>':''}${p.title?`<h3 class="h3" data-nt>${esc(p.title)}</h3>`:''}${mediaHTML(p)}${p.body?`<p data-nt>${esc(p.body)}</p>`:''}${sharedBody(p)}<div class="acts"><button class="like ${on?'on':''}" data-act="srvlike" data-sc="${sc}" data-id="${p.id}" aria-pressed="${on}">${ic(P.heart,16)} ${likes.length}</button>${mine||manage||isStaff()?`<button class="mini" data-act="srvdel" data-t="posts" data-sc="${sc}" data-id="${p.id}">Apagar</button>`:''}${mine?'':mod('post',p.id,p.author_id,name)}</div>${(p.comments||[]).slice().sort(byDate).map(c=>`<div class="cm">${person(c.author_id,`<b data-nt>${esc(who(c))}</b>`)} <span data-nt>${esc(c.body)}</span> ${c.author_id===me||isStaff()?`<button class="mini" data-act="srvdel" data-t="comments" data-sc="${sc}" data-id="${c.id}">Apagar</button>`:mod('comment',c.id,c.author_id,who(c))}</div>`).join('')}<form class="cmform" data-form="comment" data-sc="${sc}" data-id="${p.id}"><input class="field" id="cm-${p.id}" name="t" placeholder="Comentar" maxlength="200" aria-label="Comentar" autocomplete="off"><button class="btn" type="submit" aria-label="Enviar comentário">${ic(P.send,18)}</button></form></article>`;
 }
 const feed=(sc,manage,none)=>{const l=C.posts[sc];return l?(l.map(p=>srvPost(p,sc,manage)).join('')||`<div class="empty">${none}</div>`):waiting('posts:'+sc)};
 const isMember=g=>(g.group_members||[]).some(m=>m.user_id===S.auth.uid);
@@ -244,7 +255,7 @@ ACT.srvlike=d=>{const p=(C.posts[d.sc]||[]).find(x=>x.id===d.id);if(!p)return;co
 /* ficheiros de uma publicação saem também do armazenamento */
 async function dropMedia(urls){const l=urls.map(safeImg).filter(Boolean).map(u=>u.split('/public/media/')[1]);if(l.length)await api('/storage/v1/object/media',{method:'DELETE',body:{prefixes:l}}).catch(e=>console.warn(e.message))}
 ACT.srvdel=d=>act(async()=>{const p=d.t==='posts'&&(C.posts[d.sc]||[]).find(x=>x.id===d.id);await remove(d.t+'?id=eq.'+d.id);
- if(p&&p.author_id===S.auth.uid)await dropMedia([p.image_url,p.video_url])},'Apagado',[d.sc?pkey(d.sc):'qa']).then(ok=>{if(ok!==false&&cur().v==='post')back()});
+ if(p&&(p.author_id===S.auth.uid||p.mine))await dropMedia([p.image_url,p.video_url])},'Apagado',[d.sc?pkey(d.sc):'qa']).then(ok=>{if(ok!==false&&cur().v==='post')back()});
 ACT.feedtab=d=>{FEED=d.t;render();load('posts:'+FEED)};
 const socialKeys=id=>['social:'+S.auth.uid,'social:'+id].concat(cur().v==='posts'?['posts:following']:[]);
 ACT.follow=d=>{const me=S.auth.uid,on=iFollow(d.id);act(()=>on?remove('follows?follower_id=eq.'+me+'&followed_id=eq.'+d.id):add('follows',{follower_id:me,followed_id:d.id}),on?'Deixaste de seguir':'Começaste a seguir',socialKeys(d.id)).then(paintPeople)};
