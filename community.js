@@ -36,7 +36,7 @@ const LOAD={
  social:id=>{const u=encodeURIComponent(id),p=k=>k+':profiles!follows_'+k+'_id_fkey(username,avatar_url)';return rest('follows?select=follower_id,followed_id,'+p('follower')+','+p('followed')+'&or=(follower_id.eq.'+u+',followed_id.eq.'+u+')&order=created_at.desc&limit=1000')},
  people:k=>{const q=k.slice(1);return rest('profiles?select=id,username,avatar_url,bio&id=neq.'+S.auth.uid+(q?'&username=ilike.'+encodeURIComponent('*'+q+'*'):'')+'&order=created_at.desc&limit=40')},
  blocks:()=>rest('blocks?select=blocked_id,who:profiles!blocks_blocked_id_fkey(username)&blocker_id=eq.'+S.auth.uid),
- async books(){const [books,shelves]=await Promise.all([rest('books?select=id,title,author,tag,blurb,approved&order=created_at.asc&limit=300'),rest('shelves?select=book_id,status&user_id=eq.'+S.auth.uid)]);return {books:books,shelves:shelves}},
+ async books(){const [books,shelves]=await Promise.all([rest('books?select=id,title,author,tag,blurb,approved,suggested_by&order=created_at.asc&limit=300'),rest('shelves?select=book_id,status&user_id=eq.'+S.auth.uid)]);return {books:books,shelves:shelves}},
  async shop(){const me=S.auth.uid;const [listings,brands,favs,follows]=await Promise.all([
    rest('listings?select=id,seller_id,brand_id,kind,title,description,price_cents,category,mode,city,author,condition,contact,link,image_url,status,'+SELLER+'&order=created_at.desc&limit=300'),
    rest('brands?select=id,name,description&or=(verified.is.true,owner_id.is.null)&order=name.asc'),
@@ -75,7 +75,7 @@ function applyData(key,data){
  const [kind,id]=key.split(':');
  if(id){C[kind][id]=data;return}
  if(key==='blocks'){C.blocks=data.map(b=>({id:b.blocked_id,name:(b.who&&b.who.username)||'Utilizadora'}));S.blocked=C.blocks.map(b=>b.name);store()}
- else if(key==='books'){fill(BOOKS,data.books.map(b=>({id:b.id,t:b.title,a:b.author,tag:b.approved?(b.tag||'Indicação'):'A aguardar aprovação',d:b.blurb||''})));S.mybooks=[];S.shelf={};data.shelves.forEach(x=>{S.shelf[x.book_id]=x.status});C.books=data;store()}
+ else if(key==='books'){fill(BOOKS,data.books.map(b=>({id:b.id,t:b.title,a:b.author,tag:b.approved?(b.tag||'Indicação'):'A aguardar aprovação',d:b.blurb||'',mine:b.suggested_by===S.auth.uid,ok:b.approved})));S.mybooks=[];S.shelf={};data.shelves.forEach(x=>{S.shelf[x.book_id]=x.status});C.books=data;store()}
  else{C[key]=data;if(key==='shop')applyShop(data)}
 }
 function checkOwner(){
@@ -230,7 +230,10 @@ both(FORM,'ask',(fd,f)=>{const t=fd.get('q').trim();if(t)send(f,()=>add('questio
 both(FORM,'answer',(fd,f)=>{const t=fd.get('t').trim();if(t)send(f,()=>add('answers',{author_id:S.auth.uid,question_id:f.dataset.id,body:t}),'',['qa'])});
 both(FORM,'newgroup',(fd,f)=>{const n=fd.get('n').trim();if(n.length<3)return ferr(f,'Dá ao grupo um nome com pelo menos 3 letras.');if(!fd.get('ok'))return ferr(f,'Confirma que vais garantir um espaço respeitoso.');
  const id=uid();act(()=>add('groups',{id:id,owner_id:S.auth.uid,name:n,description:fd.get('d').trim()||'Um novo grupo da comunidade.',topic:fd.get('k'),rules:fd.get('rules').trim()||null}),'Grupo criado',['groups']).then(ok=>{if(ok){C.groups=null;go('group',{id:id})}})});
-both(FORM,'suggest',(fd,f)=>{const t=fd.get('t').trim();if(!t)return ferr(f,'Indica o título do livro.');BK='rec';BKF='all';act(()=>add('books',{title:t,author:fd.get('a').trim()||'Autor por indicar',tag:'Indicação',blurb:fd.get('d').trim()||null,suggested_by:S.auth.uid,approved:false}),'Obrigada! O livro aguarda aprovação.',['books'])});
+both(FORM,'suggest',(fd,f)=>{const t=fd.get('t').trim();if(!t)return ferr(f,'Indica o título do livro.');const id=f.dataset.id;
+ if(id){const body={title:t,author:fd.get('a').trim()||'Autor por indicar',blurb:fd.get('d').trim()||null},staff=isStaff();if(!staff)body.approved=false;
+  return act(()=>patch('books?id=eq.'+encodeURIComponent(id),body),staff?'Indicação atualizada':'Alteração guardada. O livro volta a aguardar aprovação.',['books','rooms'])}
+ BK='rec';BKF='all';act(()=>add('books',{title:t,author:fd.get('a').trim()||'Autor por indicar',tag:'Indicação',blurb:fd.get('d').trim()||null,suggested_by:S.auth.uid,approved:false}),'Obrigada! O livro aguarda aprovação.',['books'])});
 FORM.srvreport=(fd,f)=>act(()=>add('reports',{reporter_id:S.auth.uid,target_type:f.dataset.type,target_id:f.dataset.id,reason:fd.get('r')}),'Denúncia enviada. Obrigada por ajudares a manter a MAELLE segura.');
 both(ACT,'group',d=>{const g=C.groups.find(x=>x.id===d.id),on=isMember(g);act(()=>on?remove('group_members?group_id=eq.'+d.id+'&user_id=eq.'+S.auth.uid):add('group_members',{group_id:d.id,user_id:S.auth.uid}),on?'Saíste do grupo':'Bem-vinda ao grupo',['groups',pkey(d.id)])});
 both(ACT,'delgroup',d=>act(()=>remove('groups?id=eq.'+d.id),'Grupo eliminado').then(ok=>{if(!ok)return;if(C.groups)C.groups=C.groups.filter(g=>g.id!==d.id);stack=stack.filter(s=>!(s.v==='group'&&s.p&&s.p.id===d.id));if(!stack.length)stack=[{v:'groups',p:{}}];render();load('groups',true)}));
@@ -255,6 +258,7 @@ ACT.admhide=d=>act(async()=>{await patch(d.t+'?id=eq.'+d.id,{status:'hidden'});a
 ACT.admshow=d=>act(()=>patch(d.t+'?id=eq.'+d.id,{status:d.t==='posts'?'visible':'active'}),'Conteúdo reposto',['admin']);
 ACT.admremove=d=>act(async()=>{await remove(d.t+'?id=eq.'+d.id);if(d.r)await closeReport(d.r,'actioned')},d.t==='books'?'Livro rejeitado':'Conteúdo apagado',['admin']);
 ACT.admclose=d=>act(()=>closeReport(d.r,'dismissed'),'Denúncia arquivada',['admin']);
+both(ACT,'rmbook',d=>act(()=>remove('books?id=eq.'+encodeURIComponent(d.id)),'Indicação apagada',['books','rooms']));
 ACT.admbook=d=>act(()=>patch('books?id=eq.'+d.id,{approved:true}),'Livro aprovado',['admin','books']);
 ACT.admban=d=>act(async()=>{await setBan(d.id,true);await closeReport(d.r,'actioned')},'Conta suspensa',['admin']);
 ACT.admunban=d=>act(()=>setBan(d.id,false),'Conta reativada',['admin']);
