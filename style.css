@@ -351,3 +351,4 @@ textarea.field#sh-i,textarea.field#sh-s{min-height:110px}
 .botlist .me{align-self:flex-end;background:var(--cream);scroll-margin-top:12px}
 .composer .meta{margin:4px 0 -4px 6px}.composer .postprev:empty{display:none}
 .plooks{margin-top:14px}.plooks>.btn{margin-bottom:14px}
+.vis{border:0;margin:0;padding:0 6px}.vis legend{margin-bottom:6px;padding:0}.vis label{display:flex;gap:10px;align-items:center;min-height:36px;font-size:14px;cursor:pointer}.vis input{width:18px;height:18px;accent-color:var(--ink)}.vis .note{margin:4px 0 0}

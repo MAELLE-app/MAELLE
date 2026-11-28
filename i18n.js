@@ -689,6 +689,12 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+Anónima=Anonymous
+Partilha tua=Your post
+Quem partilha=Who is sharing
+Mostrar o meu perfil=Show my profile
+Partilhar sem aparecer=Share without showing me
+Sem aparecer, as outras utilizadoras veem «Anónima» e a partilha não fica no teu perfil. A equipa MAELLE vê quem partilhou, para moderação. Se comentares, o comentário leva o teu nome.=Without showing you, other users see “Anonymous” and the post does not appear on your profile. The MAELLE team can see who shared it, for moderation. If you comment, your comment shows your name.
 PROCURAR OUTFITS E MARCAS=FIND OUTFITS AND BRANDS
 Ver todos os looks=See all looks
 Ainda sem looks.=No looks yet.
@@ -1680,6 +1686,12 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+Anónima¦Anonyme¦Anónima¦Anonima
+Partilha tua¦Ton partage¦Tu publicación¦La tua condivisione
+Quem partilha¦Qui partage¦Quién comparte¦Chi condivide
+Mostrar o meu perfil¦Montrer mon profil¦Mostrar mi perfil¦Mostra il mio profilo
+Partilhar sem aparecer¦Partager sans apparaître¦Compartir sin aparecer¦Condividi senza apparire
+Sem aparecer, as outras utilizadoras veem «Anónima» e a partilha não fica no teu perfil. A equipa MAELLE vê quem partilhou, para moderação. Se comentares, o comentário leva o teu nome.¦Sans apparaître, les autres voient « Anonyme » et le partage n’est pas sur ton profil. L’équipe MAELLE voit qui a partagé, pour la modération. Si tu commentes, ton commentaire porte ton nom.¦Sin aparecer, las demás ven «Anónima» y la publicación no sale en tu perfil. El equipo MAELLE ve quién la compartió, para moderar. Si comentas, el comentario lleva tu nombre.¦Senza apparire, le altre vedono «Anonima» e la condivisione non compare nel tuo profilo. Il team MAELLE vede chi ha condiviso, per la moderazione. Se commenti, il commento porta il tuo nome.
 PROCURAR OUTFITS E MARCAS¦CHERCHER TENUES ET MARQUES¦BUSCAR OUTFITS Y MARCAS¦CERCA OUTFIT E MARCHE
 Ver todos os looks¦Voir tous les looks¦Ver todos los looks¦Vedi tutti i look
 Ainda sem looks.¦Pas encore de looks.¦Todavía no hay looks.¦Ancora nessun look.
