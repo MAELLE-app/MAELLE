@@ -102,12 +102,15 @@ function flush(){
  return flushing.then(()=>{if(pending())return flush()});
 }
 
+/* só aceitamos imagens guardadas no nosso armazenamento */
+const mediaURL=u=>{u=String(u||'');return u.startsWith(SB_URL+'/storage/v1/object/public/media/')&&!/["'<>\s]/.test(u)?u:''};
+
 /* ---------- receber dados ---------- */
 async function pull(){
  await flush();
  const owner=S.auth.uid,before=canon(snapshot());
  const rows=await Promise.all(TABLES.map(c=>api('/rest/v1/'+c.t+'?select=*&owner_id=eq.'+owner+'&order='+c.order)));
- const prof=await api('/rest/v1/profiles?id=eq.'+owner+'&select=username,bio,avatar_url,interests,role,color');
+ const prof=await api('/rest/v1/profiles?id=eq.'+owner+'&select=username,bio,avatar_url,interests,role,color,cover_url');
  const habitIds=rows[3].map(r=>r.id);
  const logs=habitIds.length?await api('/rest/v1/habit_logs?select=habit_id,day&habit_id=in.('+habitIds.join(',')+')&order=day.desc&limit=1000'):[];
  if(!online()||S.auth.uid!==owner)return false;
@@ -116,8 +119,8 @@ async function pull(){
  const view=()=>canon([snapshot(),S.profile]),was=view();
  TABLES.forEach((c,i)=>{const local=S[c.k].filter(x=>!isUUID(x.id));S[c.k]=rows[i].map(c.from).concat(local)});
  logs.forEach(l=>{const h=S.habits.find(x=>x.id===l.habit_id);if(h)h.days.push(l.day)});
- const p=prof[0],photo=String(p.avatar_url||'');
- S.profile={username:p.username,bio:p.bio||'',photo:photo.startsWith(SB_URL+'/storage/v1/object/public/media/')&&!/["'<>\s]/.test(photo)?photo:''};
+ const p=prof[0];
+ S.profile={username:p.username,bio:p.bio||'',photo:mediaURL(p.avatar_url),cover:mediaURL(p.cover_url)};
  S.interests=p.interests||[];S.role=p.role;S.color=p.color||'';if(S.interests.length)S.onboarded=true;
  S.snap=snapshot();store();return view()!==was;
 }
@@ -164,7 +167,13 @@ async function saveProfile(username,bio,newPhoto){
  const body={username:username,bio:bio};
  if(newPhoto)body.avatar_url=await uploadImage(newPhoto);
  await api('/rest/v1/profiles?id=eq.'+S.auth.uid,{method:'PATCH',headers:{Prefer:'return=minimal'},body:body});
- S.profile={username:username,bio:bio,photo:body.avatar_url||S.profile.photo};
+ S.profile=Object.assign({},S.profile,{username:username,bio:bio,photo:body.avatar_url||S.profile.photo});
+}
+async function saveCover(data){
+ const old=S.profile.cover||'',url=data?await uploadImage(data,'cover'):'';
+ try{await api('/rest/v1/profiles?id=eq.'+S.auth.uid,{method:'PATCH',headers:{Prefer:'return=minimal'},body:{cover_url:url||null}})}
+ catch(e){if(url)await dropMedia([url]);throw e}
+ S.profile.cover=url;store();if(old)await dropMedia([old]);
 }
 let forceOut=false;
 async function signOut(){

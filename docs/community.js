@@ -41,7 +41,7 @@ const LOAD={
  },
  groups:()=>rest('groups?select=id,name,description,topic,rules,status,owner_id,group_members(user_id)&order=created_at.desc&limit=200'),
  qa:()=>rest('questions?select=id,body,created_at,author_id,'+AUTHOR('questions')+',answers(id,body,created_at,author_id,'+AUTHOR('answers')+')&order=created_at.desc&limit=60'),
- member:id=>rest('profiles?select=id,username,bio,avatar_url,interests,color&id=eq.'+encodeURIComponent(id)),
+ member:id=>rest('profiles?select=id,username,bio,avatar_url,interests,cover_url&id=eq.'+encodeURIComponent(id)),
  social:id=>{const u=encodeURIComponent(id),p=k=>k+':profiles!follows_'+k+'_id_fkey(username,avatar_url)';return rest('follows?select=follower_id,followed_id,'+p('follower')+','+p('followed')+'&or=(follower_id.eq.'+u+',followed_id.eq.'+u+')&order=created_at.desc&limit=1000')},
  people:k=>{const q=k.slice(1);return rest('profiles?select=id,username,avatar_url,bio&id=neq.'+S.auth.uid+(q?'&username=ilike.'+encodeURIComponent('*'+q+'*'):'')+'&order=created_at.desc&limit=40')},
  blocks:()=>rest('blocks?select=blocked_id,who:profiles!blocks_blocked_id_fkey(username)&blocker_id=eq.'+S.auth.uid),
@@ -194,7 +194,7 @@ V.user={tab:'community',html:p=>{checkOwner();if(!online())return `<div class="p
  const l=C.member[p.id],u=l&&l[0];
  if(!u)return `<div class="page">${head('Perfil','')}${l?'<div class="empty">Este perfil não está disponível.</div>':waiting('member:'+p.id)}</div>`;
  if(C.blocks.some(b=>b.id===p.id))return `<div class="page">${head('Perfil','')}<div class="empty">Bloqueaste esta conta.</div></div>`;
- return `<div class="page themed" style="${themeStyle(u.color)}">${head('Perfil','')}${profileHead(u.username,face(u,96),u.bio,u.interests,u.color)}${stats(u.id)}<div class="prow">${u.id===S.auth.uid?'':followBtn(u.id)+`<button class="btn small ghost" data-act="go" data-v="chat" data-id="${esc(u.id)}">${ic(P.chat,16)} Mensagem</button>`}</div><div class="c" style="margin:0 0 18px">${u.id===S.auth.uid?'':mod('profile',u.id,u.id,u.username)}</div>${profilePosts('u-'+p.id,C.posts['u-'+p.id],x=>srvPost(x,'u-'+p.id),'Ainda sem publicações.')}</div>`},
+ return `<div class="page">${head('Perfil','')}${profileHead(u.username,face(u,96),u.bio,u.interests,coverHTML(safeImg(u.cover_url)))}${stats(u.id)}<div class="prow">${u.id===S.auth.uid?'':followBtn(u.id)+`<button class="btn small ghost" data-act="go" data-v="chat" data-id="${esc(u.id)}">${ic(P.chat,16)} Mensagem</button>`}</div><div class="c" style="margin:0 0 18px">${u.id===S.auth.uid?'':mod('profile',u.id,u.id,u.username)}</div>${profilePosts('u-'+p.id,C.posts['u-'+p.id],x=>srvPost(x,'u-'+p.id),'Ainda sem publicações.')}</div>`},
  after:p=>{if(online()){load('member:'+p.id);load('posts:u-'+p.id);load('social:'+p.id);load('social:'+S.auth.uid);load('blocks')}}};
 
 

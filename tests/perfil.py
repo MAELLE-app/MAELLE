@@ -31,16 +31,18 @@ def shape(t,x):
     if t=='follows':x['follower']=A(x['follower_id']);x['followed']=A(x['followed_id'])
     if t=='blocks':x['who']=A(x['blocked_id'])
     return x
+mine={}
 def route(r):
     q=r.request;u=U.urlparse(q.url);p=u.path;m=q.method;qs=dict(U.parse_qsl(u.query));t=p.split('/')[-1];calls.append((m,p))
     def ok(b=None,s=200):r.fulfill(status=s,content_type='application/json',body='' if b is None else json.dumps(b),headers={'access-control-allow-origin':'*'})
     if p.startswith('/auth/'):return ok({'access_token':'a','refresh_token':'r','expires_in':3600,'user':{'id':ME,'email':'a@b.pt','user_metadata':{}}})
     if p.startswith('/storage/'):
         files.append((m,p));return ok([{}])
-    if t=='profiles' and qs.get('id')=='eq.'+OTHER:return ok([{'id':OTHER,'username':'Bia','bio':'Gosto de ler','avatar_url':None,'interests':['livros']}])
+    if t=='profiles' and qs.get('id')=='eq.'+OTHER:return ok([{'id':OTHER,'username':'Bia','bio':'Gosto de ler','avatar_url':None,'interests':['livros'],'color':'#8E3B4A','cover_url':'https://bgfnsnxaugvsscdctwse.supabase.co/storage/v1/object/public/media/'+OTHER+'/cover-1.jpg'}])
     if t=='profiles' and qs.get('id','').startswith('neq.'):return ok([{'id':OTHER,'username':'Bia','avatar_url':None,'bio':'Gosto de ler'}])
     if t=='profiles':
-        if m=='GET' and 'id' in qs:return ok([{'username':'Admin','bio':None,'avatar_url':None,'interests':['moda'],'role':'admin'}])
+        if m=='GET' and 'id' in qs:return ok([dict({'username':'Admin','bio':None,'avatar_url':None,'interests':['moda'],'role':'admin'},**mine)])
+        if m=='PATCH':mine.update(q.post_data_json)
         return ok([{'id':ME},{'id':OTHER}]) if m=='GET' else ok(None,204)
     if t=='admin_list_banned':return ok([])
     if t=='admin_set_banned':return ok(None,204)
@@ -84,11 +86,21 @@ with sync_playwright() as pw:
     art.locator('text=Apagar >> nth=0').click();W();assert len(db['posts'])==1 and ('DELETE','/storage/v1/object/media') in files
     tab();pg.click('text=Publicações');pg.click('.person >> text=Bia');pg.wait_for_selector('text=Gosto de ler');pg.click('.ptabs [data-t=text]');pg.wait_for_selector('article >> text=olá')
     pg.locator('article input').fill('Olá Bia');pg.locator('article input').press('Enter');pg.wait_for_selector('.cm >> text=Olá Bia');W();pg.screenshot(path='/tmp/t/user.png')
-    # cor escolhida: muda a app, fica no perfil e é guardada online
+    # o perfil de outra pessoa mostra a capa dela, nunca a cor dela
+    assert pg.locator('.pcover img').get_attribute('src').endswith('/cover-1.jpg') and pg.locator('.themed,[style*="--sand"]').count()==0
+    # capa própria: adicionar, mudar e retirar
+    me();assert pg.locator('.coverbtn').count()==1
+    pg.set_input_files('#pcoverfile',files=[{'name':'c.png','mimeType':'image/png','buffer':png}]);pg.wait_for_selector('.pcover.mine img');W()
+    c1=mine['cover_url'];assert '/media/'+ME+'/cover-' in c1 and pg.evaluate('S.profile.cover')==c1;pg.screenshot(path='/tmp/t/capa.png')
+    n=files.count(('DELETE','/storage/v1/object/media'));pg.wait_for_timeout(50)
+    pg.set_input_files('#pcoverfile',files=[{'name':'d.png','mimeType':'image/png','buffer':png}]);pg.wait_for_function('c=>S.profile.cover!==c',arg=c1);W();assert files.count(('DELETE','/storage/v1/object/media'))==n+1
+    pg.click('.pencil');pg.click('button:has-text("Guardar perfil")');W();assert pg.evaluate('S.profile.cover')==mine['cover_url'] and pg.locator('.pcover.mine img').count()==1
+    pg.click('text=Retirar capa');W();assert mine['cover_url'] is None and pg.evaluate('S.profile.cover')=='' and pg.locator('.pcover img').count()==0 and files.count(('DELETE','/storage/v1/object/media'))==n+2
+    # cor escolhida: muda só a app de quem a escolhe e é guardada online
     me();pg.click('[aria-label="Definições"]');pg.click('.dot[data-c="#8E3B4A"]');W();pg.wait_for_timeout(900)
     var=lambda:pg.evaluate("document.documentElement.style.getPropertyValue('--sand')")
     assert var() and any((x.get('post_data') or '') for x in []) is False;assert pg.evaluate("S.color")=='#8E3B4A' and pg.evaluate("S.snap.color")=='#8E3B4A';pg.screenshot(path='/tmp/t/cor-def.png')
-    me();assert pg.locator('.pcover').count()==1;pg.screenshot(path='/tmp/t/cor-perfil.png')
+    me();assert pg.locator('.pcover.mine').count()==1;pg.screenshot(path='/tmp/t/cor-perfil.png')
     pg.click('[aria-label="Definições"]');pg.fill('#mycolor','#3366cc');W();assert pg.evaluate("S.color")=='#3366CC';pg.click('text=Voltar à cor original');pg.wait_for_timeout(900);assert var()=='' and pg.evaluate("S.snap.color")==''
     # seguir, listas, pesquisa e separador "Seguidos"
     db['follows'].append({'follower_id':OTHER,'followed_id':ME})

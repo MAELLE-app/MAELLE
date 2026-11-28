@@ -22,9 +22,9 @@ with sync_playwright() as pw:
         pg.route(re.compile(r'https://commons\.wikimedia\.org/.*'),foto)
         pg.route(re.compile(r'https://(covers\.)?openlibrary\.org/.*'),lambda r:r.abort())
         pg.goto('http://127.0.0.1:8769/');pg.wait_for_selector('.arch-hero img')
-        pg.wait_for_function('ok=>[...document.querySelectorAll(".arch-hero img")].every(e=>e.complete&&e.naturalWidth>0&&e.getAttribute("src").startsWith(ok?"https://commons":"img/"))',arg=ok)
+        pg.wait_for_function('ok=>[...document.querySelectorAll(".arch-hero img")].every(e=>e.complete&&e.naturalWidth>0&&e.getAttribute("src").startsWith("img/boasvindas"))')
         src=pg.eval_on_selector_all('.arch-hero img','l=>l.map(e=>e.getAttribute("src"))')
-        assert all(('commons.wikimedia.org' in s) if ok else s.startswith('img/') for s in src),(ok,src)
+        assert src==['img/boasvindas.jpg'],(ok,src)
         assert pg.locator('.langs button').count()==5
         if ok:
             for l,t in HELLO.items():
