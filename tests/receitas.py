@@ -137,6 +137,6 @@ with sync_playwright() as pw:
     db['post_owners'][-1]['user_id']=OTHER;pg.evaluate("()=>{S.role='user';C.posts={};C.at={};stack=[{v:'home',p:{}},{v:'topic',p:{k:'receitas'}}];render()}");pg.wait_for_selector('.scard >> text=Receita secreta');pg.locator('.scard',has_text='Receita secreta').click();pg.wait_for_selector('article >> text=Anónima')
     ok(pg.locator('article >> text=Partilha tua').count()==0 and pg.locator('article >> text=Apagar').count()==0 and pg.locator('article >> text=Denunciar').count()==1 and pg.locator('article >> text=Bloquear').count()==0);pg.evaluate("S.role='admin'")
     # no feed aparece com o nome e os passos recolhidos
-    pg.click('#tabs >> text=Comunidade');pg.click('text=Publicações');pg.wait_for_selector('article >> text=Parede de quadros');ok(not pg.locator('article .steps').first.is_visible())
+    pg.click('#tabs >> text=Comunidade');pg.click('text=O teu feed');pg.wait_for_selector('article >> text=Parede de quadros');ok(not pg.locator('article .steps').first.is_visible())
     pg.locator('article summary').first.click();ok(pg.locator('article .steps li').first.is_visible());noscroll()
     ok(not errs,errs);print('RECEITAS E CASA OK',n);b.close()
