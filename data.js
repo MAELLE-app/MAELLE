@@ -148,9 +148,9 @@ const OUTFITS=[
 ];
 /* ideias no Pinterest: [nome, pesquisa em inglês (dá mais resultados), foto para ela, foto para ele] */
 const PIN_STYLES=[
- ['Casual','casual outfit','rua','hganga'],['Moderno','modern outfit','urbano','hcores'],['Elegante','elegant outfit','vestido','hfato'],['Minimalista','minimalist outfit','olhar','hcafe'],
- ['Streetwear','streetwear outfit','macacao','hcapuz'],['Clássico','classic old money outfit','moda','hfato'],['Desportivo','sporty athleisure outfit','compras','hbone'],['Vintage','vintage outfit','cafe','hcasaco'],
- ['Boho','boho chic outfit','inverno','',1],['Romântico','romantic feminine outfit','vestido','',1],['Básicos','capsule wardrobe basics','mala','hmochila'],['Alternativo','grunge alternative outfit','urbano','hcapuz']
+ ['Casual','casual outfit','f_casual','f_h_casual'],['Moderno','modern outfit','f_moderno','hcores'],['Elegante','elegant outfit','f_elegante','hfato'],['Minimalista','minimalist outfit','f_minimal','hcafe'],
+ ['Streetwear','streetwear outfit','f_street','f_h_street'],['Clássico','classic old money outfit','f_classico','hfato'],['Desportivo','sporty athleisure outfit','f_desporto','hbone'],['Vintage','vintage outfit','f_vintage','hcasaco'],
+ ['Boho','boho chic outfit','f_boho','',1],['Romântico','romantic feminine outfit','f_romantico','',1],['Básicos','capsule wardrobe basics','f_basicos','f_h_basicos'],['Alternativo','grunge alternative outfit','f_alternativo','hcapuz']
 ];
 const PIN_OCCASIONS=[
  ['Trabalho','work office outfit'],['Faculdade','college outfit'],['Encontro','date night outfit'],['Festa','party night outfit'],['Casamento','wedding guest outfit'],['Praia','beach outfit'],
