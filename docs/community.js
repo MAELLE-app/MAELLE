@@ -129,7 +129,7 @@ function srvPost(p,sc,manage){
 }
 const feed=(sc,manage,none)=>{const l=C.posts[sc];return l?(l.map(p=>srvPost(p,sc,manage)).join('')||`<div class="empty">${none}</div>`):waiting('posts:'+sc)};
 const isMember=g=>(g.group_members||[]).some(m=>m.user_id===S.auth.uid);
-const groupCard=g=>{const on=isMember(g),n=(g.group_members||[]).length,mine=g.owner_id===S.auth.uid;return `<button class="menu" data-act="go" data-v="group" data-id="${g.id}"><span class="ic foto">${photoImg(TOPICS[g.topic]?g.topic:'convivio','',250)}</span><span class="tx"><span class="t">${esc(g.name)}</span><span class="p">${esc(g.description||'')}</span><span style="display:block;margin-top:6px"><span class="tg">${TOPICS[g.topic]?TOPICS[g.topic].label:'Geral'}</span><span class="tg">${n} ${n===1?'membro':'membros'}</span>${mine?'<span class="tg rose">Criado por ti</span>':on?'<span class="tg rose">Estás no grupo</span>':''}</span></span><span class="ch">${ic(P.next,18)}</span></button>`};
+const groupCard=g=>{const on=isMember(g),n=(g.group_members||[]).length,mine=g.owner_id===S.auth.uid;return `<button class="menu" data-act="go" data-v="group" data-id="${g.id}"><span class="ic foto"><span class="nopic">${ic(P.users)}</span></span><span class="tx"><span class="t">${esc(g.name)}</span><span class="p">${esc(g.description||'')}</span><span style="display:block;margin-top:6px"><span class="tg">${TOPICS[g.topic]?TOPICS[g.topic].label:'Geral'}</span><span class="tg">${n} ${n===1?'membro':'membros'}</span>${mine?'<span class="tg rose">Criado por ti</span>':on?'<span class="tg rose">Estás no grupo</span>':''}</span></span><span class="ch">${ic(P.next,18)}</span></button>`};
 const adminLink=()=>isStaff()?menu('shield','Painel de administração','Denúncias, livros e contas','data-act="go" data-v="admin"',1):'';
 
 /* ---------- ecrãs (com sessão usam dados partilhados) ---------- */
@@ -137,7 +137,7 @@ function shared(name,html,after){
  const o=V[name];
  V[name]={tab:o.tab,html:p=>{checkOwner();return online()?html(p,o):o.html(p)},after:p=>{if(o.after)o.after(p);if(online()&&after)after(p)}};
 }
-shared('community',()=>`<div class="page">${head('COMMUNITY','Partilha, descobre e inspira-te.',{noBack:1})}${banner('convivio')}
+shared('community',()=>`<div class="page">${head('COMMUNITY','Partilha, descobre e inspira-te.',{noBack:1})}${banner('community')}
  ${menu('chat','Publicações','O que se está a partilhar','data-act="go" data-v="posts"')}
  ${menu('user','Encontrar pessoas','Descobre perfis e segue quem gostas.','data-act="go" data-v="people"')}
  ${menu('send','Mensagens','As tuas conversas privadas.','data-act="go" data-v="inbox"')}
@@ -175,7 +175,7 @@ shared('group',p=>{
  if(!C.groups)return `<div class="page">${head('Grupo','')}${waiting('groups')}</div>`;
  const g=C.groups.find(x=>x.id===p.id);if(!g)return `<div class="page">${head('Grupo','')}<div class="empty">Este grupo já não existe.</div></div>`;
  const on=isMember(g),mine=g.owner_id===S.auth.uid,n=g.group_members.length;
- return `<div class="page">${head(esc(g.name),esc(g.description||''))}${banner(TOPICS[g.topic]?g.topic:'convivio')}<div style="margin-bottom:14px"><span class="tg">${TOPICS[g.topic]?TOPICS[g.topic].label:'Geral'}</span><span class="tg">${n} ${n===1?'membro':'membros'}</span>${mine?'<span class="tg rose">Criado por ti</span>':''}</div>
+ return `<div class="page">${head(esc(g.name),esc(g.description||''))}<div style="margin-bottom:14px"><span class="tg">${TOPICS[g.topic]?TOPICS[g.topic].label:'Geral'}</span><span class="tg">${n} ${n===1?'membro':'membros'}</span>${mine?'<span class="tg rose">Criado por ti</span>':''}</div>
  ${g.rules?`<div class="card cream"><span class="meta">Regras do grupo</span><p class="p14" style="margin:6px 0 0;white-space:pre-wrap">${esc(g.rules)}</p></div>`:''}
  ${mine?`<div style="margin-bottom:16px"><button class="btn small ghost" data-act="sheet" data-s="delgroup" data-id="${g.id}">Eliminar grupo</button></div>`:`<button class="btn ${on?'ghost':''}" data-act="group" data-id="${g.id}" style="margin-bottom:10px">${on?'Estás no grupo. Sair':'Entrar no grupo'}</button><div class="c" style="margin-bottom:12px">${mod('group',g.id)}</div>`}
  ${on?composer(g.id,'gp-t','Escreve para o grupo'):'<div class="empty" style="margin-bottom:16px">Entra no grupo para publicares.</div>'}
@@ -214,7 +214,7 @@ V.admin={tab:'community',html:()=>{
  const sec=(t,l,none)=>`<h2 class="sec s">${t}</h2>${l.join('')||`<div class="empty">${none}</div>`}`;
  return `<div class="page">${head('Administração','O controlo da MAELLE.')}<div class="summary"><div><b>${d.members}</b><span>Contas</span></div><div><b>${d.reports.length}</b><span>Denúncias</span></div><div><b>${d.books.length}</b><span>Livros</span></div></div>
  <button class="btn small ghost" data-act="retry" data-k="admin">Atualizar</button>
- ${S.role==='admin'?invitesHTML(d):''}
+ ${S.role==='admin'?menu('grid','Imagens da app','Mudar as capas que todas veem','data-act="go" data-v="images"',1)+invitesHTML(d):''}
  ${sec('DENÚNCIAS POR TRATAR',d.reports.map(r=>reportCard(r,d)),'Sem denúncias por tratar.')}
  ${sec('LIVROS POR APROVAR',d.books.map(b=>`<div class="card"><h3 class="h3">${esc(b.title)}</h3><span class="meta">${esc(b.author)}</span><p class="p14">${esc(b.blurb||'')}</p><div class="acts"><button class="mini" data-act="admbook" data-id="${b.id}">Aprovar</button><button class="mini" data-act="admremove" data-t="books" data-id="${b.id}">Rejeitar</button></div></div>`),'Nenhum livro à espera.')}
  ${sec('CONTEÚDO OCULTO',d.posts.map(x=>`<div class="item"><span class="tx">${esc([x.title,x.body,x.items,x.details].filter(Boolean).join(' · '))}<small>${esc(who(x))}</small>${mediaHTML(x)}</span><button class="mini" data-act="admshow" data-t="posts" data-id="${x.id}">Repor</button></div>`).concat(d.groups.map(g=>`<div class="item"><span class="tx">${esc(g.name)}<small>Grupo</small></span><button class="mini" data-act="admshow" data-t="groups" data-id="${g.id}">Repor</button></div>`),(d.listings||[]).map(x=>`<div class="item"><span class="tx">${esc(x.title)}<small>Anúncio</small></span><button class="mini" data-act="admshow" data-t="listings" data-id="${x.id}">Repor</button></div>`)),'Nada oculto.')}
@@ -313,8 +313,8 @@ const findRoom=id=>C.rooms&&C.rooms.rooms.find(r=>r.id===id||r.book_id===id);
 shared('bookclub',(p,o)=>{
  if(BK!=='chat'){const key=BK==='sale'?'shop':'books',h=noSamples(o.html(p));return C[key]?h:h.replace(/<\/div>$/,()=>waiting(key)+'</div>')}
  const seg=`<div class="seg">${[['rec','Indicações'],['sale','À venda'],['chat','Conversas']].map(x=>`<button class="${BK===x[0]?'on':''}" data-act="bk" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>`;
- const body=C.rooms?C.rooms.rooms.map(r=>{const last=C.rooms.last.find(m=>m.room_id===r.id);return `<button class="menu" data-act="go" data-v="room" data-id="${r.id}"><span class="ic cvs">${r.book_id?bookCover(r.title,''):photoImg('convivio','',250)}</span><span class="tx"><span class="t">${esc(r.title)}</span><span class="p">${last?esc(who(last)+': '+last.body.slice(0,56)):'Sê a primeira a escrever'}</span></span></button>`}).join(''):waiting('rooms');
- return `<div class="page">${head('Clube de Livros','Descobre, troca e conversa sobre livros.')}${banner('livros')}${seg}<button class="btn" data-act="sheet" data-s="newroom" style="margin-bottom:16px">${ic(P.plus,18)} Começar uma conversa</button>${body}</div>`},
+ const body=C.rooms?C.rooms.rooms.map(r=>{const last=C.rooms.last.find(m=>m.room_id===r.id);return `<button class="menu" data-act="go" data-v="room" data-id="${r.id}"><span class="ic cvs">${r.book_id?bookCover(r.title,''):slotPic('x-room','',250,'chat')}</span><span class="tx"><span class="t">${esc(r.title)}</span><span class="p">${last?esc(who(last)+': '+last.body.slice(0,56)):'Sê a primeira a escrever'}</span></span></button>`}).join(''):waiting('rooms');
+ return `<div class="page">${head('Clube de Livros','Descobre, troca e conversa sobre livros.')}${banner('rooms')}${seg}<button class="btn" data-act="sheet" data-s="newroom" style="margin-bottom:16px">${ic(P.plus,18)} Começar uma conversa</button>${body}</div>`},
  ()=>load({rec:'books',sale:'shop',chat:'rooms'}[BK]));
 shared('room',p=>{
  const r=findRoom(p.id);if(!r)return `<div class="page">${head('Conversa','')}${C.rooms?'<div class="empty">Esta conversa ainda não está disponível. Os livros só têm sala depois de aprovados.</div>':waiting('rooms')}</div>`;

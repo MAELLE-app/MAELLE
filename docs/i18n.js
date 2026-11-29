@@ -689,6 +689,28 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+Imagens da app=App images
+Mudar as capas que todas veem=Change the covers everyone sees
+Toca em Mudar e escolhe uma fotografia. A mudança aparece a todas.=Tap Change and choose a photo. Everyone will see the change.
+Usa só fotografias tuas ou que tenhas licença para usar.=Only use your own photos or ones you have permission to use.
+Esta área é só para a administração.=This area is for administrators only.
+Mudar imagem=Change image
+Escolhida por ti=Chosen by you
+Imagem inicial=Default image
+Sem imagem=No image
+Imagem atualizada=Image updated
+Imagem reposta=Image restored
+A enviar a imagem…=Uploading the image…
+Não foi possível guardar a imagem.=The image could not be saved.
+Estilos para ela=Styles for her
+Estilos para ele=Styles for him
+Outfits para ela=Outfits for her
+Outfits para ele=Outfits for him
+Topo dos ecrãs=Screen headers
+Loja e marcas=Shop and brands
+Clube e outras=Club and more
+Salas de conversa=Chat rooms
+Style Finder · Homem=Style Finder · Men
 Escolhe a cor da tua app. Só tu a vês.=Choose the colour of your app. Only you see it.
 Nas cores muito fortes, os botões ficam mais suaves para o texto se ler bem. No teu perfil, as outras pessoas veem a capa, não a cor.=With very strong colours, buttons are softened so text stays readable. On your profile, others see your cover, not the colour.
 Capa do perfil=Profile cover
@@ -1735,6 +1757,28 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+Imagens da app¦Images de l’appli¦Imágenes de la app¦Immagini dell’app
+Mudar as capas que todas veem¦Changer les couvertures que tout le monde voit¦Cambiar las portadas que ven todas¦Cambia le copertine che vedono tutte
+Toca em Mudar e escolhe uma fotografia. A mudança aparece a todas.¦Touche Modifier et choisis une photo. Tout le monde verra le changement.¦Toca Cambiar y elige una foto. Todas verán el cambio.¦Tocca Cambia e scegli una foto. Tutte vedranno la modifica.
+Usa só fotografias tuas ou que tenhas licença para usar.¦Utilise uniquement tes photos ou celles que tu as le droit d’utiliser.¦Usa solo fotos tuyas o que tengas permiso para usar.¦Usa solo foto tue o che hai il permesso di usare.
+Esta área é só para a administração.¦Cet espace est réservé à l’administration.¦Esta zona es solo para la administración.¦Quest’area è solo per l’amministrazione.
+Mudar imagem¦Changer l’image¦Cambiar imagen¦Cambia immagine
+Escolhida por ti¦Choisie par toi¦Elegida por ti¦Scelta da te
+Imagem inicial¦Image par défaut¦Imagen inicial¦Immagine iniziale
+Sem imagem¦Sans image¦Sin imagen¦Senza immagine
+Imagem atualizada¦Image mise à jour¦Imagen actualizada¦Immagine aggiornata
+Imagem reposta¦Image rétablie¦Imagen restaurada¦Immagine ripristinata
+A enviar a imagem…¦Envoi de l’image…¦Enviando la imagen…¦Caricamento dell’immagine…
+Não foi possível guardar a imagem.¦Impossible d’enregistrer l’image.¦No se pudo guardar la imagen.¦Impossibile salvare l’immagine.
+Estilos para ela¦Styles pour elle¦Estilos para ella¦Stili per lei
+Estilos para ele¦Styles pour lui¦Estilos para él¦Stili per lui
+Outfits para ela¦Tenues pour elle¦Outfits para ella¦Outfit per lei
+Outfits para ele¦Tenues pour lui¦Outfits para él¦Outfit per lui
+Topo dos ecrãs¦En-têtes des écrans¦Cabeceras de las pantallas¦Intestazioni delle schermate
+Loja e marcas¦Boutique et marques¦Tienda y marcas¦Negozio e marchi
+Clube e outras¦Club et autres¦Club y otras¦Club e altro
+Salas de conversa¦Salons de discussion¦Salas de conversación¦Stanze di conversazione
+Style Finder · Homem¦Style Finder · Homme¦Style Finder · Hombre¦Style Finder · Uomo
 Escolhe a cor da tua app. Só tu a vês.¦Choisis la couleur de ton appli. Toi seule la vois.¦Elige el color de tu app. Solo tú lo ves.¦Scegli il colore della tua app. Lo vedi solo tu.
 Nas cores muito fortes, os botões ficam mais suaves para o texto se ler bem. No teu perfil, as outras pessoas veem a capa, não a cor.¦Avec des couleurs très vives, les boutons sont adoucis pour que le texte reste lisible. Sur ton profil, les autres voient la couverture, pas la couleur.¦Con colores muy fuertes, los botones se suavizan para leer bien el texto. En tu perfil, las demás ven la portada, no el color.¦Con colori molto forti i pulsanti sono attenuati per leggere bene il testo. Nel tuo profilo le altre vedono la copertina, non il colore.
 Capa do perfil¦Couverture du profil¦Portada del perfil¦Copertina del profilo

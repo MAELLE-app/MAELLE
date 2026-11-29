@@ -6,7 +6,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8766),functools.partial(Q,directory=str(D)));threading.Thread(target=srv.serve_forever,daemon=True).start()
 ME=str(uuid.uuid4());OTHER=str(uuid.uuid4());NOW='2026-11-26T07:00:00+00:00'
-db={k:[] for k in 'tasks events goals habits wishlist journal habit_logs posts comments post_likes groups group_members questions answers reports blocks books shelves listings favorites brands brand_follows book_rooms room_messages invites app_config follows messages message_settings'.split()}
+db={k:[] for k in 'app_images tasks events goals habits wishlist journal habit_logs posts comments post_likes groups group_members questions answers reports blocks books shelves listings favorites brands brand_follows book_rooms room_messages invites app_config follows messages message_settings'.split()}
 db['posts'].append({'id':str(uuid.uuid4()),'author_id':OTHER,'group_id':None,'body':'<img src=x onerror=alert(1)> olá','status':'visible','created_at':NOW})
 names={ME:'Admin',OTHER:'Bia'};calls=[]
 def A(i):return {'username':names[i]}
@@ -38,6 +38,7 @@ def route(r):
     if t=='profiles':
         if m=='GET' and 'id' in qs:return ok([{'username':'Admin','bio':None,'avatar_url':None,'interests':['moda'],'role':'admin'}])
         return ok([{'id':ME},{'id':OTHER}]) if m=='GET' else ok(None,204)
+    if p.startswith('/storage/'):return ok({})
     if t=='admin_list_banned':return ok([])
     if t=='admin_set_banned':return ok(None,204)
     d=db[t]
@@ -83,6 +84,14 @@ with sync_playwright() as pw:
     pg.click('[data-act=admbook]');W();assert db['books'][0]['approved']
     pg.click('[data-act=admhide]');W();assert db['posts'][0]['status']=='hidden' and db['reports'][0]['status']=='actioned'
     pg.click('[data-act=admshow]');W();assert db['posts'][0]['status']=='visible'
+    # administração muda uma capa e repõe
+    tab();pg.click('text=Painel de administração');pg.click('text=Imagens da app');pg.wait_for_selector('.imgrow');assert pg.locator('.imgrow').count()==3
+    png=pg.screenshot();pg.set_input_files('input[data-slot="s-welcome"]',files=[{'name':'capa.png','mimeType':'image/png','buffer':png}]);pg.wait_for_selector('text=Escolhida por ti')
+    r=db['app_images'][-1];assert r['slot']=='s-welcome' and '/media/app/s-welcome-' in r['url'],r;assert any(m=='POST' and '/object/media/app/' in p for m,p in calls)
+    assert pg.evaluate('slotSrc("s-welcome")')==r['url'] and pg.evaluate('document.documentElement.scrollWidth<=390')
+    pg.click('[data-act=imgg][data-k=temas]');pg.wait_for_selector('input[data-slot="t-moda"]',state='attached');assert pg.locator('.imgrow').count()==8;pg.screenshot(path='/tmp/t/imagens.png',full_page=True)
+    pg.click('[data-act=imgg][data-k=entrada]');pg.click('[data-act=appimgreset]');pg.wait_for_selector('text=Imagem reposta');W();assert not db['app_images'] and pg.evaluate('slotSrc("s-welcome")')=='img/boasvindas.jpg'
+    assert any(m=='DELETE' and p.endswith('/object/media') for m,p in calls)
     tab();pg.click('text=Publicações');pg.locator('article',has_text='olá').locator('text=Bloquear').click();pg.click('#sheet >> text=Bloquear >> nth=-1');W();assert db['blocks'][0]['blocked_id']==OTHER
     pg.click('#tabs >> text=Perfil');pg.click('[aria-label="Definições"]');pg.click('text=Desbloquear');W();assert not db['blocks']
     pg.click('text=Terminar sessão');pg.click('text=Explorar sem conta');pg.check('#age-ok');pg.click('#sheet button[type=submit]');tab();pg.click('text=Publicações');pg.wait_for_selector('text=moodboard de verão')

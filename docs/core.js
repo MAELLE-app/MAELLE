@@ -83,10 +83,8 @@ const isBlocked=n=>S.blocked.indexOf(n)>=0;
 const brandName=p=>{const b=BRANDS.find(x=>x.id===p.b);return b?b.n:(p.bn||'')};
 /* ilustrações originais (tools/ilustracoes.py), usadas quando ainda não há foto */
 const art=k=>`img/${TOPICS[k]?k:'moda'}.svg`;
-const SVC_ART={'Beleza':'beleza','Cabelo':'beleza','Maquilhagem':'beleza','Imagem e estilo':'moda','Organização':'organizacao'};
-const svcArt=c=>art(SVC_ART[c]||'criatividade');
 const picture=src=>`<img src="${src}" alt="" loading="lazy">`;
-const itemPic=x=>x.img?picture(x.img):PIMG[x.id]?photoImg(PIMG[x.id],'',500):photoImg(TOPICS[x.c]?x.c:SVC_ART[x.c]||'criatividade','',500)+'<i class="ilus">Imagem ilustrativa</i>';
+const itemPic=x=>x.img?picture(x.img):slotPic('p-'+x.id,'',500,'bag');
 /* fotografias da MAELLE (img/f/) e CC0 do Wikimedia Commons (ver creditos.html); se não carregarem, aparece a ilustração */
 const PHOTOS={
  hfato:"Blazer Jackets on Rack (Unsplash).jpg",
@@ -98,32 +96,30 @@ const PHOTOS={
  hmochila:"Man looking out (Unsplash).jpg",
  hcores:"Men in colorful suits (Unsplash).jpg",
  bolo:"Blueberry Dessert (Unsplash).jpg",
- macacao:'img/f/vintage.jpg',
- mala:'img/f/sacola.jpg',
- compras:'img/f/basicos.jpg',
+ macacao:"Turquoise Jumpsuit (Unsplash).jpg",
+ mala:"Checking Her Purse (Unsplash).jpg",
+ compras:"Shopping freak (Unsplash).jpg",
  inverno:"Woman in winter (Unsplash).jpg",
- rua:'img/f/casual.jpg',
+ rua:"Young woman standing at San Francisco crossroads (Unsplash).jpg",
  gorro:"Hooded woman in snow (Unsplash).jpg",
- urbano:'img/f/moderno.jpg',
- cabelo:'img/f/cabelo.jpg',
- cafe:'img/f/classico.jpg',
- olhar:'img/f/boho.jpg',
- quarto:'img/f/candeeiro.jpg',
- canto:'img/f/candeeiro.jpg',
+ urbano:"Swag girl (Unsplash).jpg",
+ cabelo:"Ombre Hair (Unsplash).jpg",
+ cafe:"Red shirt woman in a cafe (Unsplash).jpg",
+ olhar:"Woman looking into distance (Unsplash).jpg",
+ quarto:"NY loft bedroom (Unsplash).jpg",
+ canto:"Getting cozy with a book (Unsplash).jpg",
  plantas:"Cozy greenhouse (Unsplash).jpg",
- vela:'img/f/velas.jpg',
- luz:'img/f/rosas.jpg',
- casa:'img/f/sala.jpg',
+ vela:"Candle in candle holder (Unsplash).jpg",
+ luz:"My little Candlelight (Unsplash).jpg",
+ casa:"Cozy white house (Unsplash).jpg",
  malas:"Pack A Bag (Unsplash).jpg",
  roteiro:"Plan a lifetime adventure (Unsplash).jpg",
  caminhada:"Hiker with a large backpack (Unsplash).jpg",
  saco:"Leather duffel bag on the ground (Unsplash).jpg",
- mochila:'img/f/street.jpg',
+ mochila:"Fjallraven Kanken backpack (Unsplash).jpg",
  cereais:"Bowl of Cereal (Unsplash).jpg",
  massa:"Pasta in Bed (Unsplash).jpg",
  salada:"Healthy Lentil Salad (Unsplash).jpg",
- panquecas:"Breakfast table with pancakes (Unsplash).jpg",
- legumes:"Vegetable Salad (Unsplash).jpg",
  brunch:"Brunching with Friends (Unsplash).jpg",
  lapis:"Taking notes with a pencil (Unsplash).jpg",
  camara:"The Photographers Backpack (Unsplash).jpg",
@@ -136,55 +132,56 @@ const PHOTOS={
  leitora:"Woman reading a book (Unsplash).jpg",
  colo:"Woman reading a book on lap (Unsplash).jpg",
  estante:"Bookshelf (Unsplash).jpg",
- moda:'img/f/moda.jpg',
- beleza:'img/f/perfume.jpg',
- decoracao:'img/f/casa.jpg',
+ moda:"Women's_clothes_store_(Unsplash).jpg",
+ beleza:'Makeup-beauty-lipstick-make-up_(24030573540).jpg',
+ decoracao:'Living_room_(Unsplash).jpg',
  viagens:'Woman_on_sandy_beach_(Unsplash).jpg',
  receitas:'Healthy_Trendy_Brunch_(Unsplash).jpg',
- criatividade:'img/f/vela.jpg',
+ criatividade:'Watercolor_Flowers_(Unsplash).jpg',
  organizacao:'Coffee,_notebooks_and_pen_(Unsplash).jpg',
- livros:'img/f/leitura.jpg',
- vestido:'img/f/romantico.jpg',
- loja:'img/f/alternativo.jpg',
- convivio:'img/f/taca.jpg',
+ livros:'Open_book_(Unsplash).jpg',
+ vestido:'Woman_in_a_dress_(Unsplash).jpg',
+ loja:'Little_Black_Dress_(Unsplash).jpg',
+ convivio:'Coffee,_flowers_and_books_(Unsplash).jpg',
  /* fotografias escolhidas pela MAELLE (recortes em img/f/) */
- f_alternativo:'img/f/alternativo.jpg',f_basicos:'img/f/basicos.jpg',f_boho:'img/f/boho.jpg',f_cabelo:'img/f/cabelo.jpg',f_candeeiro:'img/f/candeeiro.jpg',f_casa:'img/f/casa.jpg',f_casual:'img/f/casual.jpg',f_classico:'img/f/classico.jpg',f_desporto:'img/f/desporto.jpg',f_elegante:'img/f/elegante.jpg',f_h_basicos:'img/f/h_basicos.jpg',f_h_casual:'img/f/h_casual.jpg',f_h_street:'img/f/h_street.jpg',f_joias:'img/f/joias.jpg',f_leitura:'img/f/leitura.jpg',f_minimal:'img/f/minimal.jpg',f_moda:'img/f/moda.jpg',f_moderno:'img/f/moderno.jpg',f_perfume:'img/f/perfume.jpg',f_romantico:'img/f/romantico.jpg',f_rosas:'img/f/rosas.jpg',f_sacola:'img/f/sacola.jpg',f_sala:'img/f/sala.jpg',f_street:'img/f/street.jpg',f_taca:'img/f/taca.jpg',f_vela:'img/f/vela.jpg',f_velas:'img/f/velas.jpg',f_vintage:'img/f/vintage.jpg'
+ f_casual:'img/f/casual.jpg',f_desporto:'img/f/desporto.jpg',f_street:'img/f/street.jpg',f_elegante:'img/f/elegante.jpg',f_minimal:'img/f/minimal.jpg',f_h_casual:'img/f/h_casual.jpg'
 };
-const PHOTO_ART={f_alternativo:'moda',f_basicos:'moda',f_boho:'moda',f_cabelo:'moda',f_candeeiro:'decoracao',f_casa:'decoracao',f_casual:'moda',f_classico:'moda',f_desporto:'moda',f_elegante:'moda',f_h_basicos:'moda',f_h_casual:'moda',f_h_street:'moda',f_joias:'decoracao',f_leitura:'moda',f_minimal:'moda',f_moda:'moda',f_moderno:'moda',f_perfume:'decoracao',f_romantico:'moda',f_rosas:'decoracao',f_sacola:'moda',f_sala:'decoracao',f_street:'moda',f_taca:'decoracao',f_vela:'decoracao',f_velas:'decoracao',f_vintage:'moda',hfato:'moda',hcafe:'moda',hganga:'moda',hcasaco:'moda',hcapuz:'moda',hbone:'moda',hmochila:'moda',hcores:'moda',bolo:'receitas',vestido:'moda',loja:'moda',convivio:'livros',macacao:'moda',mala:'moda',compras:'moda',inverno:'moda',rua:'moda',gorro:'moda',urbano:'moda',cabelo:'beleza',cafe:'beleza',olhar:'beleza',quarto:'decoracao',canto:'decoracao',plantas:'decoracao',vela:'decoracao',luz:'decoracao',casa:'decoracao',malas:'viagens',roteiro:'viagens',caminhada:'viagens',saco:'viagens',mochila:'viagens',cereais:'receitas',massa:'receitas',salada:'receitas',panquecas:'receitas',legumes:'receitas',brunch:'receitas',lapis:'criatividade',camara:'criatividade',aparas:'criatividade',caneta:'organizacao',mesa:'organizacao',secretaria:'organizacao',arquivo:'organizacao',caderno:'organizacao',leitora:'livros',colo:'livros',estante:'livros'};
+const PHOTO_ART={hfato:'moda',hcafe:'moda',hganga:'moda',hcasaco:'moda',hcapuz:'moda',hbone:'moda',hmochila:'moda',hcores:'moda',bolo:'receitas',vestido:'moda',loja:'moda',convivio:'livros',macacao:'moda',mala:'moda',compras:'moda',inverno:'moda',rua:'moda',gorro:'moda',urbano:'moda',cabelo:'beleza',cafe:'beleza',olhar:'beleza',quarto:'decoracao',canto:'decoracao',plantas:'decoracao',vela:'decoracao',luz:'decoracao',casa:'decoracao',malas:'viagens',roteiro:'viagens',caminhada:'viagens',saco:'viagens',mochila:'viagens',cereais:'receitas',massa:'receitas',salada:'receitas',brunch:'receitas',lapis:'criatividade',camara:'criatividade',aparas:'criatividade',caneta:'organizacao',mesa:'organizacao',secretaria:'organizacao',arquivo:'organizacao',caderno:'organizacao',leitora:'livros',colo:'livros',estante:'livros',f_casual:'moda',f_desporto:'moda',f_street:'moda',f_elegante:'moda',f_minimal:'moda',f_h_casual:'moda'};
 /* larguras que o Wikimedia aceita; pedir outra dá erro */
 const THUMBS=[120,250,330,500,960];
 const thumbW=w=>THUMBS.find(t=>t>=w)||960;
 const photo=(k,w)=>PHOTOS[k].startsWith('img/')?PHOTOS[k]:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(PHOTOS[k]).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29')+'?width='+thumbW(w||960);
-const photoImg=(k,cls,w)=>`<img ${cls?`class="${cls}"`:''} src="${photo(k,w)}" data-fb="${art(PHOTO_ART[k]||k)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
 const RETRY=[700,2200];
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG'||!t.dataset.fb)return;
  const n=+t.dataset.n||0,src=t.getAttribute('src');
  if(n<RETRY.length&&src.indexOf('https:')===0){t.dataset.n=n+1;setTimeout(()=>{t.src=src.replace(/&retry=\d+$/,'')+'&retry='+(n+1)},RETRY[n]);return}
  t.src=t.dataset.fb;delete t.dataset.fb},true);
-const banner=k=>photoImg(k,'banner');
-/* que fotografia vai em cada ideia, exemplo, menu e ecrã */
-const IMG={
- m1:'moda',m2:'macacao',m3:'mala',m4:'compras',b1:'beleza',b2:'cabelo',b3:'cafe',b4:'quarto',d1:'canto',d2:'decoracao',d3:'plantas',d4:'vela',
- v1:'malas',v2:'rua',v3:'roteiro',v4:'caminhada',r1:'cereais',r2:'massa',r3:'salada',r4:'bolo',c1:'lapis',c2:'criatividade',c3:'camara',c4:'aparas',
- o1:'caneta',o2:'mesa',o3:'secretaria',o4:'arquivo',l1:'leitora',l2:'livros',l3:'colo',l4:'estante'};
-const PIMG={p1:'compras',p2:'rua',p3:'beleza',p4:'cabelo',p5:'vela',p6:'quarto',p7:'malas',p8:'saco',p9:'caderno',p10:'caneta',p11:'criatividade',p12:'legumes',
- s1:'beleza',s2:'camara',s3:'macacao',s4:'criatividade',s5:'secretaria',s6:'moda'};
-const OIMG={h1:'hfato',h2:'f_h_casual',h3:'hganga',h4:'hcasaco',h5:'f_h_basicos',h6:'hbone',h7:'hmochila',h8:'hcores',o1:'rua',o2:'vestido',o3:'f_basicos',o4:'f_minimal',o5:'f_elegante',o6:'f_alternativo',o7:'mochila',o8:'cafe',o9:'loja',o10:'compras',o11:'gorro',o12:'viagens',o13:'f_classico'};
-const BRIMG={lumi:'moda',nua:'beleza',aurea:'vela',mare:'saco',folha:'caderno',olivia:'legumes'};
-const CHIMG={agua:'brunch',ler:'colo',grat:'lapis',andar:'f_desporto'};
-const EVIMG={e1:'cabelo',e2:'criatividade',e3:'caneta'};
-const BTIMG={skincare:'beleza',hair:'cabelo',makeup:'cafe',outfits:'moda',trends:'macacao'};
-const MENUIMG={homem:'hfato',hanger:'vestido',book:'livros',spark:'beleza',plan:'caneta',list:'mesa',target:'f_desporto',repeat:'brunch',gift:'compras',flower:'criatividade',
- cal:'f_taca',pen:'f_casa',chat:'cafe',user:'olhar',send:'caderno',users:'convivio',help:'leitora',heart:'luz',bag:'loja',tag:'mala',store:'moda'};
-const BANNERS={interests:'convivio',saved:'luz',boards:'criatividade',board:'aparas',agenda:'caneta',tasks:'mesa',goals:'roteiro',habits:'brunch',wishes:'compras',
- recs:'mala',shop:'loja',brands:'moda',sell:'secretaria',favs:'luz',challenges:'f_desporto',creative:'f_casa',digital:'plantas',cevents:'f_taca',
- posts:'convivio',people:'olhar',follows:'olhar',inbox:'caderno',groups:'brunch',qa:'leitora',room:'estante'};
-const photoOf=(k,cls,w)=>PHOTOS[k]?photoImg(k,cls,w):'';
-/* fotografia por trás da inicial de quem ainda não tem foto */
-const AVBG=['criatividade','luz','plantas','livros','casa','vela'];
-const avBg=n=>{let h=0;for(const ch of String(n))h=(h*31+ch.codePointAt(0))>>>0;return AVBG[h%AVBG.length]};
-const initial=(n,sz)=>`<span class="av ini" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.45)}px">${photoImg(avBg(n),'',120)}<b>${esc(String(n).charAt(0).toUpperCase())}</b></span>`;
-const tileBg=(k,a)=>`background:linear-gradient(to top,rgba(64,55,47,.74),rgba(64,55,47,.18)),url(${photo(k,500)}) center/cover,url(${art(a)}) center/cover,#8A7766`;
+/* cada sítio tem a sua capa (espaço) e nenhuma fotografia se repete. Sem fotografia, fica um fundo bege.
+   A administração troca qualquer capa em "Imagens da app" (imagens.js). */
+const SLOTS={
+ 's-welcome':'img/boasvindas.jpg','s-signup':'img/criarconta.jpg','s-login':'img/f/romantico.jpg',
+ 't-moda':'moda','t-beleza':'beleza','t-decoracao':'decoracao','t-viagens':'viagens','t-receitas':'receitas','t-criatividade':'criatividade','t-organizacao':'organizacao','t-livros':'livros',
+ 'pw-casual':'f_casual','pw-moderno':'urbano','pw-elegante':'f_elegante','pw-minimalista':'f_minimal','pw-streetwear':'f_street','pw-classico':'loja','pw-desportivo':'f_desporto','pw-vintage':'cafe','pw-boho':'inverno','pw-romantico':'vestido','pw-basicos':'macacao','pw-alternativo':'gorro',
+ 'pm-casual':'f_h_casual','pm-moderno':'hcores','pm-elegante':'hfato','pm-minimalista':'hcafe','pm-streetwear':'hcapuz','pm-classico':'hganga','pm-desportivo':'hbone','pm-vintage':'hcasaco','pm-basicos':'hmochila',
+ 'i-m3':'mala','i-b1':'olhar','i-b2':'cabelo','i-b3':'compras','i-b4':'quarto','i-d1':'canto','i-d2':'casa','i-d3':'plantas','i-d4':'vela',
+ 'i-v1':'malas','i-v2':'rua','i-v3':'roteiro','i-v4':'caminhada','i-r1':'cereais','i-r2':'massa','i-r3':'salada','i-r4':'bolo','i-c1':'lapis','i-c2':'caderno','i-c3':'camara','i-c4':'aparas',
+ 'i-o1':'caneta','i-o2':'mesa','i-o3':'secretaria','i-o4':'arquivo','i-l1':'leitora','i-l2':'convivio','i-l3':'colo','i-l4':'estante',
+ 'o-o7':'mochila','b-saved':'luz','b-groups':'brunch','b-edit':'saco'};
+/* fotografias trocadas pela administração */
+const IMGKEY='maelle_imagens';
+const appURLok=u=>/^https:\/\/bgfnsnxaugvsscdctwse\.supabase\.co\/storage\/v1\/object\/public\/media\/app\/[A-Za-z0-9._-]+$/.test(u);
+let APPIMG={};try{Object.entries(JSON.parse(localStorage.getItem(IMGKEY))||{}).forEach(([k,u])=>{if(appURLok(u))APPIMG[k]=u})}catch(e){}
+const slotSrc=(s,w)=>APPIMG[s]||(SLOTS[s]?(SLOTS[s].startsWith('img/')?SLOTS[s]:photo(SLOTS[s],w)):'');
+function slotImg(s,cls,w){const src=slotSrc(s,w);if(!src)return '';const k=SLOTS[s],fb=art(!APPIMG[s]&&k?PHOTO_ART[k]||k:'moda');return `<img ${cls?`class="${cls}"`:''} src="${src}" data-slot="${s}" data-fb="${fb}" alt="" loading="lazy" referrerpolicy="no-referrer">`}
+const slotPic=(s,cls,w,icon)=>slotImg(s,cls,w)||`<span class="nopic${cls?' '+cls:''}" aria-hidden="true">${ic(P[icon||'flower'])}</span>`;
+const banner=k=>slotImg('b-'+k,'banner');
+/* botão que só a administração vê, por baixo da capa */
+const editImg=s=>online()&&S.role==='admin'?`<label class="btn small ghost editimg">${ic(P.cam,16)} Mudar imagem<input type="file" accept="image/jpeg,image/png,image/webp" data-change="appimg" data-slot="${s}" class="vh"></label>`:'';
+/* ecrãs que podem ter uma fotografia por baixo do título */
+const BANNERS=['interests','saved','boards','board','agenda','tasks','goals','habits','wishes','recs','shop','brands','sell','favs','challenges','creative','digital','cevents','posts','people','follows','inbox','groups','qa','room'];
+/* fundo por trás da inicial de quem ainda não tem foto */
+const initial=(n,sz)=>`<span class="av ini" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.45)}px"><b>${esc(String(n).charAt(0).toUpperCase())}</b></span>`;
+const tileBg=s=>{const u=slotSrc(s,500);return u?`background:linear-gradient(to top,rgba(64,55,47,.74),rgba(64,55,47,.18)),url(${u}) center/cover,#8A7766`:'background:linear-gradient(160deg,#B49C85,#7C6857)'};
 const grad=k=>TOPICS[k]?`linear-gradient(160deg,${TOPICS[k].tint[0]},${TOPICS[k].tint[1]})`:'linear-gradient(160deg,#EBE1D3,#D8C5AD)';
 
 /* ---------- navegação ---------- */
@@ -204,8 +201,8 @@ function render(keep){
  el.innerHTML=def.html(c.p||{});
  $('#app').classList.toggle('has-tabs',!!def.tab);
  $('#tabs').innerHTML=TABS.map(t=>`<button data-act="tab" data-v="${t[0]}" class="${def.tab===t[0]?'on':''}" ${def.tab===t[0]?'aria-current="page"':''}>${ic(P[t[2]],22)}<span>${t[1]}</span></button>`).join('');
- const bk=BANNERS[c.v],h1=bk&&!el.querySelector('.banner')&&el.querySelector('h1');
- if(h1){const next=h1.nextElementSibling;(next&&next.classList.contains('sub')?next:h1).insertAdjacentHTML('afterend',banner(bk))}
+ const bk=BANNERS.indexOf(c.v)>=0&&banner(c.v),h1=bk&&!el.querySelector('.banner')&&el.querySelector('h1');
+ if(h1){const next=h1.nextElementSibling;(next&&next.classList.contains('sub')?next:h1).insertAdjacentHTML('afterend',bk)}
  el.scrollTop=keep?sc:0;
  if(typeof paintBadge==='function')paintBadge();
  if(def.after)def.after(c.p||{});
@@ -221,11 +218,11 @@ function breathStop(){clearTimeout(bt);bt=null}
 /* ---------- peças partilhadas ---------- */
 const head=(title,sub,o)=>{o=o||{};return `<div class="bar">${o.noBack?'<span></span>':`<button class="icon-btn" data-act="back" aria-label="Voltar">${ic(P.back)}</button>`}<span class="bar-r">${o.right||''}</span></div><h1 class="h1">${title}</h1>${sub?`<p class="sub">${sub}</p>`:''}`};
 const avatar=sz=>S.profile.photo?`<span class="av" style="width:${sz}px;height:${sz}px"><img src="${S.profile.photo}" alt=""></span>`:initial(uname(),sz);
-const menu=(icon,t,p,act,feat)=>`<button class="menu ${feat?'feat':''}" ${act}><span class="ic ${MENUIMG[icon]?'foto':''}">${MENUIMG[icon]?photoImg(MENUIMG[icon],'',250):ic(P[icon],22)}</span><span class="tx"><span class="t">${t}</span><span class="p">${p}</span></span><span class="ch">${ic(P.next,18)}</span></button>`;
+const menu=(icon,t,p,act,feat)=>`<button class="menu ${feat?'feat':''}" ${act}><span class="ic">${ic(P[icon]||P.user,22)}</span><span class="tx"><span class="t">${t}</span><span class="p">${p}</span></span><span class="ch">${ic(P.next,18)}</span></button>`;
 const delBtn=(l,id)=>`<button class="del" data-act="del" data-l="${l}" data-id="${id}" aria-label="Apagar">${ic(P.trash,18)}</button>`;
 const chk=(on,l,id,f)=>`<button class="chk ${on?'on':''}" data-act="toggle" data-l="${l}" data-id="${id}" data-f="${f}" aria-pressed="${!!on}" aria-label="Marcar como feito">${ic(P.check,16)}</button>`;
 const openBtn=(i,inner)=>DETAIL[i.id]?`<button class="open" data-act="go" data-v="idea" data-id="${i.id}" aria-label="${i.t}">${inner}</button>`:inner;
-const ideaCard=i=>{const on=S.saved.includes(i.id),d=DETAIL[i.id];return `<article class="idea big">${openBtn(i,photoImg(IMG[i.id]||i.k,'cover',500))}<div><h3>${i.t}</h3><p>${i.d}</p>${d?`<button class="link" data-act="go" data-v="idea" data-id="${i.id}">${i.id[0]==='r'?'Ver receita':'Ver ideia'}</button>`:''}</div><button class="heart ${on?'on':''}" data-act="saveidea" data-id="${i.id}" aria-pressed="${on}" aria-label="Guardar ideia">${ic(P.heart)}</button></article>`};
+const ideaCard=i=>{const on=S.saved.includes(i.id),d=DETAIL[i.id];return `<article class="idea big">${openBtn(i,slotPic('i-'+i.id,'cover',500))}<div><h3>${i.t}</h3><p>${i.d}</p>${d?`<button class="link" data-act="go" data-v="idea" data-id="${i.id}">${i.id[0]==='r'?'Ver receita':'Ver ideia'}</button>`:''}</div><button class="heart ${on?'on':''}" data-act="saveidea" data-id="${i.id}" aria-pressed="${on}" aria-label="Guardar ideia">${ic(P.heart)}</button></article>`};
 const monthKey=()=>today().slice(0,7);
 function streak(h){let n=0;const d=new Date();if(h.days.indexOf(iso(d))<0)d.setDate(d.getDate()-1);while(h.days.indexOf(iso(d))>=0){n++;d.setDate(d.getDate()-1)}return n}
 function nextEvent(){const t=today();return S.events.filter(e=>e.date>=t).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')))[0]}
