@@ -689,6 +689,112 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+A MAELLE avisa-te quando está aberta. Para o telemóvel tocar com a app fechada, toca em «Pôr no calendário do telemóvel».=MAELLE alerts you while it is open. For your phone to ring with the app closed, tap «Add to phone calendar».
+Pôr no calendário do telemóvel=Add to phone calendar
+Os meus lembretes=My reminders
+Cria os teus próprios lembretes=Create your own reminders
+Hoje:=Today:
+Lembretes de hoje=Today's reminders
+Escreve o que não queres esquecer e quando.=Write what you don't want to forget, and when.
+Novo lembrete=New reminder
+Ainda não tens lembretes. Cria o primeiro.=No reminders yet. Create the first one.
+Ex.: Tomar vitaminas, ligar à avó=E.g. take vitamins, call grandma
+O que queres lembrar?=What do you want to remember?
+Dia=Day
+Hora=Time
+Repetir=Repeat
+Não repetir=Don't repeat
+Todos os dias=Every day
+Todas as semanas=Every week
+Todos os meses=Every month
+Guardar lembrete=Save reminder
+Lembrete guardado=Reminder saved
+Escreve o que queres lembrar.=Write what you want to remember.
+Escolhe uma hora.=Choose a time.
+Essa data já passou.=That date has passed.
+Abre o ficheiro para o juntar ao calendário.=Open the file to add it to your calendar.
+Já passou=Past
+Lembrete=Reminder
+Está visto=Got it
+Dicas e tutoriais=Tips and tutorials
+DICAS E TUTORIAIS=TIPS AND TUTORIALS
+Partilhar dica ou tutorial=Share a tip or tutorial
+Nome da dica ou tutorial=Name of the tip or tutorial
+A tua dica ou os passos, um por linha=Your tip or the steps, one per line
+Truques de skincare, tutoriais de maquilhagem e cuidados de cabelo, com fotografia ou vídeo.=Skincare tricks, makeup tutorials and hair care, with a photo or video.
+Adicionar vídeo (até 30 MB)=Add video (up to 30 MB)
+Vídeo escolhido=Video selected
+Adiciona uma fotografia ou um vídeo.=Add a photo or a video.
+Sem aparecer, só é possível partilhar com fotografia.=Anonymous sharing only works with a photo.
+Comprar=Buy
+Pedir reserva=Request booking
+Encomendar=Order
+Quantidade=Quantity
+Tamanho, cor e morada de entrega=Size, colour and delivery address
+Dia e local que preferes=Preferred day and place
+Mensagem para quem vende=Message to the seller
+A venda é feita entre ti e quem vende; a MAELLE não é parte no contrato. O pagamento e os portes combinam-se por mensagem. A MAELLE nunca pede dados de cartão. Numa compra à distância a um vendedor profissional tens, em regra, 14 dias para desistir.=The sale is between you and the seller; MAELLE is not party to the contract. Payment and shipping are agreed by message. MAELLE never asks for card details. When buying remotely from a professional seller you generally have 14 days to withdraw.
+Encomendar com obrigação de pagar=Order with obligation to pay
+Diz o dia e o local que preferes.=Tell us your preferred day and place.
+Escreve os detalhes para a entrega.=Write the delivery details.
+Encomenda enviada=Order sent
+Já tens uma encomenda à espera de resposta para este anúncio.=You already have an order awaiting a reply for this listing.
+Não foi possível fazer a encomenda.=The order could not be placed.
+Encomenda aqui ou envia mensagem a quem vende. Nunca pagues sem confirmares com quem falas.=Order here or message the seller. Never pay before confirming who you are talking to.
+Encomenda na app ou envia mensagem a quem vende.=Order in the app or message the seller.
+Encomendas=Orders
+As tuas compras e as tuas vendas.=Your purchases and your sales.
+As tuas compras e vendas=Your purchases and sales
+por responder=to answer
+Compras=Purchases
+Vendas=Sales
+Ainda não fizeste encomendas.=No orders yet.
+Ainda não recebeste encomendas.=You haven't received orders yet.
+À espera de resposta=Awaiting reply
+Aceite=Accepted
+Recusada=Declined
+Cancelada=Cancelled
+Concluída=Completed
+Aceitar=Accept
+Recusar=Decline
+Marcar como concluída=Mark as completed
+Cancelar encomenda=Cancel order
+Serviço realizado=Service done
+Já recebi=I received it
+Comprado por=Bought by
+Vendido por=Sold by
+Comissão MAELLE=MAELLE commission
+Guardado=Saved
+Aceitar reserva=Accept booking
+Confirma o valor combinado. Não pode ser inferior ao preço anunciado.=Confirm the agreed amount. It cannot be lower than the listed price.
+Valor em euros=Amount in euros
+Indica um valor igual ou superior ao preço anunciado.=Enter an amount equal to or above the listed price.
+Condições para vendedores=Seller terms
+Lê com calma antes de aceitar.=Read carefully before accepting.
+As condições ainda estão a ser preparadas.=The terms are still being prepared.
+Condições aceites=Terms accepted
+Aceite em=Accepted on
+A tua comissão=Your commission
+A tua comissão sobre cada venda concluída=Your commission on each completed sale
+Ainda há lugares entre as primeiras 10: comissão de 4% + IVA.=Places are still open among the first 10: 4% commission + VAT.
+A comissão é de 6% + IVA.=The commission is 6% + VAT.
+O teu nome completo=Your full name
+Li e aceito as condições para vendedores.=I have read and accept the seller terms.
+Aceitar condições=Accept terms
+Escreve o teu nome completo.=Write your full name.
+Assinala que leste e aceitas as condições.=Tick that you have read and accept the terms.
+Aceita primeiro as condições para vendedores.=Accept the seller terms first.
+Ver condições=View terms
+Para anunciar, lê e aceita as condições para vendedores.=To list, read and accept the seller terms.
+Como administradora não pagas comissão.=As administrator you pay no commission.
+As clientes encomendam na aplicação e falam contigo por mensagem. O pagamento é combinado entre vocês e a MAELLE cobra comissão sobre as vendas concluídas.=Customers order in the app and message you. Payment is agreed between you, and MAELLE charges commission on completed sales.
+Só podes oferecer serviços legais.=You may only offer legal services.
+A MAELLE não faz envios: é quem vende que envia.=MAELLE does not ship: the seller does.
+Em «Encomendas», vê o estado e envia mensagem a quem te vendeu para saber a data de envio.=In «Orders», check the status and message the seller for the shipping date.
+Toca em «Comprar» ou envia mensagem a quem vende.=Tap «Buy» or message the seller.
+Abre o serviço e toca em «Pedir reserva» ou envia mensagem.=Open the service and tap «Request booking» or send a message.
+Junta uma foto, o preço e a descrição. As encomendas chegam a «Encomendas».=Add a photo, price and description. Orders arrive in «Orders».
+Se houver comissão, vês as condições antes de anunciar e só pagas sobre vendas concluídas.=If there is a commission, you see the terms before listing and only pay on completed sales.
 Descobre o que se partilha e segue quem gostas.=See what people are sharing and follow who you like.
 O teu feed=Your feed
 Ainda não há nada aqui. Segue pessoas para veres o que partilham.=Nothing here yet. Follow people to see what they share.
@@ -1760,6 +1866,112 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+A MAELLE avisa-te quando está aberta. Para o telemóvel tocar com a app fechada, toca em «Pôr no calendário do telemóvel».¦MAELLE te prévient quand elle est ouverte. Pour que le téléphone sonne avec l'app fermée, touche « Ajouter au calendrier du téléphone ».¦MAELLE te avisa cuando está abierta. Para que el móvil suene con la app cerrada, toca «Añadir al calendario del móvil».¦MAELLE ti avvisa quando è aperta. Perché il telefono suoni con l'app chiusa, tocca «Aggiungi al calendario del telefono».
+Pôr no calendário do telemóvel¦Ajouter au calendrier du téléphone¦Añadir al calendario del móvil¦Aggiungi al calendario del telefono
+Os meus lembretes¦Mes rappels¦Mis recordatorios¦I miei promemoria
+Cria os teus próprios lembretes¦Crée tes propres rappels¦Crea tus propios recordatorios¦Crea i tuoi promemoria
+Hoje:¦Aujourd'hui :¦Hoy:¦Oggi:
+Lembretes de hoje¦Rappels du jour¦Recordatorios de hoy¦Promemoria di oggi
+Escreve o que não queres esquecer e quando.¦Écris ce que tu ne veux pas oublier, et quand.¦Escribe lo que no quieres olvidar y cuándo.¦Scrivi cosa non vuoi dimenticare e quando.
+Novo lembrete¦Nouveau rappel¦Nuevo recordatorio¦Nuovo promemoria
+Ainda não tens lembretes. Cria o primeiro.¦Pas encore de rappels. Crée le premier.¦Aún no tienes recordatorios. Crea el primero.¦Non hai ancora promemoria. Crea il primo.
+Ex.: Tomar vitaminas, ligar à avó¦Ex. : prendre des vitamines, appeler mamie¦Ej.: tomar vitaminas, llamar a la abuela¦Es.: prendere le vitamine, chiamare la nonna
+O que queres lembrar?¦De quoi veux-tu te souvenir ?¦¿Qué quieres recordar?¦Cosa vuoi ricordare?
+Dia¦Jour¦Día¦Giorno
+Hora¦Heure¦Hora¦Ora
+Repetir¦Répéter¦Repetir¦Ripeti
+Não repetir¦Ne pas répéter¦No repetir¦Non ripetere
+Todos os dias¦Tous les jours¦Todos los días¦Ogni giorno
+Todas as semanas¦Toutes les semaines¦Todas las semanas¦Ogni settimana
+Todos os meses¦Tous les mois¦Todos los meses¦Ogni mese
+Guardar lembrete¦Enregistrer le rappel¦Guardar recordatorio¦Salva promemoria
+Lembrete guardado¦Rappel enregistré¦Recordatorio guardado¦Promemoria salvato
+Escreve o que queres lembrar.¦Écris ce que tu veux te rappeler.¦Escribe lo que quieres recordar.¦Scrivi cosa vuoi ricordare.
+Escolhe uma hora.¦Choisis une heure.¦Elige una hora.¦Scegli un orario.
+Essa data já passou.¦Cette date est passée.¦Esa fecha ya pasó.¦Quella data è passata.
+Abre o ficheiro para o juntar ao calendário.¦Ouvre le fichier pour l'ajouter au calendrier.¦Abre el archivo para añadirlo al calendario.¦Apri il file per aggiungerlo al calendario.
+Já passou¦Passé¦Ya pasó¦Passato
+Lembrete¦Rappel¦Recordatorio¦Promemoria
+Está visto¦Vu¦Visto¦Visto
+Dicas e tutoriais¦Astuces et tutoriels¦Consejos y tutoriales¦Consigli e tutorial
+DICAS E TUTORIAIS¦ASTUCES ET TUTORIELS¦CONSEJOS Y TUTORIALES¦CONSIGLI E TUTORIAL
+Partilhar dica ou tutorial¦Partager une astuce ou un tutoriel¦Compartir consejo o tutorial¦Condividi consiglio o tutorial
+Nome da dica ou tutorial¦Nom de l'astuce ou du tutoriel¦Nombre del consejo o tutorial¦Nome del consiglio o tutorial
+A tua dica ou os passos, um por linha¦Ton astuce ou les étapes, une par ligne¦Tu consejo o los pasos, uno por línea¦Il tuo consiglio o i passaggi, uno per riga
+Truques de skincare, tutoriais de maquilhagem e cuidados de cabelo, com fotografia ou vídeo.¦Astuces skincare, tutoriels maquillage et soins des cheveux, en photo ou vidéo.¦Trucos de skincare, tutoriales de maquillaje y cuidado del pelo, con foto o vídeo.¦Trucchi skincare, tutorial di trucco e cura dei capelli, con foto o video.
+Adicionar vídeo (até 30 MB)¦Ajouter une vidéo (30 Mo max)¦Añadir vídeo (hasta 30 MB)¦Aggiungi video (max 30 MB)
+Vídeo escolhido¦Vidéo choisie¦Vídeo elegido¦Video scelto
+Adiciona uma fotografia ou um vídeo.¦Ajoute une photo ou une vidéo.¦Añade una foto o un vídeo.¦Aggiungi una foto o un video.
+Sem aparecer, só é possível partilhar com fotografia.¦En anonyme, seul le partage avec photo est possible.¦De forma anónima solo se puede compartir con foto.¦In anonimo si può condividere solo con foto.
+Comprar¦Acheter¦Comprar¦Compra
+Pedir reserva¦Demander une réservation¦Pedir reserva¦Richiedi prenotazione
+Encomendar¦Commander¦Pedir¦Ordina
+Quantidade¦Quantité¦Cantidad¦Quantità
+Tamanho, cor e morada de entrega¦Taille, couleur et adresse de livraison¦Talla, color y dirección de entrega¦Taglia, colore e indirizzo di consegna
+Dia e local que preferes¦Jour et lieu souhaités¦Día y lugar que prefieres¦Giorno e luogo preferiti
+Mensagem para quem vende¦Message au vendeur¦Mensaje para quien vende¦Messaggio per chi vende
+A venda é feita entre ti e quem vende; a MAELLE não é parte no contrato. O pagamento e os portes combinam-se por mensagem. A MAELLE nunca pede dados de cartão. Numa compra à distância a um vendedor profissional tens, em regra, 14 dias para desistir.¦La vente se fait entre toi et le vendeur ; MAELLE n'est pas partie au contrat. Le paiement et le port se conviennent par message. MAELLE ne demande jamais de données de carte. Pour un achat à distance auprès d'un professionnel, tu as en règle générale 14 jours pour te rétracter.¦La venta es entre tú y quien vende; MAELLE no es parte del contrato. El pago y el envío se acuerdan por mensaje. MAELLE nunca pide datos de tarjeta. En una compra a distancia a un vendedor profesional tienes, por regla general, 14 días para desistir.¦La vendita è tra te e chi vende; MAELLE non è parte del contratto. Pagamento e spedizione si concordano per messaggio. MAELLE non chiede mai i dati della carta. Per un acquisto a distanza da un venditore professionale hai di norma 14 giorni per recedere.
+Encomendar com obrigação de pagar¦Commande avec obligation de paiement¦Pedido con obligación de pago¦Ordina con obbligo di pagamento
+Diz o dia e o local que preferes.¦Indique le jour et le lieu souhaités.¦Indica el día y el lugar que prefieres.¦Indica giorno e luogo preferiti.
+Escreve os detalhes para a entrega.¦Écris les détails de livraison.¦Escribe los datos de entrega.¦Scrivi i dettagli per la consegna.
+Encomenda enviada¦Commande envoyée¦Pedido enviado¦Ordine inviato
+Já tens uma encomenda à espera de resposta para este anúncio.¦Tu as déjà une commande en attente pour cette annonce.¦Ya tienes un pedido pendiente para este anuncio.¦Hai già un ordine in attesa per questo annuncio.
+Não foi possível fazer a encomenda.¦Impossible de passer la commande.¦No se pudo hacer el pedido.¦Impossibile effettuare l'ordine.
+Encomenda aqui ou envia mensagem a quem vende. Nunca pagues sem confirmares com quem falas.¦Commande ici ou écris au vendeur. Ne paie jamais sans vérifier à qui tu parles.¦Pide aquí o escribe a quien vende. Nunca pagues sin confirmar con quién hablas.¦Ordina qui o scrivi a chi vende. Non pagare mai senza verificare con chi parli.
+Encomenda na app ou envia mensagem a quem vende.¦Commande dans l'app ou écris au vendeur.¦Pide en la app o escribe a quien vende.¦Ordina nell'app o scrivi a chi vende.
+Encomendas¦Commandes¦Pedidos¦Ordini
+As tuas compras e as tuas vendas.¦Tes achats et tes ventes.¦Tus compras y tus ventas.¦I tuoi acquisti e le tue vendite.
+As tuas compras e vendas¦Tes achats et ventes¦Tus compras y ventas¦I tuoi acquisti e vendite
+por responder¦à traiter¦por responder¦da gestire
+Compras¦Achats¦Compras¦Acquisti
+Vendas¦Ventes¦Ventas¦Vendite
+Ainda não fizeste encomendas.¦Pas encore de commandes.¦Aún no has hecho pedidos.¦Non hai ancora ordini.
+Ainda não recebeste encomendas.¦Tu n'as pas encore reçu de commandes.¦Aún no has recibido pedidos.¦Non hai ancora ricevuto ordini.
+À espera de resposta¦En attente¦Pendiente de respuesta¦In attesa di risposta
+Aceite¦Acceptée¦Aceptado¦Accettato
+Recusada¦Refusée¦Rechazado¦Rifiutato
+Cancelada¦Annulée¦Cancelado¦Annullato
+Concluída¦Terminée¦Completado¦Completato
+Aceitar¦Accepter¦Aceptar¦Accetta
+Recusar¦Refuser¦Rechazar¦Rifiuta
+Marcar como concluída¦Marquer comme terminée¦Marcar como completado¦Segna come completato
+Cancelar encomenda¦Annuler la commande¦Cancelar pedido¦Annulla ordine
+Serviço realizado¦Service effectué¦Servicio realizado¦Servizio svolto
+Já recebi¦Bien reçu¦Ya lo recibí¦Ricevuto
+Comprado por¦Acheté par¦Comprado por¦Acquistato da
+Vendido por¦Vendu par¦Vendido por¦Venduto da
+Comissão MAELLE¦Commission MAELLE¦Comisión MAELLE¦Commissione MAELLE
+Guardado¦Enregistré¦Guardado¦Salvato
+Aceitar reserva¦Accepter la réservation¦Aceptar reserva¦Accetta prenotazione
+Confirma o valor combinado. Não pode ser inferior ao preço anunciado.¦Confirme le montant convenu. Il ne peut être inférieur au prix annoncé.¦Confirma el importe acordado. No puede ser inferior al anunciado.¦Conferma l'importo concordato. Non può essere inferiore al prezzo indicato.
+Valor em euros¦Montant en euros¦Importe en euros¦Importo in euro
+Indica um valor igual ou superior ao preço anunciado.¦Indique un montant égal ou supérieur au prix annoncé.¦Indica un importe igual o superior al anunciado.¦Indica un importo pari o superiore al prezzo indicato.
+Condições para vendedores¦Conditions pour les vendeurs¦Condiciones para vendedores¦Condizioni per i venditori
+Lê com calma antes de aceitar.¦Lis attentivement avant d'accepter.¦Lee con calma antes de aceptar.¦Leggi con calma prima di accettare.
+As condições ainda estão a ser preparadas.¦Les conditions sont en préparation.¦Las condiciones aún se están preparando.¦Le condizioni sono ancora in preparazione.
+Condições aceites¦Conditions acceptées¦Condiciones aceptadas¦Condizioni accettate
+Aceite em¦Acceptées le¦Aceptadas el¦Accettate il
+A tua comissão¦Ta commission¦Tu comisión¦La tua commissione
+A tua comissão sobre cada venda concluída¦Ta commission sur chaque vente terminée¦Tu comisión sobre cada venta completada¦La tua commissione su ogni vendita completata
+Ainda há lugares entre as primeiras 10: comissão de 4% + IVA.¦Il reste des places parmi les 10 premiers : commission de 4 % + TVA.¦Aún quedan plazas entre los 10 primeros: comisión del 4 % + IVA.¦Ci sono ancora posti tra i primi 10: commissione del 4% + IVA.
+A comissão é de 6% + IVA.¦La commission est de 6 % + TVA.¦La comisión es del 6 % + IVA.¦La commissione è del 6% + IVA.
+O teu nome completo¦Ton nom complet¦Tu nombre completo¦Il tuo nome completo
+Li e aceito as condições para vendedores.¦J'ai lu et j'accepte les conditions pour les vendeurs.¦He leído y acepto las condiciones para vendedores.¦Ho letto e accetto le condizioni per i venditori.
+Aceitar condições¦Accepter les conditions¦Aceptar condiciones¦Accetta le condizioni
+Escreve o teu nome completo.¦Écris ton nom complet.¦Escribe tu nombre completo.¦Scrivi il tuo nome completo.
+Assinala que leste e aceitas as condições.¦Coche que tu as lu et que tu acceptes les conditions.¦Marca que has leído y aceptas las condiciones.¦Spunta che hai letto e accetti le condizioni.
+Aceita primeiro as condições para vendedores.¦Accepte d'abord les conditions pour les vendeurs.¦Acepta primero las condiciones para vendedores.¦Accetta prima le condizioni per i venditori.
+Ver condições¦Voir les conditions¦Ver condiciones¦Vedi le condizioni
+Para anunciar, lê e aceita as condições para vendedores.¦Pour publier, lis et accepte les conditions pour les vendeurs.¦Para anunciar, lee y acepta las condiciones para vendedores.¦Per pubblicare, leggi e accetta le condizioni per i venditori.
+Como administradora não pagas comissão.¦En tant qu'administratrice, tu ne paies pas de commission.¦Como administradora no pagas comisión.¦Come amministratrice non paghi commissioni.
+As clientes encomendam na aplicação e falam contigo por mensagem. O pagamento é combinado entre vocês e a MAELLE cobra comissão sobre as vendas concluídas.¦Les clientes commandent dans l'app et t'écrivent. Le paiement se convient entre vous et MAELLE prélève une commission sur les ventes terminées.¦Las clientas piden en la app y te escriben. El pago se acuerda entre vosotras y MAELLE cobra comisión sobre las ventas completadas.¦Le clienti ordinano nell'app e ti scrivono. Il pagamento si concorda tra voi e MAELLE applica una commissione sulle vendite completate.
+Só podes oferecer serviços legais.¦Tu ne peux proposer que des services légaux.¦Solo puedes ofrecer servicios legales.¦Puoi offrire solo servizi legali.
+A MAELLE não faz envios: é quem vende que envia.¦MAELLE n'expédie pas : c'est le vendeur qui envoie.¦MAELLE no hace envíos: envía quien vende.¦MAELLE non spedisce: spedisce chi vende.
+Em «Encomendas», vê o estado e envia mensagem a quem te vendeu para saber a data de envio.¦Dans « Commandes », vois l'état et écris au vendeur pour la date d'envoi.¦En «Pedidos», mira el estado y escribe a quien te vendió para saber la fecha de envío.¦In «Ordini» controlla lo stato e scrivi a chi vende per la data di spedizione.
+Toca em «Comprar» ou envia mensagem a quem vende.¦Touche « Acheter » ou écris au vendeur.¦Toca «Comprar» o escribe a quien vende.¦Tocca «Compra» o scrivi a chi vende.
+Abre o serviço e toca em «Pedir reserva» ou envia mensagem.¦Ouvre le service et touche « Demander une réservation » ou envoie un message.¦Abre el servicio y toca «Pedir reserva» o envía un mensaje.¦Apri il servizio e tocca «Richiedi prenotazione» o invia un messaggio.
+Junta uma foto, o preço e a descrição. As encomendas chegam a «Encomendas».¦Ajoute une photo, le prix et la description. Les commandes arrivent dans « Commandes ».¦Añade foto, precio y descripción. Los pedidos llegan a «Pedidos».¦Aggiungi foto, prezzo e descrizione. Gli ordini arrivano in «Ordini».
+Se houver comissão, vês as condições antes de anunciar e só pagas sobre vendas concluídas.¦S'il y a une commission, tu vois les conditions avant de publier et tu ne paies que sur les ventes terminées.¦Si hay comisión, ves las condiciones antes de anunciar y solo pagas por ventas completadas.¦Se c'è una commissione, vedi le condizioni prima di pubblicare e paghi solo sulle vendite completate.
 Descobre o que se partilha e segue quem gostas.¦Découvre ce qui se partage et suis qui te plaît.¦Descubre lo que se comparte y sigue a quien te guste.¦Scopri cosa si condivide e segui chi ti piace.
 O teu feed¦Ton fil¦Tu feed¦Il tuo feed
 Ainda não há nada aqui. Segue pessoas para veres o que partilham.¦Rien ici pour l’instant. Suis des personnes pour voir ce qu’elles partagent.¦Aún no hay nada aquí. Sigue a personas para ver lo que comparten.¦Ancora niente qui. Segui delle persone per vedere cosa condividono.

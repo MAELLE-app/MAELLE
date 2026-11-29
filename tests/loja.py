@@ -6,7 +6,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8767),functools.partial(Q,directory=str(D)));threading.Thread(target=srv.serve_forever,daemon=True).start()
 ME=str(uuid.uuid4());OTHER=str(uuid.uuid4());NOW='2026-11-26T07:00:00+00:00'
-db={k:[] for k in 'app_images tasks events goals habits wishlist journal habit_logs posts comments post_likes groups group_members questions answers reports blocks books shelves listings favorites brands brand_follows book_rooms room_messages invites app_config follows messages message_settings'.split()}
+db={k:[] for k in 'orders seller_config seller_terms app_images tasks events goals habits wishlist journal habit_logs posts comments post_likes groups group_members questions answers reports blocks books shelves listings favorites brands brand_follows book_rooms room_messages invites app_config follows messages message_settings'.split()}
 db['posts'].append({'id':str(uuid.uuid4()),'author_id':OTHER,'group_id':None,'body':'<img src=x onerror=alert(1)> olá','status':'visible','created_at':NOW})
 names={ME:'Admin',OTHER:'Bia'};calls=[]
 def A(i):return {'username':names[i]}
@@ -26,6 +26,8 @@ def shape(t,x):
     if t=='questions':x['answers']=[shape('answers',c) for c in db['answers'] if c['question_id']==x['id']]
     if t=='groups':x['group_members']=[m for m in db['group_members'] if m['group_id']==x['id']]
     if t=='listings':x['seller']=A(x['seller_id'])
+    if t=='orders':x['buyer']=A(x['buyer_id']);x['seller']=A(x['seller_id'])
+    if t=='seller_terms':x['who']=A(x['user_id'])
     if t=='reports':x['reporter']=A(x['reporter_id'])
     if t=='messages':x['sender']=A(x['sender_id']);x['recipient']=A(x['recipient_id']);x['author']=x['sender'];x['author_id']=x['sender_id']
     if t=='follows':x['follower']=A(x['follower_id']);x['followed']=A(x['followed_id'])
@@ -49,6 +51,9 @@ def route(r):
             x.setdefault('id',str(uuid.uuid4()));x.setdefault('created_at',NOW)
             if t in('posts','groups'):x.setdefault('status','visible' if t=='posts' else 'active')
             if t=='reports':x['status']='open'
+            if t=='orders':
+                l=next(y for y in db['listings'] if y['id']==x['listing_id']);x.update(buyer_id=ME,seller_id=l['seller_id'],kind=l['kind'],title=l['title'],amount_cents=l['price_cents']*x.get('qty',1),rate=None,status='pending',updated_at=NOW)
+            if t=='seller_terms':x.update(rate=4,version=1,accepted_at=NOW,mailed_to=None);db['seller_config'][0]['launch_used']+=1
             d.append(x)
             if t=='groups':db['group_members'].append({'group_id':x['id'],'user_id':x['owner_id'],'role':'admin'})
         return ok(None,201)
@@ -72,13 +77,23 @@ with sync_playwright() as pw:
     edit=lambda:pg.click('#tabs >> text=The Edit')
     edit();pg.click('text=Shop');pg.wait_for_selector('.prod >> text=Mala');assert pg.locator('.prod').count()==1
     pg.click('[data-act=fav]');W();assert len(db['favorites'])==1
-    pg.click('.prod');assert pg.locator('#sheet a[href^=javascript]').count()==0;pg.wait_for_selector('#sheet >> text=bia@x.pt')
+    pg.click('.prod');assert pg.locator('#sheet a[href^=javascript]').count()==0;assert 'bia@x.pt' not in pg.inner_text('#sheet')
+    # comprar na app e falar com quem vende
+    pg.click('#sheet >> text=Comprar');pg.click('#sheet button[type=submit]');pg.wait_for_selector('text=Escreve os detalhes para a entrega.')
+    pg.select_option('#by-q','2');pg.fill('#by-n','Rua <b>A</b>, tamanho M');pg.click('#sheet >> text=Encomendar com obrigação de pagar');pg.wait_for_selector('.order >> text=À espera de resposta')
+    o=db['orders'][0];assert o['qty']==2 and o['amount_cents']==5000 and o['note'].startswith('Rua'),o;assert db['messages'][-1]['recipient_id']==OTHER and 'Encomendas' in db['messages'][-1]['body']
+    assert '50,00' in pg.inner_text('.order') and pg.locator('.order b b').count()==0;pg.screenshot(path='/tmp/t/orders.png')
+    pg.click('.order >> text=Enviar mensagem');pg.wait_for_selector('#dm-t');W();edit();pg.click('text=Encomendas');pg.click('.order >> text=Cancelar encomenda');pg.wait_for_selector('.order >> text=Cancelada');assert db['orders'][0]['status']=='cancelled'
+    # uma venda minha: aceitar e concluir, com a comissão à vista
+    db['orders'].append(dict(db['orders'][0],id=str(uuid.uuid4()),buyer_id=OTHER,seller_id=ME,title='Venda minha',status='pending',rate=4,amount_cents=2500,qty=1))
+    pg.click('[data-act=ot][data-t=sell]');pg.click('[data-act=retry][data-k=orders]');pg.wait_for_selector('.order >> text=Venda minha');assert '4% = 1,00' in pg.inner_text('.order')
+    pg.click('.order >> text=Aceitar');pg.click('.order >> text=Marcar como concluída');pg.wait_for_selector('.order >> text=Concluída');assert db['orders'][-1]['status']=='done'
+    edit();pg.click('text=Shop');pg.click('.prod');pg.wait_for_selector('#sheet >> text=Comprar')
     pg.click('#sheet >> text=Denunciar');pg.click('text=Enviar denúncia');W();assert db['reports'][0]['target_type']=='listing'
-    pg.click('text=Vender um produto');pg.fill('#ap-n','Brincos');pg.fill('#ap-p','12,50');pg.click('#sheet button[type=submit]');pg.wait_for_selector('text=Indica um contacto')
-    pg.fill('#ap-ct','eu@x.pt')
+    pg.click('text=Vender um produto');pg.fill('#ap-n','Brincos');pg.fill('#ap-p','12,50');assert pg.locator('#sheet [name=contact], #sheet [name=link]').count()==0
     pg.set_input_files('#pimgin',{'name':'a.png','mimeType':'image/png','buffer':__import__('base64').b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==')});W()
     pg.click('#sheet button[type=submit]');pg.wait_for_selector('.prod >> text=Brincos');m=db['listings'][-1];assert m['price_cents']==1250 and '/media/' in m['image_url'],m
-    pg.click('.seg >> text=Serviços');pg.click('text=Oferecer um serviço');pg.fill('#as-n','Aulas');pg.fill('#as-p','20');pg.fill('#as-d','uma hora');pg.fill('#as-ct','eu@x.pt');pg.click('#sheet button[type=submit]');pg.wait_for_selector('.svc >> text=Aulas')
+    pg.click('.seg >> text=Serviços');pg.click('text=Oferecer um serviço');pg.fill('#as-n','Aulas');pg.fill('#as-p','20');pg.fill('#as-d','uma hora');assert pg.locator('#sheet [name=contact]').count()==0;pg.click('#sheet button[type=submit]');pg.wait_for_selector('.svc >> text=Aulas')
     edit();pg.click('text=Brands');pg.click('text=Seguir');W();assert len(db['brand_follows'])==1
     edit();pg.click('text=Vender na MAELLE');pg.wait_for_selector('.item >> text=Brincos');pg.click('.item:has-text("Brincos") .del');W();assert [x['title'] for x in db['listings']]==['Mala <b>x</b>','Aulas']
     club=lambda:(pg.click('#tabs >> text=Club'),pg.click('text=Clube de Livros'))
@@ -91,10 +106,21 @@ with sync_playwright() as pw:
     pg.evaluate("S.role='user';render(true)");assert pg.locator('.book',has_text='Livro A').locator('text=Editar').count()==0
     pg.locator('.book',has_text='Certo').locator('text=Editar').click();pg.fill('#sg-d','Muito bom');pg.click('#sheet button[type=submit]');W();assert db['books'][-1]['approved'] is False and db['books'][-1]['blurb']=='Muito bom'
     pg.locator('.book',has_text='Certo').locator('text=Apagar').click();pg.click('#sheet >> text=Apagar >> nth=-1');W();assert [x['title'] for x in db['books']]==['Livro A'];pg.evaluate("S.role='admin';render(true)")
-    club();pg.click('.seg >> text=À venda');pg.click('text=Vender um livro');pg.fill('#bs-t','Usado');pg.fill('#bs-p','5');pg.fill('#bs-ct','eu@x.pt');pg.click('#sheet button[type=submit]');pg.wait_for_selector('.menu >> text=Usado')
+    club();pg.click('.seg >> text=À venda');pg.click('text=Vender um livro');pg.fill('#bs-t','Usado');pg.fill('#bs-p','5');assert pg.locator('#sheet [name=contact]').count()==0;pg.click('#sheet button[type=submit]');pg.wait_for_selector('.menu >> text=Usado')
     pg.click('.seg >> text=Conversas');pg.click('text=Começar uma conversa');pg.fill('#nr-n','Poesia');pg.fill('#nr-t','Olá a todas');pg.click('#sheet button[type=submit]');pg.wait_for_selector('.m >> text=Olá a todas')
     pg.click('#tabs >> text=Comunidade');pg.click('text=Painel de administração');pg.wait_for_selector('[data-act=admhide]');pg.click('[data-act=admhide]');W();assert db['listings'][0]['status']=='hidden'
     pg.click('[data-act=admshow]');W();assert db['listings'][0]['status']=='active'
     edit();pg.click('text=Shop');pg.click('.seg >> text=Produtos');pg.screenshot(path='/tmp/t/shop.png')
+    # condições para vendedores: a administração preenche e ativa; quem vende aceita antes de anunciar
+    db['seller_config'].append({'id':True,'active':False,'legal_name':'MAELLE X','nif':'123456789','address':'Rua 1','email':'a@b.pt','court':'','launch_used':0})
+    pg.click('#tabs >> text=Comunidade');pg.click('text=Painel de administração');pg.click('text=Vendedores e comissões');pg.wait_for_selector('#sc-n');pg.wait_for_selector('text=1,00 €')
+    pg.check('#view [name=on]');pg.click('#view form button[type=submit]');pg.wait_for_selector('text=Para ativar, preenche todos os campos.');pg.fill('#sc-c','Lisboa');pg.click('#view form button[type=submit]');pg.wait_for_selector('text=Condições ativas');assert db['seller_config'][0]['active'] is True
+    pg.screenshot(path='/tmp/t/sellers.png',full_page=True)
+    pg.evaluate("S.role='user';C.at={};render(true)");n=len(db['listings'])
+    edit();pg.click('text=Vender na MAELLE');pg.wait_for_selector('text=Para anunciar, lê e aceita');pg.click('[data-s=addprod]');pg.wait_for_selector('#tm-n');assert pg.locator('#sheet .sheet').count()==0
+    t=pg.inner_text('#view');assert 'MAELLE X' in t and 'Lisboa' in t and '[' not in t;pg.screenshot(path='/tmp/t/terms.png')
+    pg.click('text=Aceitar condições');pg.wait_for_selector('text=Escreve o teu nome completo.');pg.fill('#tm-n','Ana Silva');pg.click('text=Aceitar condições');pg.wait_for_selector('text=Assinala que leste')
+    pg.check('#view [name=ok]');pg.click('text=Aceitar condições');pg.wait_for_selector('text=Condições aceites');assert db['seller_terms'][0]['full_name']=='Ana Silva' and len(db['listings'])==n
+    pg.click('[aria-label=Voltar]');pg.click('[data-s=addprod]');pg.wait_for_selector('#ap-n');pg.click('[data-act=bg]',position={'x':5,'y':5});pg.evaluate("S.role='admin';render(true)")
     pg.click('#tabs >> text=Perfil');pg.click('[aria-label="Definições"]');pg.click('text=Terminar sessão');pg.click('text=Explorar sem conta');pg.check('#age-ok');pg.click('#sheet button[type=submit]');edit();pg.click('text=Shop');assert pg.locator('.prod').count()>5
     assert not errs,errs;assert not dialogs;print('LOJA E CLUBE OK',len(calls));b.close()

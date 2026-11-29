@@ -90,10 +90,11 @@ V.board={tab:'home',html:p=>{const b=S.boards.find(x=>x.id===p.id);if(!b)return 
 
 /* ---------- my place ---------- */
 V.myplace={tab:'myplace',html:()=>{
- const pend=S.tasks.filter(t=>!t.done).length,hd=S.habits.filter(h=>h.days.indexOf(today())>=0).length,ne=nextEvent();
+ const pend=S.tasks.filter(t=>!t.done).length,hd=S.habits.filter(h=>h.days.indexOf(today())>=0).length,ne=nextEvent(),nr=S.events.filter(e=>e.reminder&&occurs(e,today())).length;
  return `<div class="page">${head('MY PLACE','Organiza a tua vida, ao teu ritmo.',{noBack:1})}${banner('myplace')}
- <div class="summary"><div><b>${pend}</b><span>Tarefas</span></div><div><b>${hd}/${S.habits.length}</b><span>Hábitos hoje</span></div><div><b>${S.events.filter(e=>e.date===today()).length}</b><span>Eventos hoje</span></div></div>
+ <div class="summary"><div><b>${pend}</b><span>Tarefas</span></div><div><b>${hd}/${S.habits.length}</b><span>Hábitos hoje</span></div><div><b>${S.events.filter(e=>occurs(e,today())).length}</b><span>Eventos hoje</span></div></div>
  ${menu('plan','A minha agenda',ne?`Próximo: ${esc(ne.t)}, ${longDate(ne.date)}`:'Sem eventos marcados','data-act="go" data-v="agenda"')}
+ ${menu('bell','Os meus lembretes',nr?`<span>Hoje:</span> <b data-nt>${nr}</b>`:'Cria os teus próprios lembretes','data-act="go" data-v="reminders"',1)}
  ${menu('list','Minha lista de tarefas',pend?`${pend} por fazer`:(S.tasks.length?'Tudo feito':'Ainda sem tarefas'),'data-act="go" data-v="tasks"')}
  ${menu('target','Os meus objetivos',S.goals.length?`${S.goals.length} ${S.goals.length===1?'objetivo':'objetivos'}`:'Define o primeiro','data-act="go" data-v="goals"')}
  ${menu('repeat','Os meus hábitos',S.habits.length?`${hd} de ${S.habits.length} feitos hoje`:'Cria o primeiro hábito','data-act="go" data-v="habits"')}
@@ -103,8 +104,8 @@ let AG={y:new Date().getFullYear(),m:new Date().getMonth(),sel:today()};
 V.agenda={tab:'myplace',html:()=>{
  const first=new Date(AG.y,AG.m,1),lead=(first.getDay()+6)%7,dim=new Date(AG.y,AG.m+1,0).getDate(),t=today();
  let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
- for(let d=1;d<=dim;d++){const k=AG.y+'-'+pad(AG.m+1)+'-'+pad(d),has=S.events.some(e=>e.date===k);cells+=`<button class="d ${k===t?'today':''} ${k===AG.sel?'sel':''}" data-act="agsel" data-d="${k}" aria-label="${d} de ${MONTHS[AG.m]}${has?', com eventos':''}">${d}${has?'<i class="dot"></i>':''}</button>`}
- const list=S.events.filter(e=>e.date===AG.sel).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ for(let d=1;d<=dim;d++){const k=AG.y+'-'+pad(AG.m+1)+'-'+pad(d),has=S.events.some(e=>occurs(e,k));cells+=`<button class="d ${k===t?'today':''} ${k===AG.sel?'sel':''}" data-act="agsel" data-d="${k}" aria-label="${d} de ${MONTHS[AG.m]}${has?', com eventos':''}">${d}${has?'<i class="dot"></i>':''}</button>`}
+ const list=S.events.filter(e=>occurs(e,AG.sel)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
  return `<div class="page">${head('A minha agenda','')}<div class="calhead"><button class="icon-btn" data-act="agm" data-d="-1" aria-label="Mês anterior">${ic(P.back)}</button><span class="m">${cap(MONTHS[AG.m])} ${AG.y}</span><button class="icon-btn" data-act="agm" data-d="1" aria-label="Mês seguinte">${ic(P.next)}</button></div>
  <div class="cal">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(w=>`<span class="w">${w}</span>`).join('')}${cells}</div>
  <div class="row-between" style="margin-bottom:12px"><h2 class="h2" style="margin:0;font-size:24px">${AG.sel===t?'Hoje':longDate(AG.sel)}</h2><button class="btn small" data-act="sheet" data-s="event">${ic(P.plus,16)} Evento</button></div>
@@ -121,7 +122,7 @@ V.wishes={tab:'myplace',html:()=>{const tot=S.wishes.filter(w=>!w.bought&&w.pric
 
 /* ---------- beauty & style ---------- */
 let BO='skincare';
-V.beauty={tab:'home',after:()=>loadShared('beleza'),html:()=>`<div class="page">${head('BEAUTY & STYLE','Cuida de ti. Expressa o teu estilo.')}${banner('beauty')}${menu('hanger','Style Finder','Ideias de outfits em todos os estilos','data-act="go" data-v="finder"',1)}${BEAUTY.map(s=>{const open=BO===s.k;return `<button class="acc" data-act="bo" data-k="${s.k}" aria-expanded="${open}">${s.t}${ic(P.next,20)}</button>${open?`<div class="accbody">${slotImg('bt-'+s.k,'cover',500)}${s.tips.map(t=>`<p class="tip">${t}</p>`).join('')}${beautyExtra(s.k)}</div>`:''}`}).join('')}<h2 class="sec s">PRODUTOS E COMO USAR</h2>${TOPICS.beleza.ideas.map(ideaCard).join('')}${sharedSection('beleza')}</div>`};
+V.beauty={tab:'home',after:()=>loadShared('beleza'),html:()=>`<div class="page">${head('BEAUTY & STYLE','Cuida de ti. Expressa o teu estilo.')}${banner('beauty')}${beautyShared()}${menu('hanger','Style Finder','Ideias de outfits em todos os estilos','data-act="go" data-v="finder"',1)}${BEAUTY.map(s=>{const open=BO===s.k;return `<button class="acc" data-act="bo" data-k="${s.k}" aria-expanded="${open}">${s.t}${ic(P.next,20)}</button>${open?`<div class="accbody">${slotImg('bt-'+s.k,'cover',500)}${s.tips.map(t=>`<p class="tip">${t}</p>`).join('')}${beautyExtra(s.k)}</div>`:''}`}).join('')}<h2 class="sec s">PRODUTOS E COMO USAR</h2>${TOPICS.beleza.ideas.map(ideaCard).join('')}</div>`};
 function beautyExtra(k){
  if(k==='skincare'){const sk=skinToday();const grp=(w,t,items)=>`<div class="card" style="margin-top:8px"><span class="meta">${t}</span>${items.map((x,i)=>`<div class="item" style="margin:10px 0 0;padding:6px 0;background:none"><button class="chk ${sk[w].indexOf(i)>=0?'on':''}" data-act="skin" data-w="${w}" data-i="${i}" aria-pressed="${sk[w].indexOf(i)>=0}" aria-label="${x}">${ic(P.check,16)}</button><span class="tx">${x}</span></div>`).join('')}</div>`;return `<p class="meta" style="margin:10px 0 4px 2px">Rotina de hoje</p>`+grp('am','Manhã',['Limpar','Hidratar','Protetor solar'])+grp('pm','Noite',['Limpar','Sérum ou tratamento','Hidratar'])}
  if(k==='hair'){const n=S.hair?Math.round((new Date(today())-new Date(S.hair))/864e5):null;return `<div class="card" style="margin-top:8px"><span class="meta">Dia de lavagem</span><p style="margin:8px 0 12px;font-size:14px;color:var(--muted)">${S.hair?`Última lavagem: ${longDate(S.hair)} (${n===0?'hoje':'há '+n+(n===1?' dia':' dias')}).`:'Ainda sem registo.'}</p><button class="btn small" data-act="hairwash">Lavei hoje</button></div>`+noteBox(k)}

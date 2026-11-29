@@ -15,6 +15,7 @@ const ageOf=s=>{const b=new Date(s),n=new Date();let a=n.getFullYear()-b.getFull
 const ic=(p,s)=>`<svg width="${s||22}" height="${s||22}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const star=(s,c)=>`<svg width="${s}" height="${Math.round(s*1.5)}" viewBox="0 0 40 60" aria-hidden="true"><path fill="${c||'var(--sand)'}" d="M20 0C21.5 18 24 24 40 30C24 36 21.5 42 20 60C18.5 42 16 36 0 30C16 24 18.5 18 20 0Z"/></svg>`;
 const P={
+ bell:'<path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>',
  video:'<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
  gear:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -212,7 +213,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 function sheet(html){const r=$('#sheet');r.innerHTML=`<div class="sheet-bg" data-act="bg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;const f=r.querySelector('input:not([type=hidden]):not([type=file]):not([type=checkbox]):not([type=radio]),textarea');if(f&&window.matchMedia('(pointer:fine)').matches)f.focus()}
 function closeSheet(){$('#sheet').innerHTML=''}
 const ferr=(f,m)=>{const e=f.querySelector('.err');if(e)e.textContent=m};
-let bt=null,tmpImg=null,photoTmp=null;
+let bt=null,tmpImg=null,tmpVid=null,photoTmp=null;
 function breathStop(){clearTimeout(bt);bt=null}
 
 /* ---------- peças partilhadas ---------- */
@@ -225,7 +226,17 @@ const openBtn=(i,inner)=>DETAIL[i.id]?`<button class="open" data-act="go" data-v
 const ideaCard=i=>{const on=S.saved.includes(i.id),d=DETAIL[i.id];return `<article class="idea big">${openBtn(i,slotPic('i-'+i.id,'cover',500))}<div><h3>${i.t}</h3><p>${i.d}</p>${d?`<button class="link" data-act="go" data-v="idea" data-id="${i.id}">${i.id[0]==='r'?'Ver receita':'Ver ideia'}</button>`:''}</div><button class="heart ${on?'on':''}" data-act="saveidea" data-id="${i.id}" aria-pressed="${on}" aria-label="Guardar ideia">${ic(P.heart)}</button></article>`};
 const monthKey=()=>today().slice(0,7);
 function streak(h){let n=0;const d=new Date();if(h.days.indexOf(iso(d))<0)d.setDate(d.getDate()-1);while(h.days.indexOf(iso(d))>=0){n++;d.setDate(d.getDate()-1)}return n}
-function nextEvent(){const t=today();return S.events.filter(e=>e.date>=t).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')))[0]}
+/* um lembrete que se repete aparece em todos os dias seguintes que lhe correspondem */
+function occurs(e,k){
+ if(e.date===k)return true;const r=e.repeat;if(!r||r==='none'||k<e.date)return false;
+ if(r==='daily')return true;
+ if(r==='weekly')return Math.round((Date.parse(k)-Date.parse(e.date))/864e5)%7===0;
+ return k.slice(8)===e.date.slice(8);
+}
+/* a próxima data (hoje ou depois) de um evento; vazio se já passou */
+function nextDate(e){const t=today();if(e.date>=t)return e.date;if(!e.repeat||e.repeat==='none')return '';
+ const d=new Date();for(let i=0;i<63;i++){const k=iso(d);if(occurs(e,k))return k;d.setDate(d.getDate()+1)}return ''}
+function nextEvent(){return S.events.map(e=>Object.assign({},e,{date:nextDate(e)})).filter(e=>e.date).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')))[0]}
 function skinToday(){if(S.skin.d!==today())S.skin={d:today(),am:[],pm:[]};return S.skin}
 const webLink=(href,label)=>`<a class="btn ghost" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
 const contactHTML=c=>{if(!c)return '';const u=/^https?:\/\//i.test(c)?c:null;return u?`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Abrir contacto</a>`:`<div class="card cream" style="margin:0"><span class="meta">Contacto</span><p style="margin:6px 0 0;font-size:15px;overflow-wrap:anywhere" id="ctxt">${esc(c)}</p></div><button class="btn ghost" data-act="copyc">Copiar contacto</button>`};
