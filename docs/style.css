@@ -355,6 +355,8 @@ textarea.field#sh-i,textarea.field#sh-s{min-height:110px}
 /* entrada */
 .welcome{justify-content:flex-start;padding-top:max(26px,env(safe-area-inset-top))}
 .arch-hero{width:min(250px,72%);aspect-ratio:4/5;max-height:38vh;border-radius:999px 999px 24px 24px;padding:7px;border:1px solid var(--sand-deep);flex:none}
+/* as fotografias que ainda vêm do Wikimedia ganham o mesmo tom bege */
+img[src^="https://commons"]{filter:sepia(.2) saturate(.82) brightness(1.06)}
 .arch-hero img,.arch-top img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 18px 18px;display:block}
 .welcome .logo.big{margin-top:20px;letter-spacing:.2em;padding-left:.2em}
 .gold{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0;color:var(--sand-deep)}

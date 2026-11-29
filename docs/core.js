@@ -87,7 +87,7 @@ const SVC_ART={'Beleza':'beleza','Cabelo':'beleza','Maquilhagem':'beleza','Image
 const svcArt=c=>art(SVC_ART[c]||'criatividade');
 const picture=src=>`<img src="${src}" alt="" loading="lazy">`;
 const itemPic=x=>x.img?picture(x.img):PIMG[x.id]?photoImg(PIMG[x.id],'',500):photoImg(TOPICS[x.c]?x.c:SVC_ART[x.c]||'criatividade','',500)+'<i class="ilus">Imagem ilustrativa</i>';
-/* fotografias CC0 do Wikimedia Commons (lista também em creditos.html); se não carregarem, aparece a ilustração */
+/* fotografias da MAELLE (img/f/) e CC0 do Wikimedia Commons (ver creditos.html); se não carregarem, aparece a ilustração */
 const PHOTOS={
  hfato:"Blazer Jackets on Rack (Unsplash).jpg",
  hcafe:"Man working on laptop outside (Unsplash).jpg",
@@ -98,27 +98,27 @@ const PHOTOS={
  hmochila:"Man looking out (Unsplash).jpg",
  hcores:"Men in colorful suits (Unsplash).jpg",
  bolo:"Blueberry Dessert (Unsplash).jpg",
- macacao:"Turquoise Jumpsuit (Unsplash).jpg",
- mala:"Checking Her Purse (Unsplash).jpg",
- compras:"Shopping freak (Unsplash).jpg",
+ macacao:'img/f/vintage.jpg',
+ mala:'img/f/sacola.jpg',
+ compras:'img/f/basicos.jpg',
  inverno:"Woman in winter (Unsplash).jpg",
- rua:"Young woman standing at San Francisco crossroads (Unsplash).jpg",
+ rua:'img/f/casual.jpg',
  gorro:"Hooded woman in snow (Unsplash).jpg",
- urbano:"Swag girl (Unsplash).jpg",
- cabelo:"Ombre Hair (Unsplash).jpg",
- cafe:"Red shirt woman in a cafe (Unsplash).jpg",
- olhar:"Woman looking into distance (Unsplash).jpg",
- quarto:"NY loft bedroom (Unsplash).jpg",
- canto:"Getting cozy with a book (Unsplash).jpg",
+ urbano:'img/f/moderno.jpg',
+ cabelo:'img/f/cabelo.jpg',
+ cafe:'img/f/classico.jpg',
+ olhar:'img/f/boho.jpg',
+ quarto:'img/f/candeeiro.jpg',
+ canto:'img/f/candeeiro.jpg',
  plantas:"Cozy greenhouse (Unsplash).jpg",
- vela:"Candle in candle holder (Unsplash).jpg",
- luz:"My little Candlelight (Unsplash).jpg",
- casa:"Cozy white house (Unsplash).jpg",
+ vela:'img/f/velas.jpg',
+ luz:'img/f/rosas.jpg',
+ casa:'img/f/sala.jpg',
  malas:"Pack A Bag (Unsplash).jpg",
  roteiro:"Plan a lifetime adventure (Unsplash).jpg",
  caminhada:"Hiker with a large backpack (Unsplash).jpg",
  saco:"Leather duffel bag on the ground (Unsplash).jpg",
- mochila:"Fjallraven Kanken backpack (Unsplash).jpg",
+ mochila:'img/f/street.jpg',
  cereais:"Bowl of Cereal (Unsplash).jpg",
  massa:"Pasta in Bed (Unsplash).jpg",
  salada:"Healthy Lentil Salad (Unsplash).jpg",
@@ -136,23 +136,25 @@ const PHOTOS={
  leitora:"Woman reading a book (Unsplash).jpg",
  colo:"Woman reading a book on lap (Unsplash).jpg",
  estante:"Bookshelf (Unsplash).jpg",
- moda:"Women's_clothes_store_(Unsplash).jpg",
- beleza:'Makeup-beauty-lipstick-make-up_(24030573540).jpg',
- decoracao:'Living_room_(Unsplash).jpg',
+ moda:'img/f/moda.jpg',
+ beleza:'img/f/perfume.jpg',
+ decoracao:'img/f/casa.jpg',
  viagens:'Woman_on_sandy_beach_(Unsplash).jpg',
  receitas:'Healthy_Trendy_Brunch_(Unsplash).jpg',
- criatividade:'Watercolor_Flowers_(Unsplash).jpg',
+ criatividade:'img/f/vela.jpg',
  organizacao:'Coffee,_notebooks_and_pen_(Unsplash).jpg',
- livros:'Open_book_(Unsplash).jpg',
- vestido:'Woman_in_a_dress_(Unsplash).jpg',
- loja:'Little_Black_Dress_(Unsplash).jpg',
- convivio:'Coffee,_flowers_and_books_(Unsplash).jpg'
+ livros:'img/f/leitura.jpg',
+ vestido:'img/f/romantico.jpg',
+ loja:'img/f/alternativo.jpg',
+ convivio:'img/f/taca.jpg',
+ /* fotografias escolhidas pela MAELLE (recortes em img/f/) */
+ f_alternativo:'img/f/alternativo.jpg',f_basicos:'img/f/basicos.jpg',f_boho:'img/f/boho.jpg',f_cabelo:'img/f/cabelo.jpg',f_candeeiro:'img/f/candeeiro.jpg',f_casa:'img/f/casa.jpg',f_casual:'img/f/casual.jpg',f_classico:'img/f/classico.jpg',f_desporto:'img/f/desporto.jpg',f_elegante:'img/f/elegante.jpg',f_h_basicos:'img/f/h_basicos.jpg',f_h_casual:'img/f/h_casual.jpg',f_h_street:'img/f/h_street.jpg',f_joias:'img/f/joias.jpg',f_leitura:'img/f/leitura.jpg',f_minimal:'img/f/minimal.jpg',f_moda:'img/f/moda.jpg',f_moderno:'img/f/moderno.jpg',f_perfume:'img/f/perfume.jpg',f_romantico:'img/f/romantico.jpg',f_rosas:'img/f/rosas.jpg',f_sacola:'img/f/sacola.jpg',f_sala:'img/f/sala.jpg',f_street:'img/f/street.jpg',f_taca:'img/f/taca.jpg',f_vela:'img/f/vela.jpg',f_velas:'img/f/velas.jpg',f_vintage:'img/f/vintage.jpg'
 };
-const PHOTO_ART={hfato:'moda',hcafe:'moda',hganga:'moda',hcasaco:'moda',hcapuz:'moda',hbone:'moda',hmochila:'moda',hcores:'moda',bolo:'receitas',vestido:'moda',loja:'moda',convivio:'livros',macacao:'moda',mala:'moda',compras:'moda',inverno:'moda',rua:'moda',gorro:'moda',urbano:'moda',cabelo:'beleza',cafe:'beleza',olhar:'beleza',quarto:'decoracao',canto:'decoracao',plantas:'decoracao',vela:'decoracao',luz:'decoracao',casa:'decoracao',malas:'viagens',roteiro:'viagens',caminhada:'viagens',saco:'viagens',mochila:'viagens',cereais:'receitas',massa:'receitas',salada:'receitas',panquecas:'receitas',legumes:'receitas',brunch:'receitas',lapis:'criatividade',camara:'criatividade',aparas:'criatividade',caneta:'organizacao',mesa:'organizacao',secretaria:'organizacao',arquivo:'organizacao',caderno:'organizacao',leitora:'livros',colo:'livros',estante:'livros'};
+const PHOTO_ART={f_alternativo:'moda',f_basicos:'moda',f_boho:'moda',f_cabelo:'moda',f_candeeiro:'decoracao',f_casa:'decoracao',f_casual:'moda',f_classico:'moda',f_desporto:'moda',f_elegante:'moda',f_h_basicos:'moda',f_h_casual:'moda',f_h_street:'moda',f_joias:'decoracao',f_leitura:'moda',f_minimal:'moda',f_moda:'moda',f_moderno:'moda',f_perfume:'decoracao',f_romantico:'moda',f_rosas:'decoracao',f_sacola:'moda',f_sala:'decoracao',f_street:'moda',f_taca:'decoracao',f_vela:'decoracao',f_velas:'decoracao',f_vintage:'moda',hfato:'moda',hcafe:'moda',hganga:'moda',hcasaco:'moda',hcapuz:'moda',hbone:'moda',hmochila:'moda',hcores:'moda',bolo:'receitas',vestido:'moda',loja:'moda',convivio:'livros',macacao:'moda',mala:'moda',compras:'moda',inverno:'moda',rua:'moda',gorro:'moda',urbano:'moda',cabelo:'beleza',cafe:'beleza',olhar:'beleza',quarto:'decoracao',canto:'decoracao',plantas:'decoracao',vela:'decoracao',luz:'decoracao',casa:'decoracao',malas:'viagens',roteiro:'viagens',caminhada:'viagens',saco:'viagens',mochila:'viagens',cereais:'receitas',massa:'receitas',salada:'receitas',panquecas:'receitas',legumes:'receitas',brunch:'receitas',lapis:'criatividade',camara:'criatividade',aparas:'criatividade',caneta:'organizacao',mesa:'organizacao',secretaria:'organizacao',arquivo:'organizacao',caderno:'organizacao',leitora:'livros',colo:'livros',estante:'livros'};
 /* larguras que o Wikimedia aceita; pedir outra dá erro */
 const THUMBS=[120,250,330,500,960];
 const thumbW=w=>THUMBS.find(t=>t>=w)||960;
-const photo=(k,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(PHOTOS[k]).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29')+'?width='+thumbW(w||960);
+const photo=(k,w)=>PHOTOS[k].startsWith('img/')?PHOTOS[k]:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(PHOTOS[k]).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29')+'?width='+thumbW(w||960);
 const photoImg=(k,cls,w)=>`<img ${cls?`class="${cls}"`:''} src="${photo(k,w)}" data-fb="${art(PHOTO_ART[k]||k)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
 const RETRY=[700,2200];
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG'||!t.dataset.fb)return;
@@ -167,15 +169,15 @@ const IMG={
  o1:'caneta',o2:'mesa',o3:'secretaria',o4:'arquivo',l1:'leitora',l2:'livros',l3:'colo',l4:'estante'};
 const PIMG={p1:'compras',p2:'rua',p3:'beleza',p4:'cabelo',p5:'vela',p6:'quarto',p7:'malas',p8:'saco',p9:'caderno',p10:'caneta',p11:'criatividade',p12:'legumes',
  s1:'beleza',s2:'camara',s3:'macacao',s4:'criatividade',s5:'secretaria',s6:'moda'};
-const OIMG={h1:'hfato',h2:'hcafe',h3:'hganga',h4:'hcasaco',h5:'hcapuz',h6:'hbone',h7:'hmochila',h8:'hcores',o1:'rua',o2:'vestido',o3:'urbano',o4:'olhar',o5:'macacao',o6:'inverno',o7:'mochila',o8:'cafe',o9:'loja',o10:'compras',o11:'gorro',o12:'viagens',o13:'mala'};
+const OIMG={h1:'hfato',h2:'f_h_casual',h3:'hganga',h4:'hcasaco',h5:'f_h_basicos',h6:'hbone',h7:'hmochila',h8:'hcores',o1:'rua',o2:'vestido',o3:'f_basicos',o4:'f_minimal',o5:'f_elegante',o6:'f_alternativo',o7:'mochila',o8:'cafe',o9:'loja',o10:'compras',o11:'gorro',o12:'viagens',o13:'f_classico'};
 const BRIMG={lumi:'moda',nua:'beleza',aurea:'vela',mare:'saco',folha:'caderno',olivia:'legumes'};
-const CHIMG={agua:'brunch',ler:'colo',grat:'lapis',andar:'caminhada'};
+const CHIMG={agua:'brunch',ler:'colo',grat:'lapis',andar:'f_desporto'};
 const EVIMG={e1:'cabelo',e2:'criatividade',e3:'caneta'};
 const BTIMG={skincare:'beleza',hair:'cabelo',makeup:'cafe',outfits:'moda',trends:'macacao'};
-const MENUIMG={homem:'hfato',hanger:'vestido',book:'livros',spark:'beleza',plan:'caneta',list:'mesa',target:'roteiro',repeat:'brunch',gift:'compras',flower:'criatividade',
- cal:'panquecas',pen:'lapis',chat:'cafe',user:'olhar',send:'caderno',users:'convivio',help:'leitora',heart:'luz',bag:'loja',tag:'mala',store:'moda'};
+const MENUIMG={homem:'hfato',hanger:'vestido',book:'livros',spark:'beleza',plan:'caneta',list:'mesa',target:'f_desporto',repeat:'brunch',gift:'compras',flower:'criatividade',
+ cal:'f_taca',pen:'f_casa',chat:'cafe',user:'olhar',send:'caderno',users:'convivio',help:'leitora',heart:'luz',bag:'loja',tag:'mala',store:'moda'};
 const BANNERS={interests:'convivio',saved:'luz',boards:'criatividade',board:'aparas',agenda:'caneta',tasks:'mesa',goals:'roteiro',habits:'brunch',wishes:'compras',
- recs:'mala',shop:'loja',brands:'moda',sell:'secretaria',favs:'luz',challenges:'caminhada',creative:'lapis',digital:'plantas',cevents:'panquecas',
+ recs:'mala',shop:'loja',brands:'moda',sell:'secretaria',favs:'luz',challenges:'f_desporto',creative:'f_casa',digital:'plantas',cevents:'f_taca',
  posts:'convivio',people:'olhar',follows:'olhar',inbox:'caderno',groups:'brunch',qa:'leitora',room:'estante'};
 const photoOf=(k,cls,w)=>PHOTOS[k]?photoImg(k,cls,w):'';
 /* fotografia por trás da inicial de quem ainda não tem foto */
