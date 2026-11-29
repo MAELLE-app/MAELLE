@@ -107,7 +107,7 @@ with sync_playwright() as pw:
     tab();pg.click('text=Encontrar pessoas');pg.fill('#pq','Bi');row=pg.locator('.prsn',has_text='Bia');row.locator('[data-act=follow]:has-text("Seguir")').click();pg.wait_for_selector('.prsn [data-act=follow]:has-text("A seguir")')
     assert {'follower_id':ME,'followed_id':OTHER}.items()<=db['follows'][-1].items()
     pg.click('.person >> text=Bia');pg.wait_for_selector('.stats >> text=Seguidores');W();assert pg.locator('.stats b').nth(1).inner_text()=='1';pg.screenshot(path='/tmp/t/user.png')
-    tab();pg.click('text=Publicações');pg.click('.seg >> text=Seguindo');pg.wait_for_selector('article >> text=olá');assert pg.locator('form[data-form=post]').count()==0
+    tab();pg.click('text=O teu feed');pg.wait_for_selector('article >> text=olá');pg.screenshot(path='/tmp/t/feed.png');n=len(db['posts']);pg.fill('#fd-t','No meu feed');pg.click('form[data-form=post] button[type=submit]');pg.wait_for_selector('article >> text=No meu feed');assert len(db['posts'])==n+1 and db['posts'][-1]['group_id'] is None and db['posts'][-1]['author_id']==ME
     me();pg.wait_for_selector('.stats');W();pg.click('.stats >> text=Seguidores');pg.wait_for_selector('.prsn >> text=Bia');pg.click('[data-act=unfollower]');W();assert len(db['follows'])==1
     # vídeo: formato, tamanho, publicação e apagamento
     me();pg.click('[data-act=newpost]');pg.wait_for_selector('#me-t-vid',state='attached')
