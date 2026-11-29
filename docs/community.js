@@ -3,7 +3,7 @@
    Sem sessão, a app continua a mostrar os exemplos locais.
    Quem pode ver ou fazer o quê é decidido na base de dados (RLS). */
 const isStaff=()=>online()&&(S.role==='admin'||S.role==='moderator');
-const emptyC=owner=>({owner:owner,posts:{},msgs:{},member:{},social:{},people:{},inbox:null,chat:{},unread:0,dmpref:null,shop:null,rooms:null,groups:null,qa:null,blocks:[],admin:null,at:{},seq:{},err:{}});
+const emptyC=owner=>({owner:owner,posts:{},msgs:{},member:{},social:{},people:{},inbox:null,chat:{},unread:0,dmpref:null,shop:null,rooms:null,groups:null,qa:null,blocks:[],admin:null,seller:null,orders:null,at:{},seq:{},err:{}});
 let C=emptyC(null);
 const SAMPLES=[BOOKS,PRODUCTS,SERVICES,BRANDS].map(a=>[a,a.slice()]);
 const fill=(a,l)=>a.splice(0,a.length,...l);
@@ -21,7 +21,7 @@ const byDate=(a,b)=>String(a.created_at).localeCompare(String(b.created_at));
 function ago(s){const m=Math.floor((Date.now()-new Date(s))/60000);if(m<1)return 'agora';if(m<60)return m+' min';if(m<1440)return Math.floor(m/60)+' h';const d=Math.floor(m/1440);return d===1?'ontem':'há '+d+' dias'}
 
 /* ---------- carregar ---------- */
-const POSTCOLS=()=>'id,anonymous,kind,title,items,details,body,image_url,video_url,status,created_at,author_id,group_id,'+AUTHOR('posts')+',comments(id,body,created_at,author_id,'+AUTHOR('comments')+'),post_likes(user_id)';
+const POSTCOLS=()=>'id,anonymous,topic,kind,title,items,details,body,image_url,video_url,status,created_at,author_id,group_id,'+AUTHOR('posts')+',comments(id,body,created_at,author_id,'+AUTHOR('comments')+'),post_likes(user_id)';
 /* as partilhas sem nome não trazem autora: cada pessoa só recebe a ligação às suas */
 async function ownAnon(l){
  const ids=l.filter(p=>p.anonymous).map(p=>p.id);if(!ids.length)return l;
@@ -47,8 +47,8 @@ const LOAD={
  blocks:()=>rest('blocks?select=blocked_id,who:profiles!blocks_blocked_id_fkey(username)&blocker_id=eq.'+S.auth.uid),
  async books(){const [books,shelves]=await Promise.all([rest('books?select=id,title,author,tag,blurb,approved,suggested_by&order=created_at.asc&limit=300'),rest('shelves?select=book_id,status&user_id=eq.'+S.auth.uid)]);return {books:books,shelves:shelves}},
  async shop(){const me=S.auth.uid;const [listings,brands,favs,follows]=await Promise.all([
-   rest('listings?select=id,seller_id,brand_id,kind,title,description,price_cents,category,mode,city,author,condition,contact,link,image_url,status,'+SELLER+'&order=created_at.desc&limit=300'),
-   rest('brands?select=id,name,description&or=(verified.is.true,owner_id.is.null)&order=name.asc'),
+   rest('listings?select=id,seller_id,brand_id,kind,title,description,price_cents,category,mode,city,author,condition,image_url,status,'+SELLER+'&order=created_at.desc&limit=300'),
+   rest('brands?select=id,owner_id,name,description&or=(verified.is.true,owner_id.is.null)&order=name.asc'),
    rest('favorites?select=listing_id&user_id=eq.'+me),rest('brand_follows?select=brand_id&user_id=eq.'+me)]);
   return {listings:listings,brands:brands,favs:favs,follows:follows}},
  async rooms(){const [rooms,last]=await Promise.all([rest('book_rooms?select=id,title,book_id&order=created_at.asc&limit=200'),rest('room_messages?select=room_id,body,'+AUTHOR('room_messages')+'&status=eq.visible&order=created_at.desc&limit=200')]);return {rooms:rooms,last:last}},
@@ -73,13 +73,13 @@ const LOAD={
 };
 function applyShop(d){
  const me=S.auth.uid,live=d.listings.filter(x=>x.status!=='hidden'),seller=x=>(x.seller&&x.seller.username)||'Utilizadora';
- const base=x=>({id:x.id,sid:x.seller_id,mine:x.seller_id===me,seller:seller(x),p:x.price_cents/100,d:x.description||'',contact:x.contact||'',img:safeImg(x.image_url)});
- const prod=live.filter(x=>x.kind==='product').map(x=>Object.assign(base(x),{n:x.title,b:x.brand_id,bn:x.author||seller(x),c:x.category,link:safeLink(x.link)}));
+ const base=x=>({id:x.id,sid:x.seller_id,mine:x.seller_id===me,seller:seller(x),p:x.price_cents/100,d:x.description||'',img:safeImg(x.image_url)});
+ const prod=live.filter(x=>x.kind==='product').map(x=>Object.assign(base(x),{n:x.title,b:x.brand_id,bn:x.author||seller(x),c:x.category}));
  const svc=live.filter(x=>x.kind==='service').map(x=>Object.assign(base(x),{n:x.title,by:seller(x),c:x.category||'Outros',mode:x.mode||'Online',city:x.city||''}));
  S.myprods=prod.filter(x=>x.mine);fill(PRODUCTS,prod.filter(x=>!x.mine));
  S.mysvc=svc.filter(x=>x.mine);fill(SERVICES,svc.filter(x=>!x.mine));
  S.sales=live.filter(x=>x.kind==='book').map(x=>Object.assign(base(x),{t:x.title,a:x.author||'',cond:x.condition||'',city:x.city||'',by:seller(x)}));
- fill(BRANDS,d.brands.map(x=>({id:x.id,n:x.name,d:x.description||''})));
+ fill(BRANDS,d.brands.map(x=>({id:x.id,owner:x.owner_id||'',n:x.name,d:x.description||''})));
  S.favs=d.favs.map(x=>x.listing_id);S.brands=d.follows.map(x=>x.brand_id);store();
 }
 function applyData(key,data){
@@ -278,7 +278,7 @@ ACT.admunban=d=>act(()=>setBan(d.id,false),'Conta reativada',['admin']);
 
 /* ---------- loja ---------- */
 const loadShop=()=>load('shop');
-const noSamples=h=>h.replace('Produtos, serviços e marcas de exemplo. A compra online liga-se numa próxima fase.','Para comprar ou reservar, contacta quem vende. O pagamento na app chega numa próxima fase.').replace('Os anúncios de exemplo são fictícios. A venda com pagamento liga-se numa próxima fase.','Para comprar, contacta quem vende.');
+const noSamples=h=>h.replace('Produtos, serviços e marcas de exemplo. A compra online liga-se numa próxima fase.','Encomenda na app ou envia mensagem a quem vende.').replace('Os anúncios de exemplo são fictícios. A venda com pagamento liga-se numa próxima fase.','Encomenda na app ou envia mensagem a quem vende.');
 const shopStatus=()=>C.shop?'':waiting('shop');
 ['edit','shop','brands','sell','favs','recs'].forEach(n=>shared(n,(p,o)=>noSamples(o.html(p)).replace(/<\/div>$/,()=>shopStatus()+'</div>'),loadShop));
 const listing=body=>add('listings',Object.assign({seller_id:S.auth.uid},body));
@@ -286,23 +286,21 @@ const cents=v=>{const n=num(v);return isNaN(n)||n<0||n>1000000?null:Math.round(n
 /* envia a foto (se houver) e cria o anúncio */
 async function publish(body){const img=tmpImg;if(img)body.image_url=await uploadImage(img,'anuncio');await listing(body)}
 function posted(f,body,msg,then){act(()=>publish(body),msg,['shop']).then(ok=>{if(ok){tmpImg=null;if(then)then()}})}
-both(FORM,'addprod',(fd,f)=>{const n=fd.get('n').trim(),c=cents(fd.get('price')),ct=(fd.get('contact')||'').trim();let link=fd.get('link').trim();if(link&&!/^https?:\/\//i.test(link))link='https://'+link;
- if(!n)return ferr(f,'Dá um nome ao produto.');if(c===null)return ferr(f,'Indica o preço em euros.');if(!ct&&!link)return ferr(f,'Indica um contacto ou o link da loja.');
- posted(f,{kind:'product',title:n,author:fd.get('bn').trim()||null,price_cents:c,category:fd.get('c'),description:fd.get('d').trim()||null,link:link||null,contact:ct||null},'Produto publicado',()=>{SF={t:'prod',c:'all',b:null,sc:'all'};render(true)})});
-both(FORM,'addsvc',(fd,f)=>{const n=fd.get('n').trim(),c=cents(fd.get('price')),d=fd.get('d').trim(),ct=fd.get('contact').trim();
- if(!n)return ferr(f,'Dá um nome ao serviço.');if(c===null)return ferr(f,'Indica o preço desde, em euros.');if(!d)return ferr(f,'Explica o que inclui o serviço.');if(!ct)return ferr(f,'Indica um contacto para quem quiser falar contigo.');
- posted(f,{kind:'service',title:n,price_cents:c,category:fd.get('c'),mode:fd.get('mode'),city:fd.get('city').trim()||null,description:d,contact:ct},'Serviço publicado',()=>{SF={t:'svc',c:'all',b:null,sc:'all'};if(cur().v!=='shop'&&cur().v!=='sell')go('shop');else render(true)})});
-both(FORM,'addsale',(fd,f)=>{const t=fd.get('t').trim(),c=cents(fd.get('price')),ct=fd.get('contact').trim();
- if(!t)return ferr(f,'Indica o título do livro.');if(c===null)return ferr(f,'Indica o preço em euros.');if(!ct)return ferr(f,'Indica um contacto para quem quiser comprar.');
- tmpImg=null;posted(f,{kind:'book',title:t,author:fd.get('a').trim()||null,price_cents:c,condition:fd.get('cond'),city:fd.get('city').trim()||null,contact:ct},'Livro anunciado',()=>{BK='sale';if(['sell','bookclub'].indexOf(cur().v)<0)go('bookclub');else render(true)})});
-const localAddprod=SHEETS.addprod;
-SHEETS.addprod=function(){localAddprod();if(online()){const l=$('#ap-l');if(l)l.insertAdjacentHTML('afterend','<input class="field" id="ap-ct" name="contact" placeholder="Contacto: e-mail, telefone ou link" maxlength="120" aria-label="Contacto">')}};
-/* janela de um anúncio: contacto, denúncia e bloqueio */
+both(FORM,'addprod',(fd,f)=>{const n=fd.get('n').trim(),c=cents(fd.get('price'));
+ if(!n)return ferr(f,'Dá um nome ao produto.');if(c===null)return ferr(f,'Indica o preço em euros.');
+ posted(f,{kind:'product',title:n,author:fd.get('bn').trim()||null,price_cents:c,category:fd.get('c'),description:fd.get('d').trim()||null},'Produto publicado',()=>{SF={t:'prod',c:'all',b:null,sc:'all'};render(true)})});
+both(FORM,'addsvc',(fd,f)=>{const n=fd.get('n').trim(),c=cents(fd.get('price')),d=fd.get('d').trim();
+ if(!n)return ferr(f,'Dá um nome ao serviço.');if(c===null)return ferr(f,'Indica o preço desde, em euros.');if(!d)return ferr(f,'Explica o que inclui o serviço.');
+ posted(f,{kind:'service',title:n,price_cents:c,category:fd.get('c'),mode:fd.get('mode'),city:fd.get('city').trim()||null,description:d},'Serviço publicado',()=>{SF={t:'svc',c:'all',b:null,sc:'all'};if(cur().v!=='shop'&&cur().v!=='sell')go('shop');else render(true)})});
+both(FORM,'addsale',(fd,f)=>{const t=fd.get('t').trim(),c=cents(fd.get('price'));
+ if(!t)return ferr(f,'Indica o título do livro.');if(c===null)return ferr(f,'Indica o preço em euros.');
+ tmpImg=null;posted(f,{kind:'book',title:t,author:fd.get('a').trim()||null,price_cents:c,condition:fd.get('cond'),city:fd.get('city').trim()||null},'Livro anunciado',()=>{BK='sale';if(['sell','bookclub'].indexOf(cur().v)<0)go('bookclub');else render(true)})});
+/* janela de um anúncio: encomendar, enviar mensagem, denunciar e bloquear */
 ['product','service','sale'].forEach(kind=>{const o=SHEETS[kind];SHEETS[kind]=d=>{o(d);if(!online())return;
  const x=kind==='sale'?S.sales.find(y=>y.id===d.id):findItem(d.id),box=$('#sheet .sheet');if(!x||!box)return;
  box.querySelectorAll('[data-s="report"]').forEach(e=>e.parentElement.remove());
- const note=box.querySelector('.note');if(note)note.textContent=x.mine?'Anúncio teu.':'Para comprar ou reservar, contacta quem vende. Nunca pagues sem confirmares com quem falas.';
- if(kind==='product'&&x.contact){const s=box.querySelector('.stack');s.insertAdjacentHTML('afterbegin',contactHTML(x.contact))}
+ const note=box.querySelector('.note');if(note)note.textContent=x.mine?'Anúncio teu.':'Encomenda aqui ou envia mensagem a quem vende. Nunca pagues sem confirmares com quem falas.';
+ if(!x.mine)box.querySelector('.stack').insertAdjacentHTML('afterbegin',`<button class="btn" data-act="sheet" data-s="buy" data-id="${esc(x.id)}">${ic(P.bag,18)} ${kind==='service'?'Pedir reserva':'Comprar'}</button><button class="btn ghost" data-act="msgseller" data-id="${esc(x.sid)}">${ic(P.chat,18)} Enviar mensagem</button>`);
  if(!x.mine)box.insertAdjacentHTML('beforeend',`<p class="meta c" style="margin-top:12px">Vendido por ${esc(x.seller)}</p><div class="c">${mod('listing',x.id,x.sid,x.seller)}</div>`)}});
 both(ACT,'delmine',d=>act(()=>remove('listings?id=eq.'+d.id),'Anúncio apagado',['shop']));
 function toggleRow(on,table,filter,body,msg,d){return act(()=>on?remove(table+'?'+filter):add(table,body),msg,['shop']).then(async ok=>{if(ok){await load('shop',true);if(d&&d.sheet){const it=findItem(d.id);if(it)(it.by?SHEETS.service:SHEETS.product)({id:d.id})}}})}

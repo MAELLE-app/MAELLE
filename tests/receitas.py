@@ -6,7 +6,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8772),functools.partial(Q,directory=str(D)));threading.Thread(target=srv.serve_forever,daemon=True).start()
 ME=str(uuid.uuid4());OTHER=str(uuid.uuid4());NOW='2026-11-26T07:00:00+00:00'
-db={k:[] for k in 'app_images tasks events goals habits wishlist journal habit_logs posts comments post_likes groups group_members questions answers reports blocks books shelves listings favorites brands brand_follows book_rooms room_messages invites app_config follows messages message_settings post_owners'.split()}
+db={k:[] for k in 'orders seller_config seller_terms app_images tasks events goals habits wishlist journal habit_logs posts comments post_likes groups group_members questions answers reports blocks books shelves listings favorites brands brand_follows book_rooms room_messages invites app_config follows messages message_settings post_owners'.split()}
 db['posts'].append({'id':str(uuid.uuid4()),'author_id':OTHER,'group_id':None,'body':'<img src=x onerror=alert(1)> olá','status':'visible','created_at':NOW})
 names={ME:'Admin',OTHER:'Bia'};calls=[];uploads=[]
 def A(i):return {'username':names[i]}
@@ -107,10 +107,15 @@ with sync_playwright() as pw:
     ok(db['posts'][-1]['kind']=='travel');pg.click('.scard');pg.wait_for_selector('article .steps');ok(pg.locator('article .steps li').count()==2);noscroll()
     for i in ('v1','v2','v3','v4'):
         go('viagens');pg.click(f'article button.link[data-id="{i}"]');pg.wait_for_selector('.steps li');ok(pg.locator('.steps li').count()>=4 and pg.locator('.ings li').count()>=4,i);noscroll()
-    go('beleza');pg.wait_for_selector('text=Ainda não há rotinas partilhadas');pg.click('[data-s=share]')
+    go('beleza');pg.wait_for_selector('text=Ainda não há dicas partilhadas');pg.click('[data-s=share]')
     pg.set_input_files('#pimgin',files=[{'name':'a.png','mimeType':'image/png','buffer':jpg}]);pg.wait_for_selector('#pimgprev img')
     pg.fill('#sh-f','A minha frase');pg.fill('#sh-t','Rotina da Bia');pg.fill('#sh-s','Limpar\nHidratar');send();pg.wait_for_selector('.scard >> text=Rotina da Bia');ok(db['posts'][-1]['kind']=='beauty' and db['posts'][-1]['body']=='A minha frase')
     pg.evaluate("()=>{stack=[{v:'home',p:{}},{v:'beauty',p:{}}];render()}");pg.wait_for_selector('.scard >> text=Rotina da Bia');noscroll()
+    # tutorial de maquilhagem em vídeo, filtrado por tema
+    pg.click('[data-s=share]');pg.set_input_files('#sh-v',files=[{'name':'a.mp4','mimeType':'video/mp4','buffer':b'0'*100}]);pg.wait_for_selector('text=Vídeo escolhido');pg.select_option('#sheet [name=topic]','makeup')
+    pg.fill('#sh-t','Olhos em 5 minutos');pg.fill('#sh-s','Sombra clara\nRímel');pg.check('#sheet input[value=anon]');send();pg.wait_for_selector('text=Sem aparecer, só é possível partilhar com fotografia.');pg.check('#sheet input[name=v][value=""]');send();pg.wait_for_selector('.scard >> text=Olhos em 5 minutos')
+    ok(db['posts'][-1]['topic']=='makeup' and db['posts'][-1]['video_url'].endswith('.mp4') and not db['posts'][-1].get('image_url'));ok(pg.locator('.scard video').count()==1)
+    pg.click('[data-act=bf][data-t=hair]');ok(pg.locator('.scard').count()==0);pg.click('[data-act=bf][data-t=makeup]');ok(pg.locator('.scard').count()==1);noscroll();pg.screenshot(path='/tmp/t/beleza.png');pg.click('[data-act=bf][data-t=""]')
     pg.click('article button.link[data-id="b3"]');pg.wait_for_selector('.web a');ok(pg.locator('.steps li').count()==5 and pg.locator('.ings li').count()==4);noscroll();pg.screenshot(path='/tmp/t/pag-b3.png',full_page=True)
     for i in ('b1','b2','b4'):
         go('beleza');pg.click(f'article button.link[data-id="{i}"]');pg.wait_for_selector('.steps li');ok(pg.locator('.steps li').count()>=4 and pg.locator('.ings li').count()>=3,i);noscroll()

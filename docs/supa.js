@@ -49,7 +49,7 @@ const TABLES=[
  {k:'tasks',t:'tasks',order:'created_at.desc',
   to:x=>({id:x.id,title:x.t,done:!!x.done}),from:r=>({id:r.id,t:r.title,done:r.done})},
  {k:'events',t:'events',order:'day.asc',
-  to:x=>({id:x.id,title:x.t,day:x.date,at_time:x.time||null,note:x.note||null}),from:r=>({id:r.id,t:r.title,date:r.day,time:(r.at_time||'').slice(0,5),note:r.note||''})},
+  to:x=>({id:x.id,title:x.t,day:x.date,at_time:x.time||null,note:x.note||null,reminder:!!x.reminder,repeat:x.repeat||'none'}),from:r=>({id:r.id,t:r.title,date:r.day,time:(r.at_time||'').slice(0,5),note:r.note||'',reminder:!!r.reminder,repeat:r.repeat||'none'})},
  {k:'goals',t:'goals',order:'created_at.desc',
   to:x=>({id:x.id,title:x.t,due:x.date||null,progress:x.p||0}),from:r=>({id:r.id,t:r.title,date:r.due||'',p:r.progress})},
  {k:'habits',t:'habits',order:'created_at.asc',

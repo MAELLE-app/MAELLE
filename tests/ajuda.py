@@ -17,7 +17,7 @@ with sync_playwright() as pw:
         for t in l:
             r=pg.evaluate('t=>{const f=helpAnswer(t);return f?f.id:null}',t);assert r==k,(t,r,k)
     del net[:]
-    pg.fill('#hp-t','Onde está a minha encomenda?');pg.press('#hp-t','Enter');pg.wait_for_selector('text=ainda não faz envios')
+    pg.fill('#hp-t','Onde está a minha encomenda?');pg.press('#hp-t','Enter');pg.wait_for_selector('text=não faz envios')
     pg.click('.chip >> text=Posso devolver uma compra?');pg.wait_for_selector('text=14 dias')
     pg.fill('#hp-t','<img src=x onerror=alert(1)>');pg.press('#hp-t','Enter');pg.wait_for_selector('text=Ainda não sei responder');assert pg.locator('#hlist img').count()==0
     assert pg.locator('#hlist .me').count()==3 and not [u for u in net if 'supabase' in u],net
