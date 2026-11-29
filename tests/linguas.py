@@ -1,3 +1,4 @@
+import os
 """Testes das cinco línguas e das fotografias (sem rede: os pedidos externos são simulados)."""
 import re,base64,pathlib,threading,functools,http.server,urllib.parse as U
 from playwright.sync_api import sync_playwright
@@ -60,8 +61,9 @@ with sync_playwright() as pw:
                 assert 'MY PLACE' in got
                 pg.evaluate("()=>{stack=[{v:'home',p:{}}];render()}");pg.wait_for_timeout(200);pg.screenshot(path=f'/tmp/t/home-{l}.png')
                 pg.evaluate("()=>{stack=[{v:'welcome',p:{}}];render()}");pg.wait_for_selector('.langs');pg.screenshot(path=f'/tmp/t/welcome-{l}.png')
-            assert pg.evaluate('Object.keys(PHOTOS).every(k=>photo(k).startsWith("https://commons.wikimedia.org/wiki/Special:FilePath/")&&!/[\'()]/.test(photo(k)))')
-            pg_n=pg.evaluate('Object.keys(PHOTOS).length');r=pg.goto('http://127.0.0.1:8769/creditos.html');assert r.ok and pg.locator('main li a').count()==pg_n
+            assert pg.evaluate('Object.keys(PHOTOS).every(k=>PHOTOS[k].startsWith("img/")?photo(k)===PHOTOS[k]:photo(k).startsWith("https://commons.wikimedia.org/wiki/Special:FilePath/")&&!/[\'()]/.test(photo(k)))')
+            for p in pg.evaluate('Object.values(PHOTOS).filter(v=>v.startsWith("img/"))'):assert os.path.isfile(os.path.join('docs',p)),p
+            pg_n=pg.evaluate('Object.values(PHOTOS).filter(v=>!v.startsWith("img/")).length');r=pg.goto('http://127.0.0.1:8769/creditos.html');assert r.ok and pg.locator('main li a').count()==pg_n
         else:
             for v in ['beauty','finder','myplace','club','community','edit']:
                 pg.evaluate("v=>{stack=[{v:v,p:{}}];render()}",v);pg.wait_for_function('document.querySelector(".banner")&&document.querySelector(".banner").getAttribute("src").startsWith("img/")&&document.querySelector(".banner").naturalWidth>0')
