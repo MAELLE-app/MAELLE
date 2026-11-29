@@ -148,10 +148,10 @@ const OUTFITS=[
 ];
 /* ideias no Pinterest: [nome, pesquisa em inglês (dá mais resultados), foto para ela, foto para ele] */
 const PIN_STYLES=[
- ['Casual','casual outfit','f_casual','f_h_casual'],['Moderno','modern outfit','f_moderno','hcores'],['Elegante','elegant outfit','f_elegante','hfato'],['Minimalista','minimalist outfit','f_minimal','hcafe'],
- ['Streetwear','streetwear outfit','f_street','f_h_street'],['Clássico','classic old money outfit','f_classico','hfato'],['Desportivo','sporty athleisure outfit','f_desporto','hbone'],['Vintage','vintage outfit','f_vintage','hcasaco'],
- ['Boho','boho chic outfit','f_boho','',1],['Romântico','romantic feminine outfit','f_romantico','',1],['Básicos','capsule wardrobe basics','f_basicos','f_h_basicos'],['Alternativo','grunge alternative outfit','f_alternativo','hcapuz']
+ ['Casual','casual outfit'],['Moderno','modern outfit'],['Elegante','elegant outfit'],['Minimalista','minimalist outfit'],['Streetwear','streetwear outfit'],['Clássico','classic old money outfit'],['Desportivo','sporty athleisure outfit'],['Vintage','vintage outfit'],['Boho','boho chic outfit',1],['Romântico','romantic feminine outfit',1],['Básicos','capsule wardrobe basics'],['Alternativo','grunge alternative outfit']
 ];
+/* nome do estilo sem acentos, para o espaço da capa */
+const styleId=n=>n.normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();
 const PIN_OCCASIONS=[
  ['Trabalho','work office outfit'],['Faculdade','college outfit'],['Encontro','date night outfit'],['Festa','party night outfit'],['Casamento','wedding guest outfit'],['Praia','beach outfit'],
  ['Viagem','travel airport outfit'],['Ginásio','gym outfit'],['Primavera','spring outfit'],['Verão','summer outfit'],['Outono','autumn outfit'],['Inverno','winter outfit']
@@ -168,13 +168,13 @@ const DETAIL={
   steps:['Escorre e passa o grão por água.','Corta o pepino e o tomate em cubos.','Junta tudo numa taça, com as azeitonas.','Mistura o limão, o azeite, sal e pimenta e rega a taça.']},
  r4:{meta:'50 minutos · 8 fatias',items:['1 iogurte natural','2 medidas de açúcar (usa o copo do iogurte)','3 medidas de farinha','1 medida de óleo','3 ovos','1 saqueta de fermento'],
   steps:['Aquece o forno a 180 °C e unta uma forma.','Bate os ovos com o açúcar.','Junta o iogurte e o óleo.','Envolve a farinha com o fermento.','Leva ao forno cerca de 35 minutos. Está pronto quando um palito sair seco.']},
- d1:{meta:'Uma tarde',photos:['luz','estante','colo'],items:['Uma cadeira ou poltrona confortável','Um candeeiro de luz quente','Uma manta','Uma mesa pequena para a bebida e o livro'],
+ d1:{meta:'Uma tarde',items:['Uma cadeira ou poltrona confortável','Um candeeiro de luz quente','Uma manta','Uma mesa pequena para a bebida e o livro'],
   steps:['Escolhe um canto sossegado, de preferência perto de uma janela.','Coloca a cadeira com a luz por cima do ombro.','Junta a manta e a mesa.','Deixa por perto só os livros que estás a ler.']},
- d2:{meta:'Ao longo do ano',photos:['quarto','casa','vela'],items:['Duas cores base, por exemplo creme e areia','Capas de almofada','Quadros ou fotografias'],
+ d2:{meta:'Ao longo do ano',items:['Duas cores base, por exemplo creme e areia','Capas de almofada','Quadros ou fotografias'],
   steps:['Escolhe as duas cores que já tens mais em casa.','Usa-as nas peças grandes.','Em cada estação, muda só as capas e os quadros.']},
- d3:{meta:'10 minutos por semana',photos:['canto','casa','luz'],items:['Jiboia, zamioculca ou espada-de-são-jorge','Vasos com furo no fundo','Terra para plantas de interior'],
+ d3:{meta:'10 minutos por semana',items:['Jiboia, zamioculca ou espada-de-são-jorge','Vasos com furo no fundo','Terra para plantas de interior'],
   steps:['Escolhe um sítio com luz indireta.','Rega só quando a terra estiver seca.','Limpa o pó das folhas de vez em quando.','Se tens animais ou crianças, confirma antes se a planta é tóxica.']},
- d4:{meta:'Um fim de semana',photos:['quarto','luz','decoracao'],items:['Uma manta ou almofadas de linho','Uma peça de cerâmica','Um objeto de madeira clara','Uma vela'],
+ d4:{meta:'Um fim de semana',items:['Uma manta ou almofadas de linho','Uma peça de cerâmica','Um objeto de madeira clara','Uma vela'],
   steps:['Tira o que não usas das superfícies.','Junta três texturas diferentes em cada zona.','Deixa espaço livre entre as peças.','Nunca deixes velas acesas sem vigilância.']}
 };
 
