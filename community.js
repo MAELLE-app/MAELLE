@@ -35,7 +35,7 @@ const LOAD={
  async postRows(sc){
   let ids=null;
   if(sc.startsWith('kind-'))return rest('posts?select='+POSTCOLS()+'&kind=eq.'+encodeURIComponent(sc.slice(5))+'&order=created_at.desc&limit=60');
-  if(sc==='following'){ids=(await rest('follows?select=followed_id&follower_id=eq.'+S.auth.uid+'&limit=500')).map(x=>x.followed_id);if(!ids.length)return []}
+  if(sc==='following')ids=(await rest('follows?select=followed_id&follower_id=eq.'+S.auth.uid+'&limit=500')).map(x=>x.followed_id).concat(S.auth.uid);
   const f=ids?'group_id=is.null&author_id=in.('+ids.join(',')+')':sc==='main'?'group_id=is.null':sc.startsWith('u-')?'group_id=is.null&author_id=eq.'+encodeURIComponent(sc.slice(2)):'group_id=eq.'+encodeURIComponent(sc);
   return rest('posts?select='+POSTCOLS()+'&'+f+'&order=created_at.desc&limit=60');
  },
@@ -138,6 +138,7 @@ function shared(name,html,after){
  V[name]={tab:o.tab,html:p=>{checkOwner();return online()?html(p,o):o.html(p)},after:p=>{if(o.after)o.after(p);if(online()&&after)after(p)}};
 }
 shared('community',()=>`<div class="page">${head('COMMUNITY','Partilha, descobre e inspira-te.',{noBack:1})}${banner('community')}
+ ${menu('users','O teu feed','O que partilham as pessoas que segues','data-act="go" data-v="feed"',1)}
  ${menu('chat','Publicações','O que se está a partilhar','data-act="go" data-v="posts"')}
  ${menu('user','Encontrar pessoas','Descobre perfis e segue quem gostas.','data-act="go" data-v="people"')}
  ${menu('send','Mensagens','As tuas conversas privadas.','data-act="go" data-v="inbox"')}
@@ -146,9 +147,10 @@ shared('community',()=>`<div class="page">${head('COMMUNITY','Partilha, descobre
  ${menu('heart','Os meus interesses',S.interests.length?S.interests.map(k=>TOPICS[k]?TOPICS[k].label:k).join(', '):'Escolhe os teus temas','data-act="go" data-v="interests" data-edit="1"')}
  ${adminLink()}
  <div class="card cream" style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:var(--muted)">${ic(P.shield,24)}</span><p class="p14" style="margin:0">Espaço só para maiores de 18 anos. Podes denunciar ou bloquear qualquer utilizadora.</p></div></div>`);
-let FEED='main';
-const feedSeg=()=>`<div class="seg">${[['main','Todas'],['following','Seguindo']].map(x=>`<button class="${FEED===x[0]?'on':''}" data-act="feedtab" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>`;
-shared('posts',()=>`<div class="page">${head('Publicações','')}${feedSeg()}${FEED==='main'?composer('main','po-t','Partilha uma ideia, uma dica ou uma pergunta')+feed('main',false,'Ainda não há publicações. Escreve a primeira.'):feed('following',false,'Segue perfis para veres aqui as publicações.<br><button class="link" data-act="go" data-v="people">Encontrar pessoas</button>')}</div>`,()=>load('posts:'+FEED));
+shared('posts',()=>`<div class="page">${head('Publicações','')}${composer('main','po-t','Partilha uma ideia, uma dica ou uma pergunta')}${feed('main',false,'Ainda não há publicações. Escreve a primeira.')}</div>`,()=>load('posts:main'));
+/* o teu feed: o que partilham as pessoas que segues, e o que partilhas */
+V.feed={tab:'community',html:()=>{checkOwner();if(!online())return needsLogin('O teu feed');return `<div class="page">${head('O teu feed','O que partilham as pessoas que segues, e o que partilhas.')}<div class="prow"><button class="btn small ghost" data-act="go" data-v="people">Encontrar pessoas</button><button class="btn small ghost" data-act="retry" data-k="posts:following">Atualizar</button></div>${composer('following','fd-t','Partilha uma ideia, uma dica ou uma pergunta')}${feed('following',false,'Ainda não há nada aqui. Segue pessoas para veres o que partilham.')}</div>`},
+ after:()=>{if(online()){load('posts:following');load('blocks')}}};
 
 /* ---------- seguir e encontrar pessoas ---------- */
 const followers=id=>(C.social[id]||[]).filter(f=>f.followed_id===id);
@@ -234,7 +236,7 @@ const pkey=sc=>'posts:'+sc;
 const send=(f,fn,msg,keys)=>act(fn,msg,keys).then(ok=>{if(ok)f.reset()});
 both(FORM,'post',(fd,f)=>{const t=fd.get('t').trim(),sc=f.dataset.sc,mine=draft.sc===sc,img=mine?draft.img:'',vid=mine?draft.vid:null;if(!t&&!img&&!vid)return;
  if(vid&&!working)toast('A enviar o vídeo…');
- send(f,async()=>{const body={author_id:S.auth.uid,group_id:sc==='main'||sc.startsWith('u-')?null:sc,body:t};if(img)body.image_url=await uploadImage(img,'post');if(vid)body.video_url=await uploadVideo(vid);
+ send(f,async()=>{const body={author_id:S.auth.uid,group_id:sc==='main'||sc==='following'||sc.startsWith('u-')?null:sc,body:t};if(img)body.image_url=await uploadImage(img,'post');if(vid)body.video_url=await uploadVideo(vid);
   try{await add('posts',body)}catch(e){await dropMedia([body.image_url,body.video_url]);throw e}clearDraft();if(sc===myKey()){newPost=false;PTABS[sc]=img||vid?'grid':'text'}},'Publicado',[pkey(sc)])});
 both(FORM,'comment',(fd,f)=>{const t=fd.get('t').trim();if(t)send(f,()=>add('comments',{author_id:S.auth.uid,post_id:f.dataset.id,body:t}),'',[pkey(f.dataset.sc)])});
 both(FORM,'ask',(fd,f)=>{const t=fd.get('q').trim();if(t)send(f,()=>add('questions',{author_id:S.auth.uid,body:t}),'Pergunta publicada',['qa'])});
@@ -256,8 +258,7 @@ ACT.srvlike=d=>{const p=(C.posts[d.sc]||[]).find(x=>x.id===d.id);if(!p)return;co
 async function dropMedia(urls){const l=urls.map(safeImg).filter(Boolean).map(u=>u.split('/public/media/')[1]);if(l.length)await api('/storage/v1/object/media',{method:'DELETE',body:{prefixes:l}}).catch(e=>console.warn(e.message))}
 ACT.srvdel=d=>act(async()=>{const p=d.t==='posts'&&(C.posts[d.sc]||[]).find(x=>x.id===d.id);await remove(d.t+'?id=eq.'+d.id);
  if(p&&(p.author_id===S.auth.uid||p.mine))await dropMedia([p.image_url,p.video_url])},'Apagado',[d.sc?pkey(d.sc):'qa']).then(ok=>{if(ok!==false&&cur().v==='post')back()});
-ACT.feedtab=d=>{FEED=d.t;render();load('posts:'+FEED)};
-const socialKeys=id=>['social:'+S.auth.uid,'social:'+id].concat(cur().v==='posts'?['posts:following']:[]);
+const socialKeys=id=>['social:'+S.auth.uid,'social:'+id].concat(cur().v==='feed'?['posts:following']:[]);
 ACT.follow=d=>{const me=S.auth.uid,on=iFollow(d.id);act(()=>on?remove('follows?follower_id=eq.'+me+'&followed_id=eq.'+d.id):add('follows',{follower_id:me,followed_id:d.id}),on?'Deixaste de seguir':'Começaste a seguir',socialKeys(d.id)).then(paintPeople)};
 ACT.unfollower=d=>act(()=>remove('follows?follower_id=eq.'+d.id+'&followed_id=eq.'+S.auth.uid),'Seguidor removido',socialKeys(d.id));
 FORM.invite=(fd,f)=>{const l=fd.get('l').trim();if(!l)return toast('Escreve o nome da amiga.');send(f,()=>add('invites',{label:l}),'Convite criado',['admin'])};
