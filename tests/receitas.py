@@ -6,7 +6,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8772),functools.partial(Q,directory=str(D)));threading.Thread(target=srv.serve_forever,daemon=True).start()
 ME=str(uuid.uuid4());OTHER=str(uuid.uuid4());NOW='2026-11-26T07:00:00+00:00'
-db={k:[] for k in 'tasks events goals habits wishlist journal habit_logs posts comments post_likes groups group_members questions answers reports blocks books shelves listings favorites brands brand_follows book_rooms room_messages invites app_config follows messages message_settings post_owners'.split()}
+db={k:[] for k in 'app_images tasks events goals habits wishlist journal habit_logs posts comments post_likes groups group_members questions answers reports blocks books shelves listings favorites brands brand_follows book_rooms room_messages invites app_config follows messages message_settings post_owners'.split()}
 db['posts'].append({'id':str(uuid.uuid4()),'author_id':OTHER,'group_id':None,'body':'<img src=x onerror=alert(1)> olá','status':'visible','created_at':NOW})
 names={ME:'Admin',OTHER:'Bia'};calls=[];uploads=[]
 def A(i):return {'username':names[i]}
@@ -75,9 +75,8 @@ with sync_playwright() as pw:
     go('receitas');pg.wait_for_selector('text=Entra na tua conta para veres e partilhares');ok(pg.locator('[data-s=share]').count()==0)
     for i in ('r1','r2','r3','r4','d1','d2','d3','d4'):
         go('receitas' if i[0]=='r' else 'decoracao');pg.click(f'article button.link[data-id="{i}"]');pg.wait_for_selector('.hero img')
-        ok(pg.locator('.steps li').count()>=3 and pg.locator('.ings li').count()>=3,i);ok(pg.locator('.inspo button').count()==(3 if i[0]=='d' else 0),i);noscroll()
+        ok(pg.locator('.steps li').count()>=3 and pg.locator('.ings li').count()>=3,i);ok(pg.locator('.inspo button').count()==0 and pg.locator('.hero img').count()==1,i);noscroll()
         if i in('r2','d1'):pg.screenshot(path=f'/tmp/t/pag-{i}.png',full_page=True)
-    pg.click('.inspo button >> nth=0');pg.wait_for_selector('#sheet .hero img');pg.click('#sheet >> text=Fechar')
     pg.click('[aria-label="Guardar ideia"]');ok(pg.evaluate("S.saved.includes('d4')"))
     go('decoracao');pg.click('article .open >> nth=0');pg.wait_for_selector('.steps')
     pg.goto('http://127.0.0.1:8772/');pg.evaluate("()=>{localStorage.clear()}");pg.reload()
@@ -107,20 +106,20 @@ with sync_playwright() as pw:
     pg.fill('#sh-t','Fim de semana no Porto');pg.fill('#sh-s','Ribeira\nSerralves');send();pg.wait_for_selector('.scard >> text=Fim de semana no Porto')
     ok(db['posts'][-1]['kind']=='travel');pg.click('.scard');pg.wait_for_selector('article .steps');ok(pg.locator('article .steps li').count()==2);noscroll()
     for i in ('v1','v2','v3','v4'):
-        go('viagens');pg.click(f'article button.link[data-id="{i}"]');pg.wait_for_selector('.hero img');ok(pg.locator('.steps li').count()>=4 and pg.locator('.ings li').count()>=4,i);noscroll()
+        go('viagens');pg.click(f'article button.link[data-id="{i}"]');pg.wait_for_selector('.steps li');ok(pg.locator('.steps li').count()>=4 and pg.locator('.ings li').count()>=4,i);noscroll()
     go('beleza');pg.wait_for_selector('text=Ainda não há rotinas partilhadas');pg.click('[data-s=share]')
     pg.set_input_files('#pimgin',files=[{'name':'a.png','mimeType':'image/png','buffer':jpg}]);pg.wait_for_selector('#pimgprev img')
     pg.fill('#sh-f','A minha frase');pg.fill('#sh-t','Rotina da Bia');pg.fill('#sh-s','Limpar\nHidratar');send();pg.wait_for_selector('.scard >> text=Rotina da Bia');ok(db['posts'][-1]['kind']=='beauty' and db['posts'][-1]['body']=='A minha frase')
     pg.evaluate("()=>{stack=[{v:'home',p:{}},{v:'beauty',p:{}}];render()}");pg.wait_for_selector('.scard >> text=Rotina da Bia');noscroll()
     pg.click('article button.link[data-id="b3"]');pg.wait_for_selector('.web a');ok(pg.locator('.steps li').count()==5 and pg.locator('.ings li').count()==4);noscroll();pg.screenshot(path='/tmp/t/pag-b3.png',full_page=True)
     for i in ('b1','b2','b4'):
-        go('beleza');pg.click(f'article button.link[data-id="{i}"]');pg.wait_for_selector('.hero img');ok(pg.locator('.steps li').count()>=4 and pg.locator('.ings li').count()>=3,i);noscroll()
+        go('beleza');pg.click(f'article button.link[data-id="{i}"]');pg.wait_for_selector('.steps li');ok(pg.locator('.steps li').count()>=4 and pg.locator('.ings li').count()>=3,i);noscroll()
     for k,kind,prefix in (('moda','fashion','m'),('criatividade','creative','c'),('organizacao','organize','o'),('livros','reading','l')):
         go(k);pg.wait_for_selector('.sec >> text=COMUNIDADE');pg.click('[data-s=share]')
         pg.set_input_files('#pimgin',files=[{'name':'a.png','mimeType':'image/png','buffer':jpg}]);pg.wait_for_selector('#pimgprev img')
         pg.fill('#sh-t','Teste '+k);pg.fill('#sh-s','Um\nDois');send();pg.wait_for_selector(f'.scard >> text=Teste {k}');ok(db['posts'][-1]['kind']==kind,k);noscroll()
         for i in (prefix+n for n in '1234'):
-            go(k);pg.click(f'article button.link[data-id="{i}"]');pg.wait_for_selector('.hero img');ok(pg.locator('.steps li').count()>=3 and pg.locator('.ings li').count()>=1,i);noscroll()
+            go(k);pg.click(f'article button.link[data-id="{i}"]');pg.wait_for_selector('.steps li');ok(pg.locator('.steps li').count()>=3 and pg.locator('.ings li').count()>=1,i);noscroll()
     ok(pg.evaluate('Object.keys(IDEAS).every(i=>DETAIL[i])'))
     # looks no Style Finder e no separador Moda do perfil
     pg.evaluate("()=>{stack=[{v:'home',p:{}},{v:'finder',p:{}}];render()}");pg.wait_for_selector('.scard >> text=Teste moda');ok(pg.locator('#fq').count()==1);noscroll();pg.screenshot(path='/tmp/t/finder.png')

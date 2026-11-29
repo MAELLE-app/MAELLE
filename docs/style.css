@@ -297,14 +297,11 @@ a.menu{text-decoration:none;color:inherit}
 #tabs button{min-width:0;flex:1}#tabs span{font-size:9px;letter-spacing:0;white-space:nowrap}
 
 /* imagens em todos os ecrãs */
-.menu .ic.foto{width:58px;height:58px;border-radius:16px;overflow:hidden}
-.menu .ic.foto img{width:100%;height:100%;object-fit:cover}
 .cover{display:block;width:100%;height:150px;object-fit:cover;border-radius:16px;margin-bottom:12px;background:var(--cream)}
 .idea.big{flex-wrap:wrap}.idea.big .cover{margin:0}
 .av.ini{position:relative}
-.av.ini img{position:absolute;inset:0}
-.av.ini::after{content:'';position:absolute;inset:0;background:rgba(64,55,47,.38)}
-.av.ini b{position:relative;z-index:1;color:#fff;font-weight:600}
+.av.ini{background:linear-gradient(160deg,#B49C85,#7C6857)}
+.av.ini b{color:#fff;font-weight:600}
 .book .cv,.menu .cv{position:relative;width:64px;height:96px;padding:0;border-radius:6px 12px 12px 6px;overflow:hidden;flex:none;display:block;background:var(--cream)}
 .menu .ic.cvs{width:48px;height:72px;border-radius:8px;overflow:hidden}
 .menu .ic.cvs>img{width:100%;height:100%;object-fit:cover}
@@ -388,3 +385,20 @@ img[src^="https://commons"]{filter:sepia(.2) saturate(.82) brightness(1.06)}
 .pin span{position:absolute;left:0;right:0;bottom:0;padding:22px 4px 8px;text-align:center;background:linear-gradient(to top,rgba(64,55,47,.85),rgba(64,55,47,0));color:#fff;font:500 11px var(--sans);letter-spacing:.04em}
 a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .web.one{grid-template-columns:1fr;margin-top:12px}
+
+/* sítios ainda sem fotografia */
+.nopic{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(160deg,#EBE1D3,#D8C5AD);color:#8A7766}
+.pin .nopic{background:linear-gradient(160deg,#D8C5AD,#8A7766);color:#fff}
+.idea .nopic.thumb{width:58px;height:58px;flex:none;border-radius:14px}
+.idea.big .nopic.cover{height:84px;border-radius:16px;margin-bottom:12px}.idea.big .open .nopic.cover{margin:0}
+.pill .nopic.pillimg{width:36px;height:36px;border-radius:50%;flex:none}
+.menu>.nopic{width:48px;height:48px;border-radius:50%;flex:none}
+/* administração: mudar imagens */
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.editimg{position:relative;display:inline-flex;margin-bottom:16px;cursor:pointer}
+.imgrow{display:flex;gap:14px;align-items:center;background:var(--white);border-radius:18px;padding:10px;margin-bottom:8px}
+.imgrow>.thumbimg{width:72px;height:96px;object-fit:cover;border-radius:12px;flex:none}
+.imgrow .tx{flex:1;min-width:0}.imgrow b{display:block;font-weight:500;font-size:14px;overflow-wrap:anywhere}
+.imgrow small{display:block;color:var(--muted);margin:2px 0 8px}
+.imgrow .acts{display:flex;gap:8px;margin:0}
+.imgrow .btn{position:relative;cursor:pointer;width:auto;margin:0}

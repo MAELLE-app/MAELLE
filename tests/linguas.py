@@ -62,10 +62,15 @@ with sync_playwright() as pw:
                 pg.evaluate("()=>{stack=[{v:'home',p:{}}];render()}");pg.wait_for_timeout(200);pg.screenshot(path=f'/tmp/t/home-{l}.png')
                 pg.evaluate("()=>{stack=[{v:'welcome',p:{}}];render()}");pg.wait_for_selector('.langs');pg.screenshot(path=f'/tmp/t/welcome-{l}.png')
             assert pg.evaluate('Object.keys(PHOTOS).every(k=>PHOTOS[k].startsWith("img/")?photo(k)===PHOTOS[k]:photo(k).startsWith("https://commons.wikimedia.org/wiki/Special:FilePath/")&&!/[\'()]/.test(photo(k)))')
-            for p in pg.evaluate('Object.values(PHOTOS).filter(v=>v.startsWith("img/"))'):assert os.path.isfile(os.path.join('docs',p)),p
+            for p in pg.evaluate('Object.values(PHOTOS).concat(Object.values(SLOTS)).filter(v=>v.startsWith("img/"))'):assert os.path.isfile(os.path.join('docs',p)),p
+            # nenhuma fotografia repetida: cada uma está num só sítio
+            rep=pg.evaluate('()=>{const v=Object.keys(SLOTS).map(s=>slotSrc(s,500));return v.filter((x,i)=>v.indexOf(x)!==i)}');assert not rep,rep
+            assert pg.evaluate('Object.keys(PHOTOS).every(k=>Object.values(SLOTS).includes(k))&&Object.values(SLOTS).every(v=>v.startsWith("img/")||PHOTOS[v])')
+            known=pg.evaluate('()=>{const a=imgGroups().flatMap(g=>g[2].map(x=>x[0]));return {dup:a.filter((x,i)=>a.indexOf(x)!==i),miss:Object.keys(SLOTS).filter(s=>!a.includes(s)),bad:a.filter(s=>!/^[a-z0-9-]{1,40}$/.test(s))}}')
+            assert known=={'dup':[],'miss':[],'bad':[]},known
             pg_n=pg.evaluate('Object.values(PHOTOS).filter(v=>!v.startsWith("img/")).length');r=pg.goto('http://127.0.0.1:8769/creditos.html');assert r.ok and pg.locator('main li a').count()==pg_n
         else:
-            for v in ['beauty','finder','myplace','club','community','edit']:
+            for v in ['edit','saved','groups']:
                 pg.evaluate("v=>{stack=[{v:v,p:{}}];render()}",v);pg.wait_for_function('document.querySelector(".banner")&&document.querySelector(".banner").getAttribute("src").startsWith("img/")&&document.querySelector(".banner").naturalWidth>0')
         assert not errs,errs;pg.close()
     print('LÍNGUAS E FOTOGRAFIAS OK');b.close()
