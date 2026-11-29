@@ -84,7 +84,7 @@ with sync_playwright() as pw:
     art.locator('input').fill('Comentar aqui');art.locator('input').press('Enter');pg.wait_for_selector('.cm >> text=Comentar aqui');W()
     pg.screenshot(path='/tmp/t/me.png')
     art.locator('text=Apagar >> nth=0').click();W();assert len(db['posts'])==1 and ('DELETE','/storage/v1/object/media') in files
-    tab();pg.click('text=Publicações');pg.click('.person >> text=Bia');pg.wait_for_selector('text=Gosto de ler');pg.click('.ptabs [data-t=text]');pg.wait_for_selector('article >> text=olá')
+    tab();pg.click('text=O teu feed');pg.click('.person >> text=Bia');pg.wait_for_selector('text=Gosto de ler');pg.click('.ptabs [data-t=text]');pg.wait_for_selector('article >> text=olá')
     pg.locator('article input').fill('Olá Bia');pg.locator('article input').press('Enter');pg.wait_for_selector('.cm >> text=Olá Bia');W();pg.screenshot(path='/tmp/t/user.png')
     # o perfil de outra pessoa mostra a capa dela, nunca a cor dela
     assert pg.locator('.pcover img').get_attribute('src').endswith('/cover-1.jpg') and pg.locator('.themed,[style*="--sand"]').count()==0
@@ -103,11 +103,13 @@ with sync_playwright() as pw:
     me();assert pg.locator('.pcover.mine').count()==1;pg.screenshot(path='/tmp/t/cor-perfil.png')
     pg.click('[aria-label="Definições"]');pg.fill('#mycolor','#3366cc');W();assert pg.evaluate("S.color")=='#3366CC';pg.click('text=Voltar à cor original');pg.wait_for_timeout(900);assert var()=='' and pg.evaluate("S.snap.color")==''
     # seguir, listas, pesquisa e separador "Seguidos"
+    tab();pg.click('text=O teu feed');pg.wait_for_selector('article [data-act=follow]');pg.screenshot(path='/tmp/t/feed-todas.png');assert pg.evaluate('document.documentElement.scrollWidth<=390')
+    pg.locator('article [data-act=follow]').first.click();pg.wait_for_selector('article [data-act=follow]',state='detached');assert db['follows'][-1]['followed_id']==OTHER;db['follows'].pop();pg.evaluate("C.at={};C.social={}")
     db['follows'].append({'follower_id':OTHER,'followed_id':ME})
     tab();pg.click('text=Encontrar pessoas');pg.fill('#pq','Bi');row=pg.locator('.prsn',has_text='Bia');row.locator('[data-act=follow]:has-text("Seguir")').click();pg.wait_for_selector('.prsn [data-act=follow]:has-text("A seguir")')
     assert {'follower_id':ME,'followed_id':OTHER}.items()<=db['follows'][-1].items()
     pg.click('.person >> text=Bia');pg.wait_for_selector('.stats >> text=Seguidores');W();assert pg.locator('.stats b').nth(1).inner_text()=='1';pg.screenshot(path='/tmp/t/user.png')
-    tab();pg.click('text=O teu feed');pg.wait_for_selector('article >> text=olá');pg.screenshot(path='/tmp/t/feed.png');n=len(db['posts']);pg.fill('#fd-t','No meu feed');pg.click('form[data-form=post] button[type=submit]');pg.wait_for_selector('article >> text=No meu feed');assert len(db['posts'])==n+1 and db['posts'][-1]['group_id'] is None and db['posts'][-1]['author_id']==ME
+    tab();pg.click('text=O teu feed');pg.click('.seg >> text=A seguir');pg.wait_for_selector('article >> text=olá');pg.screenshot(path='/tmp/t/feed.png');assert pg.locator('article [data-act=follow]').count()==0;n=len(db['posts']);pg.fill('#po-t','No meu feed');pg.click('form[data-form=post] button[type=submit]');pg.wait_for_selector('article >> text=No meu feed');assert len(db['posts'])==n+1 and db['posts'][-1]['group_id'] is None and db['posts'][-1]['author_id']==ME
     me();pg.wait_for_selector('.stats');W();pg.click('.stats >> text=Seguidores');pg.wait_for_selector('.prsn >> text=Bia');pg.click('[data-act=unfollower]');W();assert len(db['follows'])==1
     # vídeo: formato, tamanho, publicação e apagamento
     me();pg.click('[data-act=newpost]');pg.wait_for_selector('#me-t-vid',state='attached')

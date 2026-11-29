@@ -66,7 +66,7 @@ with sync_playwright() as pw:
     W=lambda:pg.wait_for_timeout(700)
     tab=lambda:pg.click('#tabs >> text=Comunidade')
     pg.goto('http://127.0.0.1:8766/');pg.click('text=Já tenho conta');pg.fill('#li-email','a@b.pt');pg.fill('#li-pw','segredo123');pg.click('button:has-text("Entrar")');pg.wait_for_selector('text=Bem-vinda ao teu universo')
-    tab();pg.click('text=Publicações');pg.wait_for_selector('text=olá')
+    tab();pg.click('text=O teu feed');pg.wait_for_selector('text=olá')
     pg.fill('#po-t','Primeira publicação');pg.click('button:has-text("Publicar")');pg.wait_for_selector('article >> text=Primeira publicação')
     mine=pg.locator('article',has_text='Primeira publicação')
     mine.locator('.like').click();W();assert len(db['post_likes'])==1
@@ -92,7 +92,7 @@ with sync_playwright() as pw:
     pg.click('[data-act=imgg][data-k=temas]');pg.wait_for_selector('input[data-slot="t-moda"]',state='attached');assert pg.locator('.imgrow').count()==8;pg.screenshot(path='/tmp/t/imagens.png',full_page=True)
     pg.click('[data-act=imgg][data-k=entrada]');pg.click('[data-act=appimgreset]');pg.wait_for_selector('text=Imagem reposta');W();assert not db['app_images'] and pg.evaluate('slotSrc("s-welcome")')=='img/boasvindas.jpg'
     assert any(m=='DELETE' and p.endswith('/object/media') for m,p in calls)
-    tab();pg.click('text=Publicações');pg.locator('article',has_text='olá').locator('text=Bloquear').click();pg.click('#sheet >> text=Bloquear >> nth=-1');W();assert db['blocks'][0]['blocked_id']==OTHER
+    tab();pg.click('text=O teu feed');pg.locator('article',has_text='olá').locator('text=Bloquear').click();pg.click('#sheet >> text=Bloquear >> nth=-1');W();assert db['blocks'][0]['blocked_id']==OTHER
     pg.click('#tabs >> text=Perfil');pg.click('[aria-label="Definições"]');pg.click('text=Desbloquear');W();assert not db['blocks']
     pg.click('text=Terminar sessão');pg.click('text=Explorar sem conta');pg.check('#age-ok');pg.click('#sheet button[type=submit]');tab();pg.click('text=Publicações');pg.wait_for_selector('text=moodboard de verão')
     assert not errs,errs;assert not dialogs;print('COMUNIDADE OK',len(calls));b.close()

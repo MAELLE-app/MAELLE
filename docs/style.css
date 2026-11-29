@@ -187,6 +187,7 @@ input[type=range]{width:100%;accent-color:var(--sand-deep);margin:6px 0 0}
 .post{background:var(--white);border-radius:22px;padding:16px;margin-bottom:12px}
 .post .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .post .who b{font:600 13px var(--sans)}
+.post .who .btn{min-height:32px;padding:0 14px;font-size:10px;margin:0;flex:none}
 .post .who span:not(.av){font:400 12px var(--sans);color:var(--muted);margin-left:auto}
 .post p{margin:0 0 12px;font:400 15px/1.55 var(--sans);overflow-wrap:anywhere}
 .post .acts{display:flex;gap:2px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
