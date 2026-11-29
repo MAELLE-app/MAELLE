@@ -689,6 +689,10 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+O teu feed=Your feed
+O que partilham as pessoas que segues=What the people you follow are sharing
+O que partilham as pessoas que segues, e o que partilhas.=What the people you follow are sharing, and what you share.
+Ainda não há nada aqui. Segue pessoas para veres o que partilham.=Nothing here yet. Follow people to see what they share.
 Imagens da app=App images
 Mudar as capas que todas veem=Change the covers everyone sees
 Toca em Mudar e escolhe uma fotografia. A mudança aparece a todas.=Tap Change and choose a photo. Everyone will see the change.
@@ -1757,6 +1761,10 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+O teu feed¦Ton fil¦Tu feed¦Il tuo feed
+O que partilham as pessoas que segues¦Ce que partagent les personnes que tu suis¦Lo que comparten las personas que sigues¦Cosa condividono le persone che segui
+O que partilham as pessoas que segues, e o que partilhas.¦Ce que partagent les personnes que tu suis, et ce que tu partages.¦Lo que comparten las personas que sigues y lo que compartes.¦Cosa condividono le persone che segui e cosa condividi tu.
+Ainda não há nada aqui. Segue pessoas para veres o que partilham.¦Rien ici pour l’instant. Suis des personnes pour voir ce qu’elles partagent.¦Aún no hay nada aquí. Sigue a personas para ver lo que comparten.¦Ancora niente qui. Segui delle persone per vedere cosa condividono.
 Imagens da app¦Images de l’appli¦Imágenes de la app¦Immagini dell’app
 Mudar as capas que todas veem¦Changer les couvertures que tout le monde voit¦Cambiar las portadas que ven todas¦Cambia le copertine che vedono tutte
 Toca em Mudar e escolhe uma fotografia. A mudança aparece a todas.¦Touche Modifier et choisis une photo. Tout le monde verra le changement.¦Toca Cambiar y elige una foto. Todas verán el cambio.¦Tocca Cambia e scegli una foto. Tutte vedranno la modifica.
