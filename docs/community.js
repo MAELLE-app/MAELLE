@@ -3,7 +3,7 @@
    Sem sessão, a app continua a mostrar os exemplos locais.
    Quem pode ver ou fazer o quê é decidido na base de dados (RLS). */
 const isStaff=()=>online()&&(S.role==='admin'||S.role==='moderator');
-const emptyC=owner=>({owner:owner,posts:{},msgs:{},member:{},social:{},people:{},inbox:null,chat:{},unread:0,dmpref:null,shop:null,rooms:null,groups:null,qa:null,blocks:[],admin:null,seller:null,orders:null,at:{},seq:{},err:{}});
+const emptyC=owner=>({owner:owner,posts:{},msgs:{},member:{},social:{},people:{},inbox:null,chat:{},unread:0,dmpref:null,shop:null,rooms:null,groups:null,qa:null,blocks:[],admin:null,seller:null,orders:null,notices:null,bell:0,at:{},seq:{},err:{}});
 let C=emptyC(null);
 const SAMPLES=[BOOKS,PRODUCTS,SERVICES,BRANDS].map(a=>[a,a.slice()]);
 const fill=(a,l)=>a.splice(0,a.length,...l);
@@ -35,14 +35,14 @@ const LOAD={
  async postRows(sc){
   let ids=null;
   if(sc.startsWith('kind-'))return rest('posts?select='+POSTCOLS()+'&kind=eq.'+encodeURIComponent(sc.slice(5))+'&order=created_at.desc&limit=60');
-  if(sc==='following')ids=(await rest('follows?select=followed_id&follower_id=eq.'+S.auth.uid+'&limit=500')).map(x=>x.followed_id).concat(S.auth.uid);
+  if(sc==='following')ids=(await rest('follows?select=followed_id&status=eq.accepted&follower_id=eq.'+S.auth.uid+'&limit=500')).map(x=>x.followed_id).concat(S.auth.uid);
   const f=ids?'group_id=is.null&author_id=in.('+ids.join(',')+')':sc==='main'?'group_id=is.null':sc.startsWith('u-')?'group_id=is.null&author_id=eq.'+encodeURIComponent(sc.slice(2)):'group_id=eq.'+encodeURIComponent(sc);
   return rest('posts?select='+POSTCOLS()+'&'+f+'&order=created_at.desc&limit=60');
  },
  groups:()=>rest('groups?select=id,name,description,topic,rules,status,owner_id,group_members(user_id)&order=created_at.desc&limit=200'),
  qa:()=>rest('questions?select=id,body,created_at,author_id,'+AUTHOR('questions')+',answers(id,body,created_at,author_id,'+AUTHOR('answers')+')&order=created_at.desc&limit=60'),
  member:id=>rest('profiles?select=id,username,bio,avatar_url,interests,cover_url&id=eq.'+encodeURIComponent(id)),
- social:id=>{const u=encodeURIComponent(id),p=k=>k+':profiles!follows_'+k+'_id_fkey(username,avatar_url)';return rest('follows?select=follower_id,followed_id,'+p('follower')+','+p('followed')+'&or=(follower_id.eq.'+u+',followed_id.eq.'+u+')&order=created_at.desc&limit=1000')},
+ social:id=>{const u=encodeURIComponent(id),p=k=>k+':profiles!follows_'+k+'_id_fkey(username,avatar_url)';return rest('follows?select=follower_id,followed_id,status,'+p('follower')+','+p('followed')+'&or=(follower_id.eq.'+u+',followed_id.eq.'+u+')&order=created_at.desc&limit=1000')},
  people:k=>{const q=k.slice(1);return rest('profiles?select=id,username,avatar_url,bio&id=neq.'+S.auth.uid+(q?'&username=ilike.'+encodeURIComponent('*'+q+'*'):'')+'&order=created_at.desc&limit=40')},
  blocks:()=>rest('blocks?select=blocked_id,who:profiles!blocks_blocked_id_fkey(username)&blocker_id=eq.'+S.auth.uid),
  async books(){const [books,shelves]=await Promise.all([rest('books?select=id,title,author,tag,blurb,approved,suggested_by&order=created_at.asc&limit=300'),rest('shelves?select=book_id,status&user_id=eq.'+S.auth.uid)]);return {books:books,shelves:shelves}},
@@ -152,10 +152,13 @@ const feedSeg=()=>`<div class="seg">${[['main','Todas'],['following','A seguir']
 shared('posts',()=>`<div class="page">${head('O teu feed','Descobre o que se partilha e segue quem gostas.')}<div class="prow"><button class="btn small ghost" data-act="go" data-v="people">Encontrar pessoas</button><button class="btn small ghost" data-act="retry" data-k="posts:${FEED}">Atualizar</button></div>${feedSeg()}${composer(FEED,'po-t','Partilha uma ideia, uma dica ou uma pergunta')}${feed(FEED,false,FEED==='main'?'Ainda não há publicações. Escreve a primeira.':'Ainda não há nada aqui. Segue pessoas para veres o que partilham.')}</div>`,()=>{load('posts:'+FEED);load('social:'+S.auth.uid);load('blocks')});
 
 /* ---------- seguir e encontrar pessoas ---------- */
-const followers=id=>(C.social[id]||[]).filter(f=>f.followed_id===id);
-const following=id=>(C.social[id]||[]).filter(f=>f.follower_id===id);
+/* só contam os pedidos aceites; os que estão à espera aparecem nas notificações */
+const accepted=f=>f.status!=='pending';
+const followers=id=>(C.social[id]||[]).filter(f=>f.followed_id===id&&accepted(f));
+const following=id=>(C.social[id]||[]).filter(f=>f.follower_id===id&&accepted(f));
 const iFollow=id=>following(S.auth.uid).some(f=>f.followed_id===id);
-const followBtn=id=>C.social[S.auth.uid]?`<button class="btn small ${iFollow(id)?'ghost':''}" data-act="follow" data-id="${esc(id)}" aria-pressed="${iFollow(id)}">${iFollow(id)?'A seguir':'Seguir'}</button>`:'';
+const myAsk=id=>(C.social[S.auth.uid]||[]).find(f=>f.follower_id===S.auth.uid&&f.followed_id===id);
+const followBtn=id=>{if(!C.social[S.auth.uid])return '';const f=myAsk(id);return `<button class="btn small ${f?'ghost':''}" data-act="follow" data-id="${esc(id)}" aria-pressed="${!!f}">${!f?'Seguir':accepted(f)?'A seguir':'Pedido enviado'}</button>`};
 const stats=id=>{const n=(ok,l)=>ok?l.length:'…',s=C.social[id],p=C.posts['u-'+id],b=t=>`data-act="go" data-v="follows" data-id="${esc(id)}" data-t="${t}"`;return `<div class="stats"><div><b>${n(p,p||[])}</b><span>Publicações</span></div><button ${b('followers')}><b>${n(s,followers(id))}</b><span>Seguidores</span></button><button ${b('following')}><b>${n(s,following(id))}</b><span>Seguindo</span></button></div>`};
 const blockedId=id=>C.blocks.some(b=>b.id===id);
 const personRow=(id,a,bio,extra)=>`<div class="prsn">${person(id,face(a,44)+`<span class="tx" data-nt><b>${esc((a&&a.username)||'Utilizadora')}</b>${bio?`<small>${esc(bio)}</small>`:''}</span>`)}${id===S.auth.uid?'':extra||followBtn(id)}</div>`;
@@ -259,7 +262,7 @@ ACT.srvdel=d=>act(async()=>{const p=d.t==='posts'&&(C.posts[d.sc]||[]).find(x=>x
  if(p&&(p.author_id===S.auth.uid||p.mine))await dropMedia([p.image_url,p.video_url])},'Apagado',[d.sc?pkey(d.sc):'qa']).then(ok=>{if(ok!==false&&cur().v==='post')back()});
 const socialKeys=id=>['social:'+S.auth.uid,'social:'+id].concat(cur().v==='posts'?['posts:following']:[]);
 ACT.feedtab=d=>{FEED=d.t;render();load('posts:'+FEED)};
-ACT.follow=d=>{const me=S.auth.uid,on=iFollow(d.id);act(()=>on?remove('follows?follower_id=eq.'+me+'&followed_id=eq.'+d.id):add('follows',{follower_id:me,followed_id:d.id}),on?'Deixaste de seguir':'Começaste a seguir',socialKeys(d.id)).then(paintPeople)};
+ACT.follow=d=>{const me=S.auth.uid,f=myAsk(d.id);act(()=>f?remove('follows?follower_id=eq.'+me+'&followed_id=eq.'+d.id):add('follows',{follower_id:me,followed_id:d.id}),!f?'Pedido enviado':accepted(f)?'Deixaste de seguir':'Pedido cancelado',socialKeys(d.id)).then(paintPeople)};
 ACT.unfollower=d=>act(()=>remove('follows?follower_id=eq.'+d.id+'&followed_id=eq.'+S.auth.uid),'Seguidor removido',socialKeys(d.id));
 FORM.invite=(fd,f)=>{const l=fd.get('l').trim();if(!l)return toast('Escreve o nome da amiga.');send(f,()=>add('invites',{label:l}),'Convite criado',['admin'])};
 ACT.invrevoke=d=>act(()=>patch('invites?code=eq.'+encodeURIComponent(d.code),{revoked:true}),'Convite anulado',['admin']);

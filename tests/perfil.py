@@ -6,7 +6,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8768),functools.partial(Q,directory=str(D)));threading.Thread(target=srv.serve_forever,daemon=True).start()
 ME=str(uuid.uuid4());OTHER=str(uuid.uuid4());NOW='2026-11-26T07:00:00+00:00'
-db={k:[] for k in 'orders seller_config seller_terms app_images tasks events goals habits wishlist journal habit_logs posts comments post_likes groups group_members questions answers reports blocks books shelves listings favorites brands brand_follows book_rooms room_messages follows messages message_settings invites app_config'.split()}
+db={k:[] for k in 'announcements orders seller_config seller_terms app_images tasks events goals habits wishlist journal habit_logs posts comments post_likes groups group_members questions answers reports blocks books shelves listings favorites brands brand_follows book_rooms room_messages follows messages message_settings invites app_config'.split()}
 db['posts'].append({'id':str(uuid.uuid4()),'author_id':OTHER,'group_id':None,'body':'<img src=x onerror=alert(1)> olá','status':'visible','created_at':NOW})
 names={ME:'Admin',OTHER:'Bia'};calls=[];files=[]
 def A(i):return {'username':names[i]}
@@ -15,6 +15,7 @@ def match(x,qs):
         if k in('select','order','limit','on_conflict','or'):continue
         s=str(x.get(k)).lower() if x.get(k) is not None else 'null'
         if v.startswith('eq.') and s!=v[3:].lower():return False
+        if v.startswith('gte.') and x.get(k) is None:return False
         if v=='is.null' and x.get(k) is not None:return False
         if v.startswith('in.') and s not in v[4:-1].lower().split(','):return False
     return True
@@ -54,6 +55,7 @@ def route(r):
             x.setdefault('id',str(uuid.uuid4()));x.setdefault('created_at',NOW)
             if t in('posts','groups'):x.setdefault('status','visible' if t=='posts' else 'active')
             if t=='reports':x['status']='open'
+            if t=='follows':x.setdefault('status','pending')
             d.append(x)
             if t=='groups':db['group_members'].append({'group_id':x['id'],'user_id':x['owner_id'],'role':'admin'})
         return ok(None,201)
@@ -72,7 +74,7 @@ with sync_playwright() as pw:
     pg.goto('http://127.0.0.1:8768/');pg.click('text=Já tenho conta');pg.fill('#li-email','a@b.pt');pg.fill('#li-pw','segredo123');pg.click('button:has-text("Entrar")');pg.wait_for_selector('text=Bem-vinda ao teu universo')
     import base64
     png=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==')
-    assert pg.locator('.top button').count()==0
+    assert pg.locator('.top button:not(.bell)').count()==0
     me=lambda:pg.click('#tabs >> text=Perfil')
     me();pg.wait_for_selector('text=Ainda não publicaste nada.');assert pg.locator('text=Editar perfil').count()==0 and pg.locator('.pencil').count()==1 and pg.locator('form[data-form=post]').count()==0
     pg.click('.pencil');pg.wait_for_selector('#pf-name, input[name=username]');pg.click('[aria-label="Voltar"]');pg.click('[data-act=newpost]')
@@ -104,13 +106,24 @@ with sync_playwright() as pw:
     pg.click('[aria-label="Definições"]');pg.fill('#mycolor','#3366cc');W();assert pg.evaluate("S.color")=='#3366CC';pg.click('text=Voltar à cor original');pg.wait_for_timeout(900);assert var()=='' and pg.evaluate("S.snap.color")==''
     # seguir, listas, pesquisa e separador "Seguidos"
     tab();pg.click('text=O teu feed');pg.wait_for_selector('article [data-act=follow]');pg.screenshot(path='/tmp/t/feed-todas.png');assert pg.evaluate('document.documentElement.scrollWidth<=390')
-    pg.locator('article [data-act=follow]').first.click();pg.wait_for_selector('article [data-act=follow]',state='detached');assert db['follows'][-1]['followed_id']==OTHER;db['follows'].pop();pg.evaluate("C.at={};C.social={}")
-    db['follows'].append({'follower_id':OTHER,'followed_id':ME})
-    tab();pg.click('text=Encontrar pessoas');pg.fill('#pq','Bi');row=pg.locator('.prsn',has_text='Bia');row.locator('[data-act=follow]:has-text("Seguir")').click();pg.wait_for_selector('.prsn [data-act=follow]:has-text("A seguir")')
+    pg.locator('article [data-act=follow]').first.click();pg.wait_for_selector('article [data-act=follow]:has-text("Pedido enviado")');assert db['follows'][-1]['followed_id']==OTHER and db['follows'][-1]['status']=='pending';db['follows'].pop();pg.evaluate("C.at={};C.social={}")
+    db['follows'].append({'follower_id':OTHER,'followed_id':ME,'status':'accepted'})
+    tab();pg.click('text=Encontrar pessoas');pg.fill('#pq','Bi');row=pg.locator('.prsn',has_text='Bia');row.locator('[data-act=follow]:has-text("Seguir")').click();pg.wait_for_selector('.prsn [data-act=follow]:has-text("Pedido enviado")')
+    db['follows'][-1]['status']='accepted';pg.evaluate("C.at={};C.social={}")
     assert {'follower_id':ME,'followed_id':OTHER}.items()<=db['follows'][-1].items()
     pg.click('.person >> text=Bia');pg.wait_for_selector('.stats >> text=Seguidores');W();assert pg.locator('.stats b').nth(1).inner_text()=='1';pg.screenshot(path='/tmp/t/user.png')
     tab();pg.click('text=O teu feed');pg.click('.seg >> text=A seguir');pg.wait_for_selector('article >> text=olá');pg.screenshot(path='/tmp/t/feed.png');assert pg.locator('article [data-act=follow]').count()==0;n=len(db['posts']);pg.fill('#po-t','No meu feed');pg.click('form[data-form=post] button[type=submit]');pg.wait_for_selector('article >> text=No meu feed');assert len(db['posts'])==n+1 and db['posts'][-1]['group_id'] is None and db['posts'][-1]['author_id']==ME
     me();pg.wait_for_selector('.stats');W();pg.click('.stats >> text=Seguidores');pg.wait_for_selector('.prsn >> text=Bia');pg.click('[data-act=unfollower]');W();assert len(db['follows'])==1
+    # sino no Início: pedidos para seguir, avisos e aceitar ou recusar
+    db['follows'].append({'follower_id':OTHER,'followed_id':ME,'status':'pending','created_at':NOW})
+    db['announcements'].append({'id':str(uuid.uuid4()),'kind':'update','title':'Novidade <b>x</b>','body':'Já há lembretes.','created_at':NOW})
+    pg.evaluate("C.at={};C.social={};C.notices=null;bellAt=0");pg.click('#tabs >> text=Início');pg.wait_for_selector('.bell .count:has-text("2")');pg.screenshot(path='/tmp/t/sino.png')
+    pg.click('.bell');pg.wait_for_selector('.ask >> text=Bia');pg.wait_for_selector('.news >> text=Já há lembretes.');W();assert pg.locator('.news b').count()==0 and 'Novo' in pg.inner_text('.news') or 'NOVO' in pg.inner_text('.news');pg.screenshot(path='/tmp/t/notificacoes.png')
+    pg.click('[data-act=askyes]');pg.wait_for_selector('.ask',state='detached');assert db['follows'][-1]['status']=='accepted'
+    pg.click('[aria-label=Voltar]');pg.wait_for_selector('.bell');W();assert pg.locator('.bell .count').is_hidden()
+    db['follows'][-1]['status']='pending';pg.evaluate("C.at={};C.notices=null");pg.click('.bell');pg.click('[data-act=askno]');pg.wait_for_selector('.ask',state='detached');assert not any(x['follower_id']==OTHER and x['followed_id']==ME for x in db['follows'])
+    # a administração envia um aviso
+    pg.click('#tabs >> text=Comunidade');pg.click('text=Painel de administração');pg.click('text=Avisos para todas');pg.fill('#an-t','Olá a todas');pg.click('#view form button[type=submit]');pg.wait_for_selector('text=Escreve a mensagem.');pg.fill('#an-b','Bem-vindas');pg.click('#view form button[type=submit]');pg.wait_for_selector('.item >> text=Olá a todas');assert db['announcements'][-1]['title']=='Olá a todas'
     # vídeo: formato, tamanho, publicação e apagamento
     me();pg.click('[data-act=newpost]');pg.wait_for_selector('#me-t-vid',state='attached')
     pg.set_input_files('#me-t-vid',files=[{'name':'a.avi','mimeType':'video/x-msvideo','buffer':b'x'}]);pg.wait_for_selector('text=Este formato de vídeo não é suportado.')
