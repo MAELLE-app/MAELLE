@@ -689,6 +689,22 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+Notificações=Notifications
+PEDIDOS PARA TE SEGUIR=FOLLOW REQUESTS
+Quer seguir-te=Wants to follow you
+Aceitou o teu pedido=Accepted your request
+PARA RESPONDER=TO ANSWER
+PESSOAS=PEOPLE
+DA MAELLE=FROM MAELLE
+Por ler:=Unread:
+Aviso=Notice
+Novidade=Update
+Novo=New
+Ainda não tens notificações.=No notifications yet.
+Pedido enviado=Request sent
+Pedido cancelado=Request cancelled
+Pedido aceite=Request accepted
+Pedido recusado=Request declined
 A MAELLE avisa-te quando está aberta. Para o telemóvel tocar com a app fechada, toca em «Pôr no calendário do telemóvel».=MAELLE alerts you while it is open. For your phone to ring with the app closed, tap «Add to phone calendar».
 Pôr no calendário do telemóvel=Add to phone calendar
 Os meus lembretes=My reminders
@@ -1866,6 +1882,22 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+Notificações¦Notifications¦Notificaciones¦Notifiche
+PEDIDOS PARA TE SEGUIR¦DEMANDES D'ABONNEMENT¦SOLICITUDES DE SEGUIMIENTO¦RICHIESTE DI SEGUIRTI
+Quer seguir-te¦Veut te suivre¦Quiere seguirte¦Vuole seguirti
+Aceitou o teu pedido¦A accepté ta demande¦Aceptó tu solicitud¦Ha accettato la tua richiesta
+PARA RESPONDER¦À TRAITER¦POR RESPONDER¦DA GESTIRE
+PESSOAS¦PERSONNES¦PERSONAS¦PERSONE
+DA MAELLE¦DE MAELLE¦DE MAELLE¦DA MAELLE
+Por ler:¦Non lus :¦Sin leer:¦Da leggere:
+Aviso¦Avis¦Aviso¦Avviso
+Novidade¦Nouveauté¦Novedad¦Novità
+Novo¦Nouveau¦Nuevo¦Nuovo
+Ainda não tens notificações.¦Pas encore de notifications.¦Aún no tienes notificaciones.¦Non hai ancora notifiche.
+Pedido enviado¦Demande envoyée¦Solicitud enviada¦Richiesta inviata
+Pedido cancelado¦Demande annulée¦Solicitud cancelada¦Richiesta annullata
+Pedido aceite¦Demande acceptée¦Solicitud aceptada¦Richiesta accettata
+Pedido recusado¦Demande refusée¦Solicitud rechazada¦Richiesta rifiutata
 A MAELLE avisa-te quando está aberta. Para o telemóvel tocar com a app fechada, toca em «Pôr no calendário do telemóvel».¦MAELLE te prévient quand elle est ouverte. Pour que le téléphone sonne avec l'app fermée, touche « Ajouter au calendrier du téléphone ».¦MAELLE te avisa cuando está abierta. Para que el móvil suene con la app cerrada, toca «Añadir al calendario del móvil».¦MAELLE ti avvisa quando è aperta. Perché il telefono suoni con l'app chiusa, tocca «Aggiungi al calendario del telefono».
 Pôr no calendário do telemóvel¦Ajouter au calendrier du téléphone¦Añadir al calendario del móvil¦Aggiungi al calendario del telefono
 Os meus lembretes¦Mes rappels¦Mis recordatorios¦I miei promemoria
