@@ -70,7 +70,7 @@ V.interests={tab:null,html:p=>{const edit=!!p.edit;return `<div class="page narr
 V.home={tab:'home',html:()=>{
  const order=Object.keys(TOPICS).sort((a,b)=>(S.interests.includes(b)?1:0)-(S.interests.includes(a)?1:0));
  const last=S.saved.slice(-3).reverse().map(id=>IDEAS[id]).filter(Boolean);
- return `<div class="page"><div class="top"><h1 class="logo sm">MAELLE</h1></div>
+ return `<div class="page"><div class="top"><h1 class="logo sm">MAELLE</h1>${bellBtn()}</div>
  <p class="eyebrow">Olá, ${esc(uname())}</p><h2 class="h2" style="margin-top:8px">Bem-vinda ao teu universo</h2><p class="sub">Descobre, inspira-te e faz parte da nossa comunidade.</p>
  ${menu('hanger','Style Finder','Ideias de outfits em todos os estilos','data-act="go" data-v="finder"',1)}
  ${menu('book','Clube de Livros','Indicações, livros à venda e conversas','data-act="go" data-v="bookclub"',1)}

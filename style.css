@@ -413,3 +413,8 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .card.today{display:block;width:100%;border:0;text-align:left;cursor:pointer}
 .card.today .line{display:block;margin-top:8px;font:400 14px var(--sans);color:var(--ink);overflow-wrap:anywhere}
 .sgrid{margin-bottom:16px}
+.top .bell{position:relative;margin-left:auto;flex:none}
+.bell .count{position:absolute;top:-2px;right:-2px}
+.bell .count[hidden]{display:none}
+.ask .prsn,.card .prsn{margin:0}
+.news .tg{margin-right:6px}
