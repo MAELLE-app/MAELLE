@@ -162,8 +162,8 @@ const CHANGE={
  pcover:el=>{const f=el.files[0];if(!f)return;el.value='';readImg(f,1280,.8).then(setCover).catch(()=>toast('Não foi possível abrir essa imagem.'))},
  boardimg:el=>{const f=el.files[0];if(!f)return;readImg(f,640,.76).then(d=>{S.boards.find(b=>b.id===el.dataset.id).items.unshift({id:uid(),type:'img',src:d});commit()}).catch(()=>toast('Não foi possível abrir essa imagem.'))},
  tmpvid:el=>{const f=el.files[0];if(!f)return;if(!VIDEO_TYPES[f.type]||f.size>VIDEO_MAX){el.value='';return toast(VIDEO_TYPES[f.type]?'O vídeo é grande demais. O limite é 30 MB.':'Este formato de vídeo não é suportado.')}tmpVid=f;$('#sh-vn').textContent='Vídeo escolhido'},
- tmpimg:el=>{const f=el.files[0];if(!f)return;readImg(f,640,.76).then(d=>{tmpImg=d;$('#pimgprev').innerHTML=`<img src="${d}" alt="" style="width:100%;height:100%;object-fit:cover">`}).catch(()=>toast('Não foi possível abrir essa imagem.'))},
- postimg:el=>{const f=el.files[0];if(!f)return;el.value='';readImg(f,900,.76).then(d=>{setDraft(el.form,{img:d})}).catch(()=>toast('Não foi possível abrir essa imagem.'))},
+ tmpimg:el=>{const f=el.files[0];if(!f)return;readPhoto(f).then(d=>{tmpImg=d;$('#pimgprev').innerHTML=`<img src="${d}" alt="" style="width:100%;height:100%;object-fit:contain">`}).catch(()=>toast('Não foi possível abrir essa imagem.'))},
+ postimg:el=>{const f=el.files[0];if(!f)return;el.value='';readPhoto(f).then(d=>{setDraft(el.form,{img:d})}).catch(()=>toast('Não foi possível abrir essa imagem.'))},
  postvid:el=>{const f=el.files[0];if(!f)return;el.value='';if(!VIDEO_TYPES[f.type])return toast('Este formato de vídeo não é suportado.');if(f.size>VIDEO_MAX)return toast('O vídeo é grande demais. O limite é 30 MB.');setDraft(el.form,{vid:f,url:URL.createObjectURL(f)})},
  goalp:el=>{const g=S.goals.find(x=>x.id===el.dataset.id);g.p=Number(el.value);commit(g.p>=100?'Objetivo conquistado!':'')}
 };
