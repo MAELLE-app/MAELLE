@@ -72,7 +72,9 @@ function store(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}cat
 function save(){const ok=store();scheduleSync();return ok}
 function commit(msg){if(!save())toast('Sem espaço para guardar neste dispositivo.');else if(msg)toast(msg);render(true)}
 const uname=()=>S.profile.username||(S.user&&S.user.name)||'Tu';
-function readImg(file,max,q){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+function readImg(file,max,q){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+/* fotografias das publicações: boa qualidade no servidor; sem sessão ficam no dispositivo, por isso mais pequenas */
+const readPhoto=file=>online()?readImg(file,2048,.9):readImg(file,640,.76);
 
 /* dados derivados */
 const allProds=()=>S.myprods.concat(PRODUCTS);

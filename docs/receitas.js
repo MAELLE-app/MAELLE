@@ -19,7 +19,7 @@ function sharedBody(p){
  const c=KINDS[topicOfKind(p.kind)];if(!c)return '';
  return `<details class="shared" ${cur().v==='post'?'open':''}><summary>${p.kind==='recipe'?'Ver receita':'Ver ideia'}</summary>${lists(c,lines(p.items),lines(p.details),true)}</details>`;
 }
-const sharedCard=(p,sc)=>{const img=safeImg(p.image_url),vid=safeImg(p.video_url),likes=(p.post_likes||[]).length;return `<button class="scard" data-act="go" data-v="post" data-id="${esc(p.id)}" data-sc="${sc}">${img?`<img src="${img}" alt="" loading="lazy">`:vid?`<video src="${vid}#t=0.1" muted playsinline preload="metadata"></video>`:''}${vid?'<span class="tg">Vídeo</span>':''}<span class="t" data-nt>${esc(p.title||'')}</span><small>${p.anonymous?'<span>Anónima</span>':`<span data-nt>${esc(who(p))}</span>`} · ${ic(P.heart,12)} ${likes} · ${ic(P.chat,12)} ${(p.comments||[]).length}</small></button>`};
+const sharedCard=(p,sc)=>{const img=safeImg(p.image_url),vid=safeImg(p.video_url),likes=(p.post_likes||[]).length;return `<button class="scard${p.kind==='fashion'?' full':''}" data-act="go" data-v="post" data-id="${esc(p.id)}" data-sc="${sc}">${img?`<img src="${img}" alt="" loading="lazy">`:vid?`<video src="${vid}#t=0.1" muted playsinline preload="metadata"></video>`:''}${vid?'<span class="tg">Vídeo</span>':''}<span class="t" data-nt>${esc(p.title||'')}</span><small>${p.anonymous?'<span>Anónima</span>':`<span data-nt>${esc(who(p))}</span>`} · ${ic(P.heart,12)} ${likes} · ${ic(P.chat,12)} ${(p.comments||[]).length}</small></button>`};
 function sharedSection(k,max){
  const c=KINDS[k];if(!c)return '';
  const head2=`<h2 class="sec s">${c.title.toUpperCase()}</h2>`;
