@@ -44,8 +44,9 @@ function profilePosts(sc,list,card,none){
  const bar=`<div class="ptabs">${PTAB_LIST.map(x=>`<button class="${t===x[0]?'on':''}" data-act="ptab" data-sc="${esc(sc)}" data-t="${x[0]}" aria-pressed="${t===x[0]}" aria-label="${x[2]}">${ic(P[x[1]],26)}</button>`).join('')}</div>`;
  if(!list)return bar+waiting('posts:'+sc);
  if(t==='fashion')return bar+profileLooks(sc,list);
- const l=list.filter(p=>t==='text'?!has(p):t==='video'?safeImg(p.video_url):has(p));
- if(!l.length)return bar+`<div class="empty">${list.length?(t==='text'?'Ainda sem textos.':t==='video'?'Ainda sem vídeos.':'Ainda sem fotos ou vídeos.'):none}</div>`;
+ /* os looks só aparecem no separador do cabide */
+ const rest=list.filter(p=>p.kind!=='fashion'),l=rest.filter(p=>t==='text'?!has(p):t==='video'?safeImg(p.video_url):has(p));
+ if(!l.length)return bar+`<div class="empty">${rest.length?(t==='text'?'Ainda sem textos.':t==='video'?'Ainda sem vídeos.':'Ainda sem fotos ou vídeos.'):none}</div>`;
  return bar+(t==='text'?`<div class="plist">${l.map(card).join('')}</div>`:`<div class="pgrid">${l.map(p=>gridItem(p,sc)).join('')}</div>`);
 }
 const editAvatar=()=>`<div class="avwrap">${avatar(96)}<button class="pencil" data-act="go" data-v="profile" data-edit="1" aria-label="Editar perfil">${ic(P.pen,18)}</button></div>`;

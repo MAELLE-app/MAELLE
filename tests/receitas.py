@@ -131,6 +131,8 @@ with sync_playwright() as pw:
     pg.click('#tabs >> text=Perfil');pg.click('.ptabs [data-t=fashion]');pg.wait_for_selector('.plooks .scard >> text=Teste moda');ok(pg.locator('.plooks .scard').count()==1)
     pg.click('.plooks [data-s=share]');pg.set_input_files('#pimgin',files=[{'name':'a.png','mimeType':'image/png','buffer':jpg}]);pg.wait_for_selector('#pimgprev img')
     pg.fill('#sh-t','Look do perfil');pg.fill('#sh-s','Jeans e blazer');send();pg.wait_for_selector('.plooks .scard >> text=Look do perfil');noscroll();pg.screenshot(path='/tmp/t/perfil-moda.png',full_page=True)
+    pg.click('.ptabs [data-t=grid]');ok(pg.locator('.pgrid .gcell[data-id="%s"]'%db['posts'][-1]['id']).count()==0,'look fora da grelha')
+    pg.click('.ptabs [data-t=fashion]')
     # fotografias com boa qualidade e looks inteiros, mesmo as altas e com fundo transparente
     tall=pg.evaluate("""async()=>{const c=document.createElement('canvas');c.width=1440;c.height=2560;const f=new File([await new Promise(r=>c.toBlob(r,'image/png'))],'l.png',{type:'image/png'});const d=await readPhoto(f),i=new Image();i.src=d;await i.decode();c.width=c.height=1;c.getContext('2d').drawImage(i,0,0);return [i.width,i.height,c.getContext('2d').getImageData(0,0,1,1).data[0]]}""")
     ok(tall[:2]==[1152,2048] and tall[2]>250,tall)
