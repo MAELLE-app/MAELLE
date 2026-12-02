@@ -5,7 +5,9 @@
 const isStaff=()=>online()&&(S.role==='admin'||S.role==='moderator');
 const emptyC=owner=>({owner:owner,posts:{},msgs:{},member:{},social:{},people:{},inbox:null,chat:{},unread:0,dmpref:null,shop:null,rooms:null,groups:null,qa:null,blocks:[],admin:null,seller:null,orders:null,movies:null,notices:null,bell:0,at:{},seq:{},err:{}});
 let C=emptyC(null);
-const SAMPLES=[BOOKS,PRODUCTS,SERVICES,BRANDS].map(a=>[a,a.slice()]);
+const SAMPLES=[BOOKS].map(a=>[a,a.slice()]);
+/* a loja e as marcas começam vazias: só aparece o que pessoas e marcas reais publicarem */
+[PRODUCTS,SERVICES,BRANDS].forEach(a=>a.splice(0,a.length));
 const fill=(a,l)=>a.splice(0,a.length,...l);
 /* só aceitamos imagens do nosso armazenamento e ligações http(s) */
 const safeImg=u=>String(u||'').startsWith(SB_URL+'/storage/v1/object/public/media/')&&!/["'<>\s]/.test(u)?u:'';
@@ -48,7 +50,7 @@ const LOAD={
  async books(){const [books,shelves]=await Promise.all([rest('books?select=id,title,author,tag,blurb,approved,suggested_by&order=created_at.asc&limit=300'),rest('shelves?select=book_id,status&user_id=eq.'+S.auth.uid)]);return {books:books,shelves:shelves}},
  async shop(){const me=S.auth.uid;const [listings,brands,favs,follows]=await Promise.all([
    rest('listings?select=id,seller_id,brand_id,kind,title,description,price_cents,category,mode,city,author,condition,image_url,status,'+SELLER+'&order=created_at.desc&limit=300'),
-   rest('brands?select=id,owner_id,name,description&or=(verified.is.true,owner_id.is.null)&order=name.asc'),
+   rest('brands?select=id,owner_id,name,description&verified=is.true&order=name.asc'),
    rest('favorites?select=listing_id&user_id=eq.'+me),rest('brand_follows?select=brand_id&user_id=eq.'+me)]);
   return {listings:listings,brands:brands,favs:favs,follows:follows}},
  async rooms(){const [rooms,last]=await Promise.all([rest('book_rooms?select=id,title,book_id&order=created_at.asc&limit=200'),rest('room_messages?select=room_id,body,'+AUTHOR('room_messages')+'&status=eq.visible&order=created_at.desc&limit=200')]);return {rooms:rooms,last:last}},
@@ -58,22 +60,23 @@ const LOAD={
   const info={post:['posts','id,anonymous,title,items,details,body,image_url,video_url,author_id,status,'+AUTHOR('posts')],comment:['comments','id,body,author_id,'+AUTHOR('comments')],group:['groups','id,name,owner_id,status'],question:['questions','id,body,author_id,'+AUTHOR('questions')],answer:['answers','id,body,author_id,'+AUTHOR('answers')],profile:['profiles','id,username'],movie:['movies','id,title,platform,user_id,status,author:profiles!movies_user_id_fkey(username)'],movie_comment:['movie_comments','id,body,author_id,'+AUTHOR('movie_comments')],listing:['listings','id,title,seller_id,status,'+SELLER],message:['room_messages','id,body,author_id,'+AUTHOR('room_messages')],dm:['messages','id,body,author_id:sender_id,author:profiles!messages_sender_id_fkey(username)']};
   const targets={};
   await Promise.all(Object.keys(info).map(async k=>{const ids=reports.filter(r=>r.target_type===k).map(r=>r.target_id);if(!ids.length)return;(await rest(info[k][0]+'?select='+info[k][1]+'&id=in.('+ids.join(',')+')')).forEach(x=>{targets[k+x.id]=x})}));
-  const [books,posts,groups,banned,members,listings]=await Promise.all([
+  const [books,posts,groups,banned,members,listings,pending]=await Promise.all([
    rest('books?select=id,title,author,blurb&approved=eq.false&order=created_at.asc'),
    rest('posts?select=id,anonymous,title,items,details,body,image_url,video_url,'+AUTHOR('posts')+'&status=eq.hidden&order=created_at.desc&limit=50'),
    rest('groups?select=id,name&status=eq.hidden'),
    S.role==='admin'?rest('rpc/admin_list_banned',{method:'POST',body:{}}):[],
    rest('profiles?select=id&limit=1000'),
-   rest('listings?select=id,title,'+SELLER+'&status=eq.hidden&limit=50')]);
+   rest('listings?select=id,title,'+SELLER+'&status=eq.hidden&limit=50'),
+   rest('listings?select=id,kind,title,description,price_cents,category,mode,city,author,condition,image_url,'+SELLER+'&status=eq.pending&order=created_at.asc&limit=100')]);
   const [invites,config]=S.role==='admin'?await Promise.all([rest('invites?select=code,label,used_at,revoked&order=created_at.desc&limit=200'),rest('app_config?select=invite_required')]):[[],[]];
   const anon=posts.concat(Object.values(targets)).filter(x=>x.anonymous);
   if(anon.length){const own=await rest('post_owners?select=post_id,user_id,owner:profiles!post_owners_user_id_fkey(username)&post_id=in.('+anon.map(x=>x.id).join(',')+')');anon.forEach(x=>{const o=own.find(y=>y.post_id===x.id);if(o){x.owner_id=o.user_id;x.author={username:((o.owner&&o.owner.username)||'Utilizadora')+' (sem nome)'}}})}
-  return {invites:invites,inviteRequired:!config[0]||config[0].invite_required!==false,reports:reports,targets:targets,books:books,posts:posts,groups:groups,banned:banned,members:members.length,listings:listings};
+  return {invites:invites,inviteRequired:!config[0]||config[0].invite_required!==false,reports:reports,targets:targets,books:books,posts:posts,groups:groups,banned:banned,members:members.length,listings:listings,pending:pending};
  }
 };
 function applyShop(d){
- const me=S.auth.uid,live=d.listings.filter(x=>x.status!=='hidden'),seller=x=>(x.seller&&x.seller.username)||'Utilizadora';
- const base=x=>({id:x.id,sid:x.seller_id,mine:x.seller_id===me,seller:seller(x),p:x.price_cents/100,d:x.description||'',img:safeImg(x.image_url)});
+ const me=S.auth.uid,live=d.listings.filter(x=>x.status==='active'||x.status==='sold'||(x.seller_id===me&&x.status==='pending')),seller=x=>(x.seller&&x.seller.username)||'Utilizadora';
+ const base=x=>({id:x.id,sid:x.seller_id,mine:x.seller_id===me,pend:x.status==='pending',seller:seller(x),p:x.price_cents/100,d:x.description||'',img:safeImg(x.image_url)});
  const prod=live.filter(x=>x.kind==='product').map(x=>Object.assign(base(x),{n:x.title,b:x.brand_id,bn:x.author||seller(x),c:x.category}));
  const svc=live.filter(x=>x.kind==='service').map(x=>Object.assign(base(x),{n:x.title,by:seller(x),c:x.category||'Outros',mode:x.mode||'Online',city:x.city||''}));
  S.myprods=prod.filter(x=>x.mine);fill(PRODUCTS,prod.filter(x=>!x.mine));
@@ -220,6 +223,7 @@ V.admin={tab:'community',html:()=>{
  <button class="btn small ghost" data-act="retry" data-k="admin">Atualizar</button>
  ${S.role==='admin'?menu('grid','Imagens da app','Mudar as capas que todas veem','data-act="go" data-v="images"',1)+invitesHTML(d):''}
  ${sec('DENÚNCIAS POR TRATAR',d.reports.map(r=>reportCard(r,d)),'Sem denúncias por tratar.')}
+ ${sec('ANÚNCIOS POR APROVAR',(d.pending||[]).map(x=>`<div class="card"><span class="meta">${{product:'Produto',service:'Serviço',book:'Livro'}[x.kind]||''} · ${eur(x.price_cents/100)}</span><h3 class="h3" data-nt>${esc(x.title)}</h3><p class="p14" data-nt>${esc([x.author,x.category,x.condition,x.city,x.description].filter(Boolean).join(' · '))}</p>${safeImg(x.image_url)?`<img class="postimg" alt="" src="${esc(safeImg(x.image_url))}">`:''}<small class="p14">Por <span data-nt>${esc(who(x))}</span></small><div class="acts"><button class="mini" data-act="admlist" data-id="${x.id}">Aprovar</button><button class="mini" data-act="admremove" data-t="listings" data-id="${x.id}">Rejeitar</button></div></div>`),'Nenhum anúncio à espera.')}
  ${sec('LIVROS POR APROVAR',d.books.map(b=>`<div class="card"><h3 class="h3">${esc(b.title)}</h3><span class="meta">${esc(b.author)}</span><p class="p14">${esc(b.blurb||'')}</p><div class="acts"><button class="mini" data-act="admbook" data-id="${b.id}">Aprovar</button><button class="mini" data-act="admremove" data-t="books" data-id="${b.id}">Rejeitar</button></div></div>`),'Nenhum livro à espera.')}
  ${sec('CONTEÚDO OCULTO',d.posts.map(x=>`<div class="item"><span class="tx">${esc([x.title,x.body,x.items,x.details].filter(Boolean).join(' · '))}<small>${esc(who(x))}</small>${mediaHTML(x)}</span><button class="mini" data-act="admshow" data-t="posts" data-id="${x.id}">Repor</button></div>`).concat(d.groups.map(g=>`<div class="item"><span class="tx">${esc(g.name)}<small>Grupo</small></span><button class="mini" data-act="admshow" data-t="groups" data-id="${g.id}">Repor</button></div>`),(d.listings||[]).map(x=>`<div class="item"><span class="tx">${esc(x.title)}<small>Anúncio</small></span><button class="mini" data-act="admshow" data-t="listings" data-id="${x.id}">Repor</button></div>`)),'Nada oculto.')}
  ${S.role==='admin'?sec('CONTAS SUSPENSAS',d.banned.map(u=>`<div class="item"><span class="tx">${esc(u.username)}</span><button class="mini" data-act="admunban" data-id="${u.id}">Reativar</button></div>`),'Nenhuma conta suspensa.'):''}</div>`},
@@ -272,9 +276,10 @@ ACT.invcopy=d=>{const link=inviteLink(d.code),manual=()=>sheet(`<h2 class="h2">C
 ACT.retry=d=>load(d.k,true);
 ACT.admhide=d=>act(async()=>{await patch(d.t+'?id=eq.'+d.id,{status:'hidden'});await closeReport(d.r,'actioned')},'Conteúdo ocultado',['admin']);
 ACT.admshow=d=>act(()=>patch(d.t+'?id=eq.'+d.id,{status:d.t==='posts'?'visible':'active'}),'Conteúdo reposto',['admin']);
-ACT.admremove=d=>act(async()=>{await remove(d.t+'?id=eq.'+d.id);if(d.r)await closeReport(d.r,'actioned')},d.t==='books'?'Livro rejeitado':'Conteúdo apagado',['admin']);
+ACT.admremove=d=>act(async()=>{await remove(d.t+'?id=eq.'+d.id);if(d.r)await closeReport(d.r,'actioned')},d.t==='books'?'Livro rejeitado':d.t==='listings'?'Anúncio rejeitado':'Conteúdo apagado',['admin']);
 ACT.admclose=d=>act(()=>closeReport(d.r,'dismissed'),'Denúncia arquivada',['admin']);
 both(ACT,'rmbook',d=>act(()=>remove('books?id=eq.'+encodeURIComponent(d.id)),'Indicação apagada',['books','rooms']));
+ACT.admlist=d=>act(()=>patch('listings?id=eq.'+d.id,{status:'active'}),'Anúncio aprovado',['admin','shop']);
 ACT.admbook=d=>act(()=>patch('books?id=eq.'+d.id,{approved:true}),'Livro aprovado',['admin','books']);
 ACT.admban=d=>act(async()=>{await setBan(d.id,true);await closeReport(d.r,'actioned')},'Conta suspensa',['admin']);
 ACT.admunban=d=>act(()=>setBan(d.id,false),'Conta reativada',['admin']);
@@ -291,13 +296,13 @@ async function publish(body){const img=tmpImg;if(img)body.image_url=await upload
 function posted(f,body,msg,then){act(()=>publish(body),msg,['shop']).then(ok=>{if(ok){tmpImg=null;if(then)then()}})}
 both(FORM,'addprod',(fd,f)=>{const n=fd.get('n').trim(),c=cents(fd.get('price'));
  if(!n)return ferr(f,'Dá um nome ao produto.');if(c===null)return ferr(f,'Indica o preço em euros.');
- posted(f,{kind:'product',title:n,author:fd.get('bn').trim()||null,price_cents:c,category:fd.get('c'),description:fd.get('d').trim()||null},'Produto publicado',()=>{SF={t:'prod',c:'all',b:null,sc:'all'};render(true)})});
+ posted(f,{kind:'product',title:n,author:fd.get('bn').trim()||null,price_cents:c,category:fd.get('c'),description:fd.get('d').trim()||null},'Enviado para aprovação',()=>{SF={t:'prod',c:'all',b:null,sc:'all'};render(true)})});
 both(FORM,'addsvc',(fd,f)=>{const n=fd.get('n').trim(),c=cents(fd.get('price')),d=fd.get('d').trim();
  if(!n)return ferr(f,'Dá um nome ao serviço.');if(c===null)return ferr(f,'Indica o preço desde, em euros.');if(!d)return ferr(f,'Explica o que inclui o serviço.');
- posted(f,{kind:'service',title:n,price_cents:c,category:fd.get('c'),mode:fd.get('mode'),city:fd.get('city').trim()||null,description:d},'Serviço publicado',()=>{SF={t:'svc',c:'all',b:null,sc:'all'};if(cur().v!=='shop'&&cur().v!=='sell')go('shop');else render(true)})});
+ posted(f,{kind:'service',title:n,price_cents:c,category:fd.get('c'),mode:fd.get('mode'),city:fd.get('city').trim()||null,description:d},'Enviado para aprovação',()=>{SF={t:'svc',c:'all',b:null,sc:'all'};if(cur().v!=='shop'&&cur().v!=='sell')go('shop');else render(true)})});
 both(FORM,'addsale',(fd,f)=>{const t=fd.get('t').trim(),c=cents(fd.get('price'));
  if(!t)return ferr(f,'Indica o título do livro.');if(c===null)return ferr(f,'Indica o preço em euros.');
- tmpImg=null;posted(f,{kind:'book',title:t,author:fd.get('a').trim()||null,price_cents:c,condition:fd.get('cond'),city:fd.get('city').trim()||null},'Livro anunciado',()=>{BK='sale';if(['sell','bookclub'].indexOf(cur().v)<0)go('bookclub');else render(true)})});
+ tmpImg=null;posted(f,{kind:'book',title:t,author:fd.get('a').trim()||null,price_cents:c,condition:fd.get('cond'),city:fd.get('city').trim()||null},'Enviado para aprovação',()=>{BK='sale';if(['sell','bookclub'].indexOf(cur().v)<0)go('bookclub');else render(true)})});
 /* janela de um anúncio: encomendar, enviar mensagem, denunciar e bloquear */
 ['product','service','sale'].forEach(kind=>{const o=SHEETS[kind];SHEETS[kind]=d=>{o(d);if(!online())return;
  const x=kind==='sale'?S.sales.find(y=>y.id===d.id):findItem(d.id),box=$('#sheet .sheet');if(!x||!box)return;
