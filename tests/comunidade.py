@@ -109,6 +109,7 @@ with sync_playwright() as pw:
     db['movies'].append({'id':str(uuid.uuid4()),'user_id':OTHER,'title':'Filme da Bia','platform':'Cinema','status':'visible','created_at':NOW})
     pg.evaluate('C.at={};load("movies",true)');W();pg.screenshot(path='/tmp/t/filmes.png')
     pg.click('.menu >> text=Filme da Bia');pg.wait_for_selector('text=Ainda ninguém escreveu aqui');assert pg.locator('[data-s=rmmovie]').count()==1
+    fb=pg.evaluate("(()=>{const r=document.querySelector('.cmform').getBoundingClientRect();return [r.bottom,innerHeight,document.querySelector('#tabs').getBoundingClientRect().top]})()");assert fb[0]>fb[1]-130 and fb[0]<=fb[2]+2,fb
     pg.fill('#fm-t','Adorei o final');pg.press('#fm-t','Enter');pg.wait_for_selector('.m >> text=Adorei o final');W();assert db['movie_comments'][-1]['movie_id']==db['movies'][-1]['id'] and pg.input_value('#fm-t')==''
     db['movie_comments'].append({'id':str(uuid.uuid4()),'movie_id':db['movies'][-1]['id'],'author_id':OTHER,'body':'Eu também','created_at':'2026-11-27T07:00:00+00:00'})
     pg.evaluate('C.at={};load("movies",true)');pg.wait_for_selector('.m >> text=Eu também');pg.screenshot(path='/tmp/t/filme.png')
