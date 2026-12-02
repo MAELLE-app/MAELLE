@@ -689,6 +689,12 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+Enviado para aprovação=Sent for approval
+ANÚNCIOS POR APROVAR=LISTINGS TO APPROVE
+Nenhum anúncio à espera.=No listings waiting.
+Anúncio aprovado=Listing approved
+Anúncio rejeitado=Listing rejected
+Cada anúncio é revisto pela equipa antes de aparecer a outras pessoas.=Every listing is reviewed by the team before other people can see it.
 Filmes=Movies
 Indicações de filmes e conversas=Movie picks and chats
 Partilha filmes e conversa sobre eles.=Share movies and chat about them.
@@ -1900,6 +1906,12 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+Enviado para aprovação¦Envoyé pour validation¦Enviado para aprobación¦Inviato per approvazione
+ANÚNCIOS POR APROVAR¦ANNONCES À VALIDER¦ANUNCIOS POR APROBAR¦ANNUNCI DA APPROVARE
+Nenhum anúncio à espera.¦Aucune annonce en attente.¦Ningún anuncio pendiente.¦Nessun annuncio in attesa.
+Anúncio aprovado¦Annonce validée¦Anuncio aprobado¦Annuncio approvato
+Anúncio rejeitado¦Annonce refusée¦Anuncio rechazado¦Annuncio rifiutato
+Cada anúncio é revisto pela equipa antes de aparecer a outras pessoas.¦Chaque annonce est vérifiée par l’équipe avant d’être visible par les autres.¦Cada anuncio lo revisa el equipo antes de que otras personas lo vean.¦Ogni annuncio è controllato dal team prima di essere visibile agli altri.
 Filmes¦Films¦Películas¦Film
 Indicações de filmes e conversas¦Idées de films et discussions¦Recomendaciones de películas y charlas¦Consigli sui film e conversazioni
 Partilha filmes e conversa sobre eles.¦Partage des films et discutes-en.¦Comparte películas y habla sobre ellas.¦Condividi film e parlane.
