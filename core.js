@@ -199,7 +199,6 @@ function render(keep){
  const c=cur(),el=$('#view'),sc=el.scrollTop;
  let def=V[c.v];
  if(S.blocked18&&!S.session&&['welcome','signup','login'].indexOf(c.v)>=0)def=V.underage;
- breathStop();
  if(typeof applyTheme==='function')applyTheme();
  el.innerHTML=def.html(c.p||{});
  $('#app').classList.toggle('has-tabs',!!def.tab);
@@ -215,8 +214,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 function sheet(html){const r=$('#sheet');r.innerHTML=`<div class="sheet-bg" data-act="bg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;const f=r.querySelector('input:not([type=hidden]):not([type=file]):not([type=checkbox]):not([type=radio]),textarea');if(f&&window.matchMedia('(pointer:fine)').matches)f.focus()}
 function closeSheet(){$('#sheet').innerHTML=''}
 const ferr=(f,m)=>{const e=f.querySelector('.err');if(e)e.textContent=m};
-let bt=null,tmpImg=null,tmpVid=null,photoTmp=null;
-function breathStop(){clearTimeout(bt);bt=null}
+let tmpImg=null,tmpVid=null,photoTmp=null;
 
 /* ---------- peças partilhadas ---------- */
 const head=(title,sub,o)=>{o=o||{};return `<div class="bar">${o.noBack?'<span></span>':`<button class="icon-btn" data-act="back" aria-label="Voltar">${ic(P.back)}</button>`}<span class="bar-r">${o.right||''}</span></div><h1 class="h1">${title}</h1>${sub?`<p class="sub">${sub}</p>`:''}`};

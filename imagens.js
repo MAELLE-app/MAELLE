@@ -2,7 +2,7 @@
 const isImgAdmin=()=>online()&&S.role==='admin';
 const SCREENS={myplace:'My Place',beauty:'Beauty & Style',finder:'Style Finder',finderm:'Style Finder · Homem',club:'The Club',community:'Community',edit:'The Edit',rooms:'Clube de Livros',
  interests:'Interesses',saved:'Coleções',boards:'Moodboards',board:'Moodboard',agenda:'A minha agenda',tasks:'Minha lista de tarefas',goals:'Os meus objetivos',habits:'Os meus hábitos',wishes:'Minha lista de desejos',
- recs:'Recommendations',shop:'Shop',brands:'Brands',sell:'Vender na MAELLE',favs:'MY Favorites',challenges:'Desafios Mensais',creative:'Atividade Criativa',digital:'Experiências Digitais',cevents:'Eventos & Conteúdos Especiais',
+ recs:'Recommendations',shop:'Shop',brands:'Brands',sell:'Vender na MAELLE',favs:'MY Favorites',challenges:'Desafios Mensais',creative:'Atividade Criativa',digital:'Filmes',cevents:'Eventos & Conteúdos Especiais',
  posts:'Publicações',people:'Encontrar pessoas',follows:'Seguidores',inbox:'Mensagens',groups:'Grupos',qa:'Perguntas & Respostas',room:'Conversa'};
 /* [chave, título do grupo, [[espaço, nome]]] */
 const imgGroups=()=>{const looks=l=>l.map(o=>['o-'+o.id,o.t]);return [
