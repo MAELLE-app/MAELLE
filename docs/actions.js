@@ -56,7 +56,6 @@ const ACT={
  chjoin:d=>{S.ch[d.id+'-'+monthKey()]={joined:true,days:[]};commit('Desafio iniciado')},
  chleave:d=>{delete S.ch[d.id+'-'+monthKey()];commit()},
  chday:d=>{const st=S.ch[d.id+'-'+monthKey()],i=st.days.indexOf(today());if(i>=0)st.days.splice(i,1);else st.days.push(today());commit(i>=0?'':'Mais um dia conquistado')},
- breath:()=>{if(bt){breathStop();setBreath('idle');return}let n=0;const step=()=>{if(n>=12){breathStop();setBreath('done');return}setBreath(n%2===0?'in':'out');n++;bt=setTimeout(step,4000)};step()},
  remind:d=>{const e=CLUB_EVENTS.find(x=>x.id===d.id),id='club-'+e.id,i=S.events.findIndex(x=>x.id===id);if(i>=0){S.events.splice(i,1);commit('Removido da agenda')}else{const dt=new Date();dt.setDate(dt.getDate()+e.off);S.events.push({id:id,t:e.t,date:iso(dt),time:e.time,note:'The Club'});commit('Adicionado à agenda')}},
  like:d=>{S.likes[d.k]=!S.likes[d.k];commit()},
  postdel:d=>{const a=postsOf(d.sc),i=a.findIndex(p=>p.id===d.id);if(i>=0)a.splice(i,1);commit('Publicação apagada')},
@@ -88,7 +87,6 @@ const ACT={
  bk:d=>{BK=d.t;render(true)},
  bkf:d=>{BKF=d.f;render(true)}
 };
-function setBreath(m){const c=$('#breath');if(!c)return;const on=m==='in'||m==='out';c.className='breath '+(on?m:'');$('#btxt').textContent={in:'Inspira',out:'Expira',idle:'Começar',done:'Bom trabalho'}[m];$('#bbtn').textContent=on?'Parar':'Começar'}
 function enterAsGuest(){if(S.owner)resetLocal();if(!S.onboarded){S.profile.username='Convidada';S.interests=['moda','beleza','viagens'];S.onboarded=true}S.age18=true;S.session=true;save();closeSheet();stack=[{v:'home',p:{}}];render()}
 async function busy(f,fn){if(f.dataset.busy)return;f.dataset.busy='1';const b=f.querySelector('[type=submit]');if(b)b.disabled=true;ferr(f,'');
  try{await fn()}catch(e){ferr(f,e.code==='23505'?'Esse nome de utilizador já está em uso.':authMsg(e))}finally{delete f.dataset.busy;if(b)b.disabled=false}}
@@ -142,7 +140,6 @@ const FORM={
  bnote(fd,f){S.bnotes[f.dataset.k]=fd.get('t').trim();commit('Nota guardada')},
  look(fd){const t=fd.get('t').trim();if(!t)return;S.looks.unshift({id:uid(),t:t,date:today()});commit('Look guardado')},
  journal(fd,f){const t=fd.get('t').trim();if(!t)return ferr(f,'Escreve algumas linhas antes de guardar.');S.journal.push({id:uid(),date:today(),p:f.dataset.p,t:t});commit('Página guardada')},
- words(fd){S.words[monthKey()]=[fd.get('w1').trim(),fd.get('w2').trim(),fd.get('w3').trim()];commit('Palavras guardadas')},
  post(fd,f){const t=fd.get('t').trim(),img=draft.sc===f.dataset.sc?draft.img:'';if(!t&&!img)return;const l=postsOf(f.dataset.sc);l.unshift({id:uid(),me:true,a:uname(),ago:'agora',l:0,t:t,img:img,c:[]});if(!save()){l.shift();return toast('A foto é grande demais para guardar. Escolhe outra.')}clearDraft();if(f.dataset.sc==='main'&&cur().v==='me'){newPost=false;PTABS.main=img?'grid':'text'}commit('Publicado')},
  comment(fd,f){const t=fd.get('t').trim();if(!t)return;const p=postsOf(f.dataset.sc).find(x=>x.id===f.dataset.id);if(p){p.c.push({a:uname(),t:t,me:true});commit()}},
  ask(fd){const q=fd.get('q').trim();if(!q)return;S.qa.unshift({id:uid(),q:q,a:[]});commit('Pergunta publicada')},

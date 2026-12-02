@@ -689,6 +689,24 @@ Eliminar grupo=Delete group
 Regras do grupo=Group rules
 Entra no grupo para publicares.=Join the group to post.
 Escreve para o grupo=Write to the group
+Filmes=Movies
+Indicações de filmes e conversas=Movie picks and chats
+Partilha filmes e conversa sobre eles.=Share movies and chat about them.
+Entra na tua conta para veres e partilhares filmes.=Sign in to see and share movies.
+Indicar um filme=Recommend a movie
+Ainda não há filmes. Sê a primeira a indicar um.=No movies yet. Be the first to recommend one.
+Onde ver:=Where to watch:
+Onde ver=Where to watch
+Filme=Movie
+Esta indicação já não está disponível.=This pick is no longer available.
+CONVERSA=CHAT
+Nome do filme=Movie name
+Onde ver (Netflix, cinema…)=Where to watch (Netflix, cinema…)
+Escreve o nome do filme.=Write the movie name.
+Escreve onde se pode ver.=Write where it can be watched.
+Apagar este filme?=Delete this movie?
+A indicação e a conversa deixam de aparecer.=The pick and its chat will no longer appear.
+Comentário sobre filme=Movie comment
 Notificações=Notifications
 PEDIDOS PARA TE SEGUIR=FOLLOW REQUESTS
 Quer seguir-te=Wants to follow you
@@ -1882,6 +1900,24 @@ Eliminar grupo¦Supprimer le groupe¦Eliminar grupo¦Elimina gruppo
 Regras do grupo¦Règles du groupe¦Normas del grupo¦Regole del gruppo
 Entra no grupo para publicares.¦Rejoins le groupe pour publier.¦Únete al grupo para publicar.¦Entra nel gruppo per pubblicare.
 Escreve para o grupo¦Écris au groupe¦Escribe al grupo¦Scrivi al gruppo
+Filmes¦Films¦Películas¦Film
+Indicações de filmes e conversas¦Idées de films et discussions¦Recomendaciones de películas y charlas¦Consigli sui film e conversazioni
+Partilha filmes e conversa sobre eles.¦Partage des films et discutes-en.¦Comparte películas y habla sobre ellas.¦Condividi film e parlane.
+Entra na tua conta para veres e partilhares filmes.¦Connecte-toi pour voir et partager des films.¦Inicia sesión para ver y compartir películas.¦Accedi per vedere e condividere film.
+Indicar um filme¦Recommander un film¦Recomendar una película¦Consiglia un film
+Ainda não há filmes. Sê a primeira a indicar um.¦Pas encore de films. Sois la première à en recommander un.¦Aún no hay películas. Sé la primera en recomendar una.¦Non ci sono ancora film. Consiglia tu il primo.
+Onde ver:¦Où regarder :¦Dónde verla:¦Dove guardarlo:
+Onde ver¦Où regarder¦Dónde verla¦Dove guardarlo
+Filme¦Film¦Película¦Pellicola
+Esta indicação já não está disponível.¦Cette recommandation n’est plus disponible.¦Esta recomendación ya no está disponible.¦Questo consiglio non è più disponibile.
+CONVERSA¦DISCUSSION¦CONVERSACIÓN¦CONVERSAZIONE
+Nome do filme¦Nom du film¦Nombre de la película¦Nome del film
+Onde ver (Netflix, cinema…)¦Où regarder (Netflix, cinéma…)¦Dónde verla (Netflix, cine…)¦Dove guardarlo (Netflix, cinema…)
+Escreve o nome do filme.¦Écris le nom du film.¦Escribe el nombre de la película.¦Scrivi il nome del film.
+Escreve onde se pode ver.¦Écris où on peut le regarder.¦Escribe dónde se puede ver.¦Scrivi dove si può guardare.
+Apagar este filme?¦Supprimer ce film ?¦¿Borrar esta película?¦Eliminare questo film?
+A indicação e a conversa deixam de aparecer.¦La recommandation et la discussion ne seront plus visibles.¦La recomendación y la conversación dejarán de aparecer.¦Il consiglio e la conversazione non saranno più visibili.
+Comentário sobre filme¦Commentaire sur un film¦Comentario sobre película¦Commento su un film
 Notificações¦Notifications¦Notificaciones¦Notifiche
 PEDIDOS PARA TE SEGUIR¦DEMANDES D'ABONNEMENT¦SOLICITUDES DE SEGUIMIENTO¦RICHIESTE DI SEGUIRTI
 Quer seguir-te¦Veut te suivre¦Quiere seguirte¦Vuole seguirti

@@ -16,9 +16,10 @@ rows={
  'listings':[{'id':k+'-1','seller_id':OTHER,'brand_id':None,'kind':k,'title':X,'description':X,'price_cents':100,'category':X,'mode':X,'city':X,'author':X,'condition':X,'contact':X,'link':BAD,'image_url':BAD,'status':'active','seller':who} for k in ('product','service','book')],
  'brands':[{'id':ID,'name':X,'description':X}],'favorites':[{'listing_id':'product-1'},{'listing_id':'service-1'}],'brand_follows':[{'brand_id':ID}],
  'book_rooms':[{'id':ID,'title':X,'book_id':None}],'room_messages':[dict(base,body=X,room_id=ID)],
+ 'movies':[{'id':ID,'user_id':OTHER,'title':X,'platform':X,'status':'visible','created_at':NOW,'author':who,'movie_comments':[dict(base,body=X)]}],'movie_comments':[dict(base,body=X)],
  'follows':[{'follower_id':OTHER,'followed_id':ME,'follower':who,'followed':who},{'follower_id':ME,'followed_id':OTHER,'follower':who,'followed':who}],
  'messages':[{'id':ID,'sender_id':OTHER,'recipient_id':ME,'body':X,'created_at':NOW,'read_at':None,'sender':who,'recipient':who,'author':who}],'message_settings':[],
- 'reports':[{'id':ID,'target_type':t,'target_id':ID,'reason':X,'created_at':NOW,'reporter':who} for t in ('post','comment','group','question','answer','profile','message','listing','dm')],
+ 'reports':[{'id':ID,'target_type':t,'target_id':ID,'reason':X,'created_at':NOW,'reporter':who} for t in ('post','comment','group','question','answer','profile','message','listing','dm','movie','movie_comment')],
  'answers':[post],'blocks':[],'invites':[{'code':X,'label':X,'used_at':None,'revoked':False}],'app_config':[{'invite_required':True}]}
 def route(r):
     u=U.urlparse(r.request.url);t=u.path.split('/')[-1];q=dict(U.parse_qsl(u.query))
@@ -37,7 +38,7 @@ with sync_playwright() as pw:
     pg.goto('http://127.0.0.1:8771/?convite=%22%3E%3Cimg%3E');pg.click('text=Criar conta');assert pg.input_value('#su-invite')=='IMG'
     pg.click('[aria-label="Voltar"]');pg.click('text=Já tenho conta');pg.fill('#li-email','a@b.pt');pg.fill('#li-pw','segredo123');pg.click('button:has-text("Entrar")');pg.wait_for_selector('text=Bem-vinda ao teu universo')
     views=[(v,{}) for v in 'home myplace club bookclub community posts groups qa edit shop brands sell favs recs me settings people inbox admin'.split()]
-    views+=[('group',{'id':ID}),('room',{'id':ID}),('user',{'id':OTHER}),('chat',{'id':OTHER}),('post',{'id':ID,'sc':'u-'+OTHER}),('follows',{'id':ME,'t':'followers'}),('follows',{'id':ME,'t':'following'}),('topic',{'k':'receitas'}),('topic',{'k':'decoracao'}),('topic',{'k':'viagens'}),('topic',{'k':'beleza'}),('beauty',{}),('help',{}),('topic',{'k':'moda'}),('topic',{'k':'criatividade'}),('topic',{'k':'organizacao'}),('topic',{'k':'livros'})]
+    views+=[('digital',{}),('movie',{'id':ID}),('group',{'id':ID}),('room',{'id':ID}),('user',{'id':OTHER}),('chat',{'id':OTHER}),('post',{'id':ID,'sc':'u-'+OTHER}),('follows',{'id':ME,'t':'followers'}),('follows',{'id':ME,'t':'following'}),('topic',{'k':'receitas'}),('topic',{'k':'decoracao'}),('topic',{'k':'viagens'}),('topic',{'k':'beleza'}),('beauty',{}),('help',{}),('topic',{'k':'moda'}),('topic',{'k':'criatividade'}),('topic',{'k':'organizacao'}),('topic',{'k':'livros'})]
     seen=0
     def check(where):
         global seen
