@@ -49,6 +49,7 @@ def route(r):
         body=q.post_data_json
         for x in body if isinstance(body,list) else [body]:
             x.setdefault('id',str(uuid.uuid4()));x.setdefault('created_at',NOW)
+            if t=='listings':x['status']='pending'
             if t in('posts','groups'):x.setdefault('status','visible' if t=='posts' else 'active')
             if t=='reports':x['status']='open'
             if t=='orders':
@@ -70,7 +71,7 @@ with sync_playwright() as pw:
     W=lambda:pg.wait_for_timeout(700)
     tab=lambda:pg.click('#tabs >> text=Comunidade')
     pg.goto('http://127.0.0.1:8767/');pg.click('text=Já tenho conta');pg.fill('#li-email','a@b.pt');pg.fill('#li-pw','segredo123');pg.click('button:has-text("Entrar")');pg.wait_for_selector('text=Bem-vinda ao teu universo')
-    db['listings'].append({'id':str(uuid.uuid4()),'seller_id':OTHER,'brand_id':None,'kind':'product','title':'Mala <b>x</b>','description':'d','price_cents':2500,'category':'moda','mode':None,'city':None,'author':None,'condition':None,'contact':'bia@x.pt','link':'javascript:alert(1)','image_url':'https://mau.example/p.png','status':'active','created_at':NOW})
+    db['listings'].append({'id':str(uuid.uuid4()),'seller_id':OTHER,'brand_id':None,'kind':'product','status':'active','title':'Mala <b>x</b>','description':'d','price_cents':2500,'category':'moda','mode':None,'city':None,'author':None,'condition':None,'contact':'bia@x.pt','link':'javascript:alert(1)','image_url':'https://mau.example/p.png','status':'active','created_at':NOW})
     db['brands'].append({'id':str(uuid.uuid4()),'name':'Casa Bruma','description':'velas'})
     db['books'].append({'id':str(uuid.uuid4()),'title':'Livro A','author':'X','tag':'Romance','blurb':'b','approved':True,'created_at':NOW})
     db['book_rooms'].append({'id':str(uuid.uuid4()),'title':'Livro A','book_id':db['books'][0]['id'],'created_at':NOW})
@@ -92,8 +93,12 @@ with sync_playwright() as pw:
     pg.click('#sheet >> text=Denunciar');pg.click('text=Enviar denúncia');W();assert db['reports'][0]['target_type']=='listing'
     pg.click('text=Vender um produto');pg.fill('#ap-n','Brincos');pg.fill('#ap-p','12,50');assert pg.locator('#sheet [name=contact], #sheet [name=link]').count()==0
     pg.set_input_files('#pimgin',{'name':'a.png','mimeType':'image/png','buffer':__import__('base64').b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==')});W()
-    pg.click('#sheet button[type=submit]');pg.wait_for_selector('.prod >> text=Brincos');m=db['listings'][-1];assert m['price_cents']==1250 and '/media/' in m['image_url'],m
+    pg.click('#sheet button[type=submit]');pg.wait_for_selector('.prod >> text=Brincos');assert pg.locator('.prod:has-text("Brincos") .tg:has-text("aguardar aprovação")').count()==1 and db['listings'][-1]['status']=='pending';m=db['listings'][-1];assert m['price_cents']==1250 and '/media/' in m['image_url'],m
     pg.click('.seg >> text=Serviços');pg.click('text=Oferecer um serviço');pg.fill('#as-n','Aulas');pg.fill('#as-p','20');pg.fill('#as-d','uma hora');assert pg.locator('#sheet [name=contact]').count()==0;pg.click('#sheet button[type=submit]');pg.wait_for_selector('.svc >> text=Aulas')
+    pend=[x for x in db['listings'] if x['status']=='pending'];assert len(pend)==2,pend
+    pg.evaluate("S.role='admin';C.at={};C.admin=null");pg.click('#tabs >> text=Comunidade');pg.click('text=Painel de administração');pg.wait_for_selector('text=ANÚNCIOS POR APROVAR');pg.wait_for_selector('[data-act=admlist]');assert pg.locator('[data-act=admlist]').count()==2
+    pg.locator('.card:has-text("Brincos") [data-act=admlist]').click();W();assert [x['status'] for x in db['listings'] if x['title']=='Brincos']==['active']
+    pg.locator('.card:has-text("Aulas") [data-act=admremove]').click();W();assert 'Aulas' not in [x['title'] for x in db['listings']];db['listings'].append({'id':str(uuid.uuid4()),'seller_id':ME,'brand_id':None,'kind':'service','status':'active','title':'Aulas','description':'uma hora','price_cents':2000,'category':'Outros','mode':'Online','city':None,'author':None,'condition':None,'image_url':None,'created_at':NOW})
     edit();pg.click('text=Brands');pg.click('text=Seguir');W();assert len(db['brand_follows'])==1
     edit();pg.click('text=Vender na MAELLE');pg.wait_for_selector('.item >> text=Brincos');pg.click('.item:has-text("Brincos") .del');W();assert [x['title'] for x in db['listings']]==['Mala <b>x</b>','Aulas']
     club=lambda:(pg.click('#tabs >> text=Club'),pg.click('text=Clube de Livros'))
@@ -122,5 +127,5 @@ with sync_playwright() as pw:
     pg.click('text=Aceitar condições');pg.wait_for_selector('text=Escreve o teu nome completo.');pg.fill('#tm-n','Ana Silva');pg.click('text=Aceitar condições');pg.wait_for_selector('text=Assinala que leste')
     pg.check('#view [name=ok]');pg.click('text=Aceitar condições');pg.wait_for_selector('text=Condições aceites');assert db['seller_terms'][0]['full_name']=='Ana Silva' and len(db['listings'])==n
     pg.click('[aria-label=Voltar]');pg.click('[data-s=addprod]');pg.wait_for_selector('#ap-n');pg.click('[data-act=bg]',position={'x':5,'y':5});pg.evaluate("S.role='admin';render(true)")
-    pg.click('#tabs >> text=Perfil');pg.click('[aria-label="Definições"]');pg.click('text=Terminar sessão');pg.click('text=Explorar sem conta');pg.check('#age-ok');pg.click('#sheet button[type=submit]');edit();pg.click('text=Shop');assert pg.locator('.prod').count()>5
+    pg.click('#tabs >> text=Perfil');pg.click('[aria-label="Definições"]');pg.click('text=Terminar sessão');pg.click('text=Explorar sem conta');pg.check('#age-ok');pg.click('#sheet button[type=submit]');edit();pg.click('text=Shop');assert pg.locator('.prod').count()<=1 and 'Aurora Atelier' not in pg.inner_text('#view')
     assert not errs,errs;assert not dialogs;print('LOJA E CLUBE OK',len(calls));b.close()
