@@ -122,5 +122,5 @@ with sync_playwright() as pw:
     pg.click('text=Aceitar condições');pg.wait_for_selector('text=Escreve o teu nome completo.');pg.fill('#tm-n','Ana Silva');pg.click('text=Aceitar condições');pg.wait_for_selector('text=Assinala que leste')
     pg.check('#view [name=ok]');pg.click('text=Aceitar condições');pg.wait_for_selector('text=Condições aceites');assert db['seller_terms'][0]['full_name']=='Ana Silva' and len(db['listings'])==n
     pg.click('[aria-label=Voltar]');pg.click('[data-s=addprod]');pg.wait_for_selector('#ap-n');pg.click('[data-act=bg]',position={'x':5,'y':5});pg.evaluate("S.role='admin';render(true)")
-    pg.click('#tabs >> text=Perfil');pg.click('[aria-label="Definições"]');pg.click('text=Terminar sessão');pg.click('text=Explorar sem conta');pg.check('#age-ok');pg.click('#sheet button[type=submit]');edit();pg.click('text=Shop');assert pg.locator('.prod').count()>5
+    pg.click('#tabs >> text=Perfil');pg.click('[aria-label="Definições"]');pg.click('text=Terminar sessão');pg.click('text=Explorar sem conta');pg.check('#age-ok');pg.click('#sheet button[type=submit]');edit();pg.click('text=Shop');assert pg.locator('.prod').count()<=1 and 'Aurora Atelier' not in pg.inner_text('#view')
     assert not errs,errs;assert not dialogs;print('LOJA E CLUBE OK',len(calls));b.close()

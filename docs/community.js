@@ -5,7 +5,9 @@
 const isStaff=()=>online()&&(S.role==='admin'||S.role==='moderator');
 const emptyC=owner=>({owner:owner,posts:{},msgs:{},member:{},social:{},people:{},inbox:null,chat:{},unread:0,dmpref:null,shop:null,rooms:null,groups:null,qa:null,blocks:[],admin:null,seller:null,orders:null,movies:null,notices:null,bell:0,at:{},seq:{},err:{}});
 let C=emptyC(null);
-const SAMPLES=[BOOKS,PRODUCTS,SERVICES,BRANDS].map(a=>[a,a.slice()]);
+const SAMPLES=[BOOKS].map(a=>[a,a.slice()]);
+/* a loja e as marcas começam vazias: só aparece o que pessoas e marcas reais publicarem */
+[PRODUCTS,SERVICES,BRANDS].forEach(a=>a.splice(0,a.length));
 const fill=(a,l)=>a.splice(0,a.length,...l);
 /* só aceitamos imagens do nosso armazenamento e ligações http(s) */
 const safeImg=u=>String(u||'').startsWith(SB_URL+'/storage/v1/object/public/media/')&&!/["'<>\s]/.test(u)?u:'';
@@ -48,7 +50,7 @@ const LOAD={
  async books(){const [books,shelves]=await Promise.all([rest('books?select=id,title,author,tag,blurb,approved,suggested_by&order=created_at.asc&limit=300'),rest('shelves?select=book_id,status&user_id=eq.'+S.auth.uid)]);return {books:books,shelves:shelves}},
  async shop(){const me=S.auth.uid;const [listings,brands,favs,follows]=await Promise.all([
    rest('listings?select=id,seller_id,brand_id,kind,title,description,price_cents,category,mode,city,author,condition,image_url,status,'+SELLER+'&order=created_at.desc&limit=300'),
-   rest('brands?select=id,owner_id,name,description&or=(verified.is.true,owner_id.is.null)&order=name.asc'),
+   rest('brands?select=id,owner_id,name,description&verified=is.true&order=name.asc'),
    rest('favorites?select=listing_id&user_id=eq.'+me),rest('brand_follows?select=brand_id&user_id=eq.'+me)]);
   return {listings:listings,brands:brands,favs:favs,follows:follows}},
  async rooms(){const [rooms,last]=await Promise.all([rest('book_rooms?select=id,title,book_id&order=created_at.asc&limit=200'),rest('room_messages?select=room_id,body,'+AUTHOR('room_messages')+'&status=eq.visible&order=created_at.desc&limit=200')]);return {rooms:rooms,last:last}},
