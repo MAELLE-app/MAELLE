@@ -196,7 +196,7 @@ function back(){if(stack.length>1)stack.pop();render()}
 function tab(v){stack=[{v:v,p:{}}];render()}
 const TABS=[['home','Início','home'],['myplace','My Place','plan'],['club','Club','club'],['community','Comunidade','chat'],['edit','The Edit','bag'],['me','Perfil','user']];
 function render(keep){
- const c=cur(),el=$('#view'),sc=el.scrollTop;
+ const c=cur(),el=$('#view'),sc=el.scrollTop,atEnd=el.scrollHeight-sc-el.clientHeight<80;
  let def=V[c.v];
  if(S.blocked18&&!S.session&&['welcome','signup','login'].indexOf(c.v)>=0)def=V.underage;
  if(typeof applyTheme==='function')applyTheme();
@@ -206,9 +206,13 @@ function render(keep){
  const bk=BANNERS.indexOf(c.v)>=0&&banner(c.v),h1=bk&&!el.querySelector('.banner')&&el.querySelector('h1');
  if(h1){const next=h1.nextElementSibling;(next&&next.classList.contains('sub')?next:h1).insertAdjacentHTML('afterend',bk)}
  el.scrollTop=keep?sc:0;
+ /* nas conversas, as mensagens ficam em baixo, junto ao teclado */
+ if(el.querySelector('.page.chat')&&(!keep||atEnd))el.scrollTop=el.scrollHeight;
  if(typeof paintBadge==='function')paintBadge();
  if(def.after)def.after(c.p||{});
 }
+/* teclado: o ecrã encolhe para a caixa de escrever ficar mesmo por cima dele */
+if(window.visualViewport){const vv=visualViewport,fit=()=>{const kb=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));document.documentElement.style.setProperty('--kb',kb+'px');document.body.classList.toggle('typing',kb>80);if(kb>80&&document.activeElement&&document.activeElement.closest('.cmform'))setTimeout(()=>{const v=$('#view');if(v&&v.querySelector('.page.chat'))v.scrollTop=v.scrollHeight},30)};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
 let tt=null;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
 function sheet(html){const r=$('#sheet');r.innerHTML=`<div class="sheet-bg" data-act="bg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;const f=r.querySelector('input:not([type=hidden]):not([type=file]):not([type=checkbox]):not([type=radio]),textarea');if(f&&window.matchMedia('(pointer:fine)').matches)f.focus()}
