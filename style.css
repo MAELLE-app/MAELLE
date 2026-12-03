@@ -430,3 +430,5 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .typing #tabs{display:none}
 .typing.has-tabs .page.chat .cmform,.typing .has-tabs .page.chat .cmform{bottom:0}
 .typing .has-tabs .page.chat::after,.typing.has-tabs .page.chat::after{display:none}
+/* 16 px nas caixas de texto: evita o zoom automático do iPhone ao escrever */
+input.field,textarea.field,select.field,.cmform .field{font-size:16px}
