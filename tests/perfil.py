@@ -77,6 +77,8 @@ with sync_playwright() as pw:
     assert pg.locator('.top button:not(.bell)').count()==0
     me=lambda:pg.click('#tabs >> text=Perfil')
     me();pg.wait_for_selector('text=Ainda não publicaste nada.');assert pg.locator('text=Editar perfil').count()==0 and pg.locator('.pencil').count()==1 and pg.locator('form[data-form=post]').count()==0
+    w=pg.evaluate("""(()=>{const d=document.createElement('div');d.className='page';d.innerHTML=personRow('x',{username:'RaquelQuadé_dlqxmAzicioneVaquaqzxcvbnmasdfgh'},'',followBtn('x')+'<button class="link">Remover</button>');document.querySelector('#view').appendChild(d);const t=d.querySelector('.tx').getBoundingClientRect(),r=d.querySelector('.prsn').getBoundingClientRect();d.remove();return [t.width,t.height,r.width]})()""")
+    ok=w[0]>=110 and w[1]<60;assert ok,w
     pg.click('.pencil');pg.wait_for_selector('#pf-name, input[name=username]');pg.click('[aria-label="Voltar"]');pg.click('[data-act=newpost]')
     pg.set_input_files('#me-t-img',files=[{'name':'x.heic','mimeType':'image/heic','buffer':b'ftypheic-nao-abre'}]);pg.wait_for_selector('text=Tenta outra fotografia');assert pg.locator('.postprev img').count()==0
     big=pg.evaluate("async()=>{const c=document.createElement('canvas');c.width=4032;c.height=3024;const x=c.getContext('2d');x.fillStyle='#c9a';x.fillRect(0,0,4032,3024);const f=new File([await new Promise(r=>c.toBlob(r,'image/jpeg',.9))],'g.jpg',{type:'image/jpeg'});const d=await readPhoto(f),i=new Image();i.src=d;await i.decode();return [i.width,i.height]}")
