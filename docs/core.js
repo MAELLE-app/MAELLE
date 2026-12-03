@@ -211,8 +211,11 @@ function render(keep){
  if(typeof paintBadge==='function')paintBadge();
  if(def.after)def.after(c.p||{});
 }
-/* teclado: o ecrã encolhe para a caixa de escrever ficar mesmo por cima dele */
-if(window.visualViewport){const vv=visualViewport,fit=()=>{const kb=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));document.documentElement.style.setProperty('--kb',kb+'px');document.body.classList.toggle('typing',kb>80);if(kb>80&&document.activeElement&&document.activeElement.closest('.cmform'))setTimeout(()=>{const v=$('#view');if(v&&v.querySelector('.page.chat'))v.scrollTop=v.scrollHeight},30)};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+/* teclado: as abas escondem-se e o ecrã encolhe para a caixa de escrever ficar mesmo por cima dele */
+{const typing=on=>document.body.classList.toggle('typing',on),isBox=e=>e&&e.matches&&e.matches('input,textarea')&&e.closest('.page.chat');
+ document.addEventListener('focusin',e=>{if(isBox(e.target)){typing(true);setTimeout(()=>{const v=$('#view');if(v)v.scrollTop=v.scrollHeight},350)}});
+ document.addEventListener('focusout',e=>{if(isBox(e.target))setTimeout(()=>{if(!isBox(document.activeElement))typing(false)},80)});
+ if(window.visualViewport){const vv=visualViewport,fit=()=>{const kb=vv.scale>1.01?0:Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));document.documentElement.style.setProperty('--kb',kb+'px')};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}}
 let tt=null;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
 function sheet(html){const r=$('#sheet');r.innerHTML=`<div class="sheet-bg" data-act="bg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;const f=r.querySelector('input:not([type=hidden]):not([type=file]):not([type=checkbox]):not([type=radio]),textarea');if(f&&window.matchMedia('(pointer:fine)').matches)f.focus()}
