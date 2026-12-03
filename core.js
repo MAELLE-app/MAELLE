@@ -72,7 +72,9 @@ function store(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}cat
 function save(){const ok=store();scheduleSync();return ok}
 function commit(msg){if(!save())toast('Sem espaço para guardar neste dispositivo.');else if(msg)toast(msg);render(true)}
 const uname=()=>S.profile.username||(S.user&&S.user.name)||'Tu';
-function readImg(file,max,q){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+/* abre a fotografia sem a ler toda para memória; se o formato não abrir (ex.: HEIC), tenta outro método */
+function openImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>{URL.revokeObjectURL(u);(window.createImageBitmap?createImageBitmap(file):Promise.reject()).then(ok,no)};im.src=u})}
+async function readImg(file,max,q){const im=await openImg(file),w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;if(!w||!h)throw new Error('imagem');const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);if(im.close)im.close();const d=c.toDataURL('image/jpeg',q);if(d.length<100)throw new Error('imagem');return d}
 /* fotografias das publicações: boa qualidade no servidor; sem sessão ficam no dispositivo, por isso mais pequenas */
 const readPhoto=file=>online()?readImg(file,2048,.9):readImg(file,640,.76);
 

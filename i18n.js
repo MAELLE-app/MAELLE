@@ -1127,7 +1127,7 @@ Demasiadas tentativas. Espera um pouco e volta a tentar.=Too many attempts. Wait
 Não foi possível concluir. Tenta novamente.=Something went wrong. Please try again.
 Não foi possível concluir.=Something went wrong.
 Não foi possível carregar.=Couldn't load.
-Não foi possível abrir essa imagem.=Couldn't open that image.
+Não foi possível abrir essa imagem. Tenta outra fotografia ou tira-a com a câmara.=Couldn't open that image. Try another photo or take it with the camera.
 Sem ligação à internet.=No internet connection.
 Sem internet. Guardamos quando voltares.=You're offline. We'll save when you're back.
 Não foi possível guardar online. Vamos tentar de novo.=Couldn't save online. We'll try again.
@@ -2344,7 +2344,7 @@ Demasiadas tentativas. Espera um pouco e volta a tentar.¦Trop de tentatives. At
 Não foi possível concluir. Tenta novamente.¦Impossible de terminer. Réessaie.¦No se pudo completar. Inténtalo de nuevo.¦Operazione non riuscita. Riprova.
 Não foi possível concluir.¦Impossible de terminer.¦No se pudo completar.¦Operazione non riuscita.
 Não foi possível carregar.¦Chargement impossible.¦No se pudo cargar.¦Impossibile caricare.
-Não foi possível abrir essa imagem.¦Impossible d'ouvrir cette image.¦No se pudo abrir esa imagen.¦Impossibile aprire l'immagine.
+Não foi possível abrir essa imagem. Tenta outra fotografia ou tira-a com a câmara.¦Impossible d'ouvrir cette image. Essaie une autre photo ou prends-la avec l'appareil photo.¦No se pudo abrir esa imagen. Prueba con otra foto o hazla con la cámara.¦Impossibile aprire l'immagine. Prova un'altra foto o scattala con la fotocamera.
 Sem ligação à internet.¦Pas de connexion internet.¦Sin conexión a internet.¦Nessuna connessione internet.
 Sem internet. Guardamos quando voltares.¦Hors ligne. Nous enregistrerons à ton retour.¦Sin internet. Guardaremos cuando vuelvas.¦Sei offline. Salveremo quando torni online.
 Não foi possível guardar online. Vamos tentar de novo.¦Enregistrement en ligne impossible. Nous allons réessayer.¦No se pudo guardar en línea. Lo intentaremos de nuevo.¦Salvataggio online non riuscito. Riproveremo.
