@@ -36,7 +36,7 @@ CHANGE.appimg=async el=>{
  const f=el.files[0],slot=el.dataset.slot;el.value='';if(!f||imgBusy||!isImgAdmin())return;
  imgBusy=true;let url='';
  try{
-  const data=await readImg(f,1080,.82).catch(()=>{throw Object.assign(new Error('Não foi possível abrir essa imagem.'),{shown:true})});
+  const data=await readImg(f,1080,.82).catch(()=>{throw Object.assign(new Error('Não foi possível abrir essa imagem. Tenta outra fotografia ou tira-a com a câmara.'),{shown:true})});
   toast('A enviar a imagem…');
   const bin=atob(data.split(',')[1]),buf=Uint8Array.from(bin,c=>c.charCodeAt(0)),path='app/'+slot+'-'+Date.now()+'.jpg';
   await api('/storage/v1/object/media/'+path,{method:'POST',headers:{'Content-Type':'image/jpeg'},body:new Blob([buf],{type:'image/jpeg'})});
