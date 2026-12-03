@@ -111,6 +111,7 @@ with sync_playwright() as pw:
     pg.click('.menu >> text=Filme da Bia');pg.wait_for_selector('text=Ainda ninguém escreveu aqui');assert pg.locator('[data-s=rmmovie]').count()==1
     fb=pg.evaluate("(()=>{const r=document.querySelector('.cmform').getBoundingClientRect();return [r.bottom,innerHeight,document.querySelector('#tabs').getBoundingClientRect().top]})()");assert fb[0]>fb[1]-130 and fb[0]<=fb[2]+2,fb
     pg.focus('#fm-t');pg.wait_for_timeout(200);assert pg.evaluate("document.body.classList.contains('typing')&&getComputedStyle(document.querySelector('#tabs')).display==='none'&&parseFloat(getComputedStyle(document.querySelector('#fm-t')).fontSize)>=16")
+    gp=pg.evaluate("(()=>{const f=document.querySelector('.cmform').getBoundingClientRect(),v=document.querySelector('#view').getBoundingClientRect(),m=document.querySelector('.msgs').getBoundingClientRect();return [v.bottom-f.bottom,m.top-document.querySelector('.card').getBoundingClientRect().bottom]})()");assert gp[0]<=1,gp
     pg.fill('#fm-t','Adorei o final');pg.press('#fm-t','Enter');pg.wait_for_selector('.m >> text=Adorei o final');W();assert db['movie_comments'][-1]['movie_id']==db['movies'][-1]['id'] and pg.input_value('#fm-t')==''
     db['movie_comments'].append({'id':str(uuid.uuid4()),'movie_id':db['movies'][-1]['id'],'author_id':OTHER,'body':'Eu também','created_at':'2026-11-27T07:00:00+00:00'})
     pg.evaluate('C.at={};load("movies",true)');pg.wait_for_selector('.m >> text=Eu também');pg.screenshot(path='/tmp/t/filme.png')
