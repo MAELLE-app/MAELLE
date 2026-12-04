@@ -87,12 +87,12 @@ with sync_playwright() as pw:
     pg.fill('#me-t','Do meu perfil');pg.click('button:has-text("Publicar")');pg.wait_for_selector('.pgrid .gcell img');pg.screenshot(path='/tmp/t/grid.png')
     pg.click('.gcell');pg.wait_for_selector('article >> text=Do meu perfil')
     p=db['posts'][-1];assert p['group_id'] is None and '/media/'+ME+'/post-' in p['image_url'];assert pg.locator('article .postimg').count()==1
-    art=pg.locator('article',has_text='Do meu perfil');art.locator('.like').click();W();assert len(db['post_likes'])==1
-    art.locator('input').fill('Comentar aqui');art.locator('input').press('Enter');pg.wait_for_selector('.cm >> text=Comentar aqui');W()
+    art=pg.locator('article',has_text='Do meu perfil');art.locator('.like[data-act=srvlike]').click();W();assert len(db['post_likes'])==1
+    pg.wait_for_selector('.cmform');pg.fill('.cmform input','Comentar aqui');pg.press('.cmform input','Enter');pg.wait_for_selector('.cm >> text=Comentar aqui');W()
     pg.screenshot(path='/tmp/t/me.png')
     art.locator('text=Apagar >> nth=0').click();W();assert len(db['posts'])==1 and ('DELETE','/storage/v1/object/media') in files
     tab();pg.click('text=O teu feed');pg.click('.person >> text=Bia');pg.wait_for_selector('text=Gosto de ler');pg.click('.ptabs [data-t=text]');pg.wait_for_selector('article >> text=olá')
-    pg.locator('article input').fill('Olá Bia');pg.locator('article input').press('Enter');pg.wait_for_selector('.cm >> text=Olá Bia');W();pg.screenshot(path='/tmp/t/user.png')
+    pg.locator('article [aria-label=Comentários]').click();pg.wait_for_selector('.cmform');pg.fill('.cmform input','Olá Bia');pg.press('.cmform input','Enter');pg.wait_for_selector('.cm >> text=Olá Bia');W();pg.click('[aria-label="Voltar"]');pg.screenshot(path='/tmp/t/user.png')
     # o perfil de outra pessoa mostra a capa dela, nunca a cor dela
     assert pg.locator('.pcover img').get_attribute('src').endswith('/cover-1.jpg') and pg.locator('.themed,[style*="--sand"]').count()==0
     # capa própria: adicionar, mudar e retirar
