@@ -72,9 +72,10 @@ with sync_playwright() as pw:
     tab();pg.click('text=O teu feed');pg.wait_for_selector('text=olá')
     pg.fill('#po-t','Primeira publicação');pg.click('button:has-text("Publicar")');pg.wait_for_selector('article >> text=Primeira publicação')
     mine=pg.locator('article',has_text='Primeira publicação')
-    mine.locator('.like').click();W();assert len(db['post_likes'])==1
-    mine.locator('.like').click();W();assert len(db['post_likes'])==0
-    mine.locator('input').fill('Um comentário');mine.locator('input').press('Enter');pg.wait_for_selector('.cm >> text=Um comentário');W()
+    mine.locator('.like[data-act=srvlike]').click();W();assert len(db['post_likes'])==1
+    mine.locator('.like[data-act=srvlike]').click();W();assert len(db['post_likes'])==0
+    assert mine.locator('.cm').count()==0 and mine.locator('input').count()==0 and mine.locator('[aria-label=Comentários]').inner_text().strip()=='0'
+    mine.locator('[aria-label=Comentários]').click();pg.wait_for_selector('text=Ainda não há comentários');pg.fill('.cmform input','Um comentário');pg.press('.cmform input','Enter');pg.wait_for_selector('.cm >> text=Um comentário');W();pg.click('[aria-label="Voltar"]');pg.wait_for_selector('[aria-label=Comentários] >> text=1')
     other=pg.locator('article',has_text='olá');other.locator('text=Denunciar').click();pg.click('text=Enviar denúncia');W();assert len(db['reports'])==1
     for sel in ('#po-t',):
         n=len(db['posts']);pg.fill(sel,'palavraproibida');pg.click('button:has-text("Publicar")');pg.wait_for_selector('text=palavras que não são permitidas');assert len(db['posts'])==n
