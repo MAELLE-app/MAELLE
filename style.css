@@ -440,3 +440,6 @@ input.field,textarea.field,select.field,.cmform .field{font-size:16px}
 .prsn .person{flex:1 1 170px}
 .prsn .tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .prsn>.btn,.prsn>.link,.prsn>.mini{flex:none}
+/* comentários: lista própria por baixo da publicação, caixa de escrever em baixo */
+.page.chat .msgs.cms{justify-content:flex-start;gap:6px;display:flex;flex-direction:column}
+.post .acts .like svg{flex:none}
